@@ -34,27 +34,30 @@ export default function EmployeesLanding() {
     return () => window.removeEventListener("resize", c);
   }, []);
 
-  // External guide links arrive before React mounts the target section.
+  // Deep links can arrive before React mounts the target section.
   useEffect(() => {
     let cancelled = false;
     let frame;
-    const followGuideLink = () => {
-      if (window.location.hash !== "#organization-fit") return;
+    const followSectionLink = () => {
+      const hash = window.location.hash;
+      const targetId = hash === "#offers-slider" ? "benefits" : hash.slice(1);
+      if (targetId !== "benefits" && targetId !== "organization-fit") return;
+      cancelAnimationFrame(frame);
       Promise.resolve(document.fonts?.ready).then(() => {
-        if (cancelled) return;
+        if (cancelled || window.location.hash !== hash) return;
         frame = requestAnimationFrame(() => {
           frame = requestAnimationFrame(() => {
-            if (!cancelled) scrollToId("organization-fit");
+            if (!cancelled && window.location.hash === hash) scrollToId(targetId);
           });
         });
       });
     };
-    followGuideLink();
-    window.addEventListener("hashchange", followGuideLink);
+    followSectionLink();
+    window.addEventListener("hashchange", followSectionLink);
     return () => {
       cancelled = true;
       cancelAnimationFrame(frame);
-      window.removeEventListener("hashchange", followGuideLink);
+      window.removeEventListener("hashchange", followSectionLink);
     };
   }, []);
 
