@@ -89,7 +89,8 @@ export default function LogoRail() {
   if (reducedMotion) {
     return (
       <div role="region" aria-label="לקוחות boombuy" dir="rtl" aria-hidden={hidden} style={wrapStyle}>
-        <div style={{ flex: 1, minWidth: 0, minHeight: 0, display: "flex", alignItems: "center", overflowX: "auto", overflowY: "hidden", touchAction: "pan-x", scrollbarWidth: "thin", padding: "0 12px", paddingBottom: "env(safe-area-inset-bottom)", WebkitMaskImage: "linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)", maskImage: "linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)" }}>
+        <style>{`.lr-reduced-scroll:focus-visible{outline:3px solid #131519;outline-offset:-3px;-webkit-mask-image:none !important;mask-image:none !important}`}</style>
+        <div className="lr-reduced-scroll" role="group" aria-label="לוגואים של לקוחות" tabIndex={hidden ? -1 : 0} style={{ flex: 1, minWidth: 0, minHeight: 0, display: "flex", alignItems: "center", overflowX: "auto", overflowY: "hidden", touchAction: "pan-x", scrollbarWidth: "thin", padding: "0 12px", paddingBottom: "env(safe-area-inset-bottom)", WebkitMaskImage: "linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)", maskImage: "linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)" }}>
           {railLogos.map((logo) => (
             <LogoItem key={logo.name} {...logoProps(logo, false)} />
           ))}
