@@ -48,7 +48,7 @@ export default function OfferPaths() {
       dir="rtl"
       style={{ background: BG, fontFamily: "var(--font-heebo), Heebo, Arial, sans-serif", scrollMarginTop: 90 }}
     >
-      <style>{`@media (max-width:768px){ #offer-paths{ scroll-margin-top:72px; } .op-chips::-webkit-scrollbar{ display:none; } }`}</style>
+      <style>{`@media (max-width:768px){ #offer-paths{ scroll-margin-top:72px; } .op-chips::-webkit-scrollbar{ display:none; } .op-chips:focus-visible{ outline:3px solid #131519; outline-offset:3px; border-radius:8px; } }`}</style>
 
       <div style={{ maxWidth: 1000, margin: "0 auto", textAlign: "center", padding: "0 16px" }}>
         <RevealBlock style={{ color: SECTION.CORAL_TEXT, fontWeight: SECTION.KICKER_WEIGHT, fontSize: SECTION.KICKER_SIZE, letterSpacing: "-0.01em", margin: "0 0 8px" }}>מי אצלנו</RevealBlock>
@@ -92,6 +92,9 @@ export default function OfferPaths() {
             ref={chipsRef}
             onScroll={onChipsScroll}
             className="op-chips"
+            role="region"
+            aria-label="סוגי ההטבות"
+            tabIndex={0}
             style={{
               display: "flex",
               gap: 10,
