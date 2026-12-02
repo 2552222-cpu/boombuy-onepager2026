@@ -99,7 +99,7 @@ export default function Testimonials() {
       style={{ background: BG, fontFamily: "var(--font-heebo), Heebo, Arial, sans-serif", scrollMarginTop: 90, overflow: "hidden" }}
     >
       <style>{`
-        @media (max-width:768px){ #testimonials{ scroll-margin-top:72px; } .tm-scroller::-webkit-scrollbar{ display:none; } }
+        @media (max-width:768px){ #testimonials{ scroll-margin-top:72px; } .tm-scroller::-webkit-scrollbar{ display:none; } .tm-scroller:focus-visible{ outline:3px solid #131519; outline-offset:3px; border-radius:8px; } }
         .tm-card{ transition: transform .3s ease, box-shadow .3s ease; }
         .tm-card:hover{ transform: translateY(-6px); box-shadow: 0 18px 44px rgba(19,21,25,0.12); }
         @media (prefers-reduced-motion: reduce){ .tm-card, .tm-scroller > div{ transition:none !important; } .tm-card:hover, .tm-scroller > div{ transform:none !important; } }
@@ -126,6 +126,9 @@ export default function Testimonials() {
               ref={scrollerRef}
               onScroll={onScroll}
               className="tm-scroller"
+              role="region"
+              aria-label="המלצות של ארגונים"
+              tabIndex={0}
               style={{
                 display: "flex",
                 alignItems: "flex-start",
