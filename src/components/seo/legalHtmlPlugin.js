@@ -1,6 +1,7 @@
 import { buildSync } from "esbuild";
 import { createRequire } from "node:module";
 import path from "node:path";
+import process from "node:process";
 
 // Render the existing legal React components, so fallback copy cannot drift.
 export default function legalHtmlPlugin() {

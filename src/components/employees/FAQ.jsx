@@ -38,6 +38,9 @@ export default function FAQ() {
         .faq-chev{ transition:transform .4s cubic-bezier(.34,1.56,.64,1); flex:0 0 auto; color:${CORAL}; }
         .faq-question[aria-expanded="true"] .faq-chev{ transform:rotate(180deg); }
         .faq-a{ color:${BODY}; font-size:clamp(15px,1.25vw,18px); line-height:1.7; margin:0; padding:0 4px 22px; }
+        .faq-link{ color:#C24A2C; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+        .faq-link:hover{ color:${CHARCOAL}; }
+        .faq-link:focus-visible{ outline:3px solid rgba(244,122,90,0.55); outline-offset:2px; border-radius:6px; }
         .faq-more{ display:flex; align-items:center; gap:8px; margin:24px auto 0; height:48px; padding:0 22px; border-radius:999; border:1.5px solid rgba(19,21,25,0.16); background:#fff; color:${CHARCOAL}; font-family:inherit; font-weight:700; font-size:16px; cursor:pointer; transition: transform .18s ease, box-shadow .18s ease; }
         .faq-more:hover{ transform: translateY(-1px); box-shadow:0 8px 20px rgba(19,21,25,0.10); }
         .faq-more:active{ transform: scale(0.98); }

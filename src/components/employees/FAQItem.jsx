@@ -15,7 +15,15 @@ export default function FAQItem({ item, index }) {
         </button>
       </h3>
       <div id={answerId} role="region" aria-labelledby={questionId} hidden={!expanded}>
-        <p className="faq-a">{item.a}</p>
+        <p className="faq-a">
+          {item.a}
+          {(item.links || []).map((l) => (
+            <React.Fragment key={l.href}>
+              {" "}
+              <a className="faq-link" href={l.href}>{l.text}</a>
+            </React.Fragment>
+          ))}
+        </p>
       </div>
     </div>
   );
