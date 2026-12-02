@@ -45,7 +45,7 @@ function CaptionContent({ activeScene, reducedMotion, strip }) {
   const smallSize = strip ? 17 : "clamp(16px,1.4vw,20px)";
   const fade = reducedMotion ? "none" : "opacity 180ms ease-out";
   const layer = (text, i, style) => (
-    <div aria-hidden={i !== activeScene} style={{ gridArea: "1 / 1", opacity: i === activeScene ? 1 : 0, transition: fade, pointerEvents: "none", ...style }}>{text}</div>
+    <div key={i} aria-hidden={i !== activeScene} style={{ gridArea: "1 / 1", opacity: i === activeScene ? 1 : 0, transition: fade, pointerEvents: "none", ...style }}>{text}</div>
   );
   return (
     <div dir="rtl" style={{ textAlign: "right" }}>
