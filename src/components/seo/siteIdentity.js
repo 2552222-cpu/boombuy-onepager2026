@@ -10,8 +10,8 @@ export const CONTACT = {
 };
 export const ORGANIZATION_JSON_LD = {
   "@context": "https://schema.org", "@type": "Organization",
-  "@id": SITE_ORIGIN + "/#organization", name: "boombuy", alternateName: "בום ביי",
-  url: SITE_ORIGIN + "/",
+  "@id": CONTACT.companyUrl + "#organization", name: "boombuy", alternateName: ["בומביי", "בום ביי"],
+  url: CONTACT.companyUrl,
   logo: "https://media.base44.com/images/public/69e48538aaee477b09fc7b49/4cebf7412_15.png",
   description: "פלטפורמה ישראלית שמקימה ומפעילה מועדון הטבות לעובדים במותג הארגון.",
   contactPoint: {
