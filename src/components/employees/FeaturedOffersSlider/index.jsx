@@ -698,7 +698,7 @@ function Card({ offer, index, cardW, imgH, loadImages, isCenter, depth, floating
           srcSet={loadImages ? offerSrcSet(offer.img) : undefined}
           sizes={`${cardW}px`}
           loading="lazy"
-          fetchPriority="low"
+          fetchpriority="low"
           decoding="async"
           width={640}
           height={780}

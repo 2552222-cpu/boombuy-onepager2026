@@ -31,11 +31,11 @@ export default function MobileHeroMedia({ reducedMotion, buttonStyle }) {
       <img src={heroSrc(BEFORE_IMG)} srcSet={heroSrcSet(BEFORE_IMG)}
         sizes={HERO_SIZES} alt={showBefore ? 'מנהלת רווחה בעומס' : ''} width={1600} height={900}
         onLoad={() => setBeforeReady(true)}
-        fetchPriority="high" loading="eager" decoding="async" onError={(event) => imageFallback(event, BEFORE_IMG)}
+        fetchpriority="high" loading="eager" decoding="async" onError={(event) => imageFallback(event, BEFORE_IMG)}
         style={{ ...imageStyle, zIndex: 3, opacity: showBefore ? 1 : 0, transition: fade }} />
       {loadAfter && <img src={heroSrc(AFTER_IMG)} srcSet={heroSrcSet(AFTER_IMG)}
         sizes={HERO_SIZES} alt={showAfter ? 'מנהלת רווחה רגועה עם קפה' : ''} width={1600} height={900}
-        fetchPriority="low" loading="eager" decoding="async" onLoad={afterLoaded} onError={(event) => imageFallback(event, AFTER_IMG)}
+        fetchpriority="low" loading="eager" decoding="async" onLoad={afterLoaded} onError={(event) => imageFallback(event, AFTER_IMG)}
         ref={(image) => { if (image?.complete && image.naturalWidth > 0 && !afterReady) setAfterReady(true); }}
         style={{ ...imageStyle, zIndex: 4, opacity: showAfter ? 1 : 0, transition: fade }} />}
       {phase === 'failed' && <button type="button" onClick={start} style={buttonStyle} aria-label="להפעיל את הסרטון">
