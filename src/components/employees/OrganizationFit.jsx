@@ -4,7 +4,6 @@ import { base44 } from "@/api/base44Client";
 import { scrollToId } from "./uiHelpers";
 import { RevealHeading, RevealBlock } from "./motion";
 import { readLeadSource } from "@/lib/leadSource";
-import { leadMeasurementUrl, getOpenAIClickReference } from "@/lib/leadMeasurement";
 import { trackLinkedInConversion } from "@/lib/linkedin";
 import { LINKEDIN_CONV_LEAD } from "@/lib/siteConfig";
 
@@ -86,8 +85,6 @@ export default function OrganizationFit() {
   const [step, setStep] = useState(0); // 0..2 questions, 3 = details form
   const [answers, setAnswers] = useState({});
   const [form, setForm] = useState({ fullName: "", orgName: "", phone: "", email: "", consent: false });
-  const [measurementConsent, setMeasurementConsent] = useState(false);
-  const [measurementUrl, setMeasurementUrl] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -101,7 +98,6 @@ export default function OrganizationFit() {
   // Stable submit id per lead — reused on retry of the SAME lead (lets a server-side
   // dedup work). Not a browser-only idempotency lock.
   const sessionIdRef = useRef("");
-  const measurementEventIdRef = useRef(""); // Independent of lead/customer/session identifiers.
   // The key of whichever step is currently rendered (so the entering element's
   // onAnimationComplete — not the exiting one's — clears the lock).
   const currentKeyRef = useRef("q-0");
@@ -227,7 +223,7 @@ export default function OrganizationFit() {
       utm_term: source.utm_term || "",
       referrer_host: source.referrer_host || "",
       is_test: /^QA-BOOMBUY\b/i.test(form.orgName.trim()),
-      measurement_consent: measurementConsent,
+      measurement_consent: false,
       consent_recorded_at: new Date().toISOString(),
       landing_url: source.landing_url || "",
     };
@@ -246,8 +242,6 @@ export default function OrganizationFit() {
     submittingRef.current = false;
     setSubmitting(false);
     setSubmitted(true);
-    if (measurementConsent && !measurementEventIdRef.current) measurementEventIdRef.current = genSessionId();
-    setMeasurementUrl(leadMeasurementUrl({ consent: measurementConsent, eventId: measurementEventIdRef.current, isTest: payload.is_test, oppref: getOpenAIClickReference() }));
     if (!payload.is_test) {
     try {
       base44.analytics.track({
@@ -358,7 +352,6 @@ export default function OrganizationFit() {
                 >
                   הפרטים התקבלו.
                 </h3>
-                {measurementUrl && <img src={measurementUrl} width="1" height="1" alt="" aria-hidden="true" referrerPolicy="origin" style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none" }} />}
                 <p style={{ color: "#6E7177", fontSize: 16, margin: 0, textAlign: "center" }}>
                   נחזור אליכם לתיאום שיחת היכרות.
                 </p>
@@ -460,10 +453,6 @@ export default function OrganizationFit() {
                       style={{ width: 20, height: 20, marginTop: 2, accentColor: CORAL, flex: "0 0 auto" }}
                     />
                     <span>אני מאשר/ת ל-boombuy ליצור איתי קשר לשיחת היכרות ולתיאום הדגמה אם ארצה.</span>
-                  </label>
-                  <label style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: 14, color: "#3A3C42", cursor: "pointer", lineHeight: 1.5 }}>
-                    <input type="checkbox" checked={measurementConsent} onChange={(e) => setMeasurementConsent(e.target.checked)} style={{ width: 20, height: 20, marginTop: 2, accentColor: CORAL, flex: "0 0 auto" }} />
-                    <span>אפשר למדוד את הצלחת הפנייה באמצעות OpenAI. פרטי הקשר שמילאתי לא יישלחו ל־OpenAI. האישור לבחירתי ואינו תנאי לשליחת הטופס.</span>
                   </label>
                   <a href="/privacy.html" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", fontSize: 13, color: "#6E7177", textDecoration: "underline", marginTop: 2 }}>מדיניות הפרטיות</a>
 
