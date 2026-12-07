@@ -1,0 +1,51 @@
+{
+  "name": "IndexNowCrawlState",
+  "type": "object",
+  "properties": {
+    "host": {
+      "type": "string"
+    },
+    "signatures": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_http_status": {
+      "type": "number"
+    },
+    "baseline_note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "host",
+    "signatures"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
