@@ -16,7 +16,7 @@ function canonicalUrls(xml) {
   return urls;
 }
 async function publicText(url, type) {
-  const r = await fetch(url, {cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000)});
+  const r = await fetch(url, {cache:'no-store',redirect:'manual',signal:AbortSignal.timeout(10000)});
   if (r.status !== 200 || !type.test(r.headers.get('content-type') || '')) throw Error('asset_http_' + r.status);
   return r.text();
 }
@@ -64,7 +64,7 @@ export default async function(req) {
     stage='submission';
     const r=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json; charset=utf-8'},
       body:JSON.stringify({host:'boombuyonepage.com',key,keyLocation:keyUrl,urlList}),
-      redirect:'error',signal:AbortSignal.timeout(15000)});
+      redirect:'manual',signal:AbortSignal.timeout(15000)});
     if (![200,202].includes(r.status)) return Response.json({accepted:false,status:r.status,submitted:0},{status:502});
     stage='save_receipt';
     await client.asServiceRole.entities.IndexNowCrawlState.update(old.id,{host:'boombuyonepage.com',signatures,submitted_at:new Date().toISOString(),last_http_status:r.status});
