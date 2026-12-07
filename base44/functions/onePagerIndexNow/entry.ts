@@ -71,7 +71,7 @@ export default async function(req) {
     return Response.json({accepted:true,status:r.status,submitted:urlList.length,indexed:false});
   } catch(error) {
     console.error(JSON.stringify({operation:'onePagerIndexNow',stage,error:String(error.message).slice(0,180)}));
-    return Response.json({accepted:false,error:'assets_or_service_unavailable',stage,submitted:0},{status:503});
+    return Response.json({accepted:false,error:'assets_or_service_unavailable',stage,submitted:0,reason:stage==='assets'?String(error.message).slice(0,180):'see_internal_log'},{status:503});
   }
 }
 
