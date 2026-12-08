@@ -30,9 +30,9 @@ function Card({ t, isMobile }) {
       }}
     >
       <div dir="ltr" style={{ height: 44, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 18 }}>
-        <NormalizedLogo src={t.logo} alt={t.name} height={38} maxWidth={150} />
+        {t.logo && <NormalizedLogo src={t.logo} alt={t.name} height={38} maxWidth={150} />}
       </div>
-      <p style={{ fontSize: isMobile ? 19 : 22, fontWeight: 600, color: "#17191D", lineHeight: 1.45, letterSpacing: "-0.01em", margin: 0 }}>
+      <p style={{ fontSize: isMobile ? 19 : 22, fontWeight: 600, color: "#17191D", lineHeight: 1.45, letterSpacing: "-0.01em", margin: 0, whiteSpace: "pre-line" }}>
         ״{t.text}״
       </p>
       <div style={{ height: 1, background: "rgba(19,21,25,0.08)", margin: "18px 0" }} />
