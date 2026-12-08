@@ -1,6 +1,11 @@
 // Existing approved quotations, names, roles and assets; reproduced without edits.
 export const TESTIMONIALS = [
   {
+    // Approved by the author on 8.12.2026. No logo: none was provided for the employees' organization.
+    name: "רחלי לוגסי", role: "יו״ר ארגון עובדי הבנק הבינלאומי",
+    text: "בומביי? מקצוענים!!\nהעובדים שלנו מקבלים מהם כל יום הטבה חדשה, וגם תוכן שכיף לפתוח.\nהתחיל אצלנו בוועד, והיום גם הבנק עובד איתם. זה אומר הכל.",
+  },
+  {
     name: "יניב דוד", role: "מזכיר כללי, ארגון העובדים בבנק לאומי",
     logo: "https://media.base44.com/images/public/69e48538aaee477b09fc7b49/333366c6f_.png",
     text: "ההשקעה הטובה ביותר שעשינו למען העובדים. העובדים מדברים על זה יום יום.",
