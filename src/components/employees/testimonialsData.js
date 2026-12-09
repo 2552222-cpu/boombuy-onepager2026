@@ -7,7 +7,7 @@ export const TESTIMONIALS = [
     text: "בומביי? מקצוענים!!\nהעובדים שלנו מקבלים מהם כל יום הטבה חדשה, וגם תוכן שכיף לפתוח.\nהתחיל אצלנו בוועד, והיום גם הבנק עובד איתם. זה אומר הכל.\nאנשי מקצוע מהרגע הראשון. ממליצה בחום.",
   },
   {
-    // Written on the committee's letterhead, 9.12.2026; shortened from the letter's own sentences. Publication approved by Ari 9.12; Eran Mintz's own approval of the short text is still pending.
+    // Written on the committee's letterhead, 9.12.2026; shortened from the letter's own sentences. Ari reported 9.12 that Eran Mintz approved publication after speaking with Avi Sharbit.
     name: "ערן מינץ", role: "ארגון עובדי מזרחי טפחות",
     text: "אנו רואים בבומביי שותפים משמעותיים לעשייה שלנו בתחום רווחת העובדים.\nהמועדון מאפשר לנו להעניק לעובדים הטבות איכותיות וחיסכון משמעותי בהוצאותיהם.\nבסקר שביעות רצון בקרב אלפי משתמשי המועדון: 95% הכרות עם המועדון ו-85% שביעות רצון גבוהה.",
   },
