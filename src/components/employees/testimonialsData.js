@@ -8,6 +8,7 @@ export const TESTIMONIALS = [
   },
   {
     // Written on the committee's letterhead, 9.12.2026; shortened from the letter's own sentences. Ari reported 9.12 that Eran Mintz approved publication after speaking with Avi Sharbit.
+    logo: "/images/mizrahi-tefahot.webp", // Mizrahi Tefahot logo added at Ari's request, 9.12.2026 (same file as boombuy.co.il/images/union2026/logos/11.webp).
     name: "ערן מינץ", role: "ארגון עובדי מזרחי טפחות",
     text: "אנו רואים בבומביי שותפים משמעותיים לעשייה שלנו בתחום רווחת העובדים.\nהמועדון מאפשר לנו להעניק לעובדים הטבות איכותיות וחיסכון משמעותי בהוצאותיהם.\nבסקר שביעות רצון בקרב אלפי משתמשי המועדון: 95% הכרות עם המועדון ו-85% שביעות רצון גבוהה.",
   },
