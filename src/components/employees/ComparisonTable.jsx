@@ -4,7 +4,7 @@ import { base44 } from "@/api/base44Client";
 
 const BG = "#F7F7F4";
 const CHARCOAL = "#17191D";
-const CORAL = "#F47A5A";
+const CORAL = "#286AA0";
 const TODAY_BG = "rgba(19,21,25,0.045)";
 const TODAY_DOT = "#9AA0A6";
 const BOOM_BG = "#FFFFFF";
