@@ -19,7 +19,7 @@ export default function GlobalHeader() {
             alt="boombuy"
             width={360}
             height={120}
-            className="h-12 md:h-16 w-auto object-contain"
+            className="h-[62px] md:h-[82px] w-auto max-w-[min(58vw,246px)] object-contain"
             onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "https://media.base44.com/images/public/69e48538aaee477b09fc7b49/4cebf7412_15.png"; }}
           />
         </div>
