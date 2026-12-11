@@ -6,7 +6,7 @@ import { CHARCOAL, WARM_WHITE } from "./hero/heroShared";
 import InlineLogoRail from "@/components/employees/InlineLogoRail";
 import MobileHeroMedia from "@/components/employees/hero/MobileHeroMedia";
 
-const CORAL = "#F47A5A";
+const CORAL = "#286AA0";
 const EASE = [0.22, 1, 0.36, 1];
 
 export default function HeroTransformation() {
