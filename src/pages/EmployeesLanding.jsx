@@ -55,6 +55,8 @@ export default function EmployeesLanding() {
   return (
     <div
       className="bb-onepager"
+      id="onepager-start"
+      tabIndex={-1}
       dir="rtl"
       style={{
         overflowX: "clip",
@@ -66,7 +68,7 @@ export default function EmployeesLanding() {
       <GlobalHeader />
       <main id="main-content" tabIndex={-1}>
       <HeroTransformation />
-      <FeaturedOffersSlider />
+      <FeaturedOffersSlider backTarget="onepager-start" />
       <ExperienceFilm />
       <PlatformExplanation />
       <OfferPaths />
@@ -77,7 +79,7 @@ export default function EmployeesLanding() {
       <ProgramDetails />
       <FAQ />
       </main>
-      <GlobalFooter accessibilityControl={<AccessibilityWidget />} />
+      <GlobalFooter backTarget="onepager-start" accessibilityControl={<AccessibilityWidget />} />
     </div>
   );
 }

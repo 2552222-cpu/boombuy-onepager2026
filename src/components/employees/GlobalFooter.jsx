@@ -1,11 +1,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { scrollToId } from "./uiHelpers";
 
 // WhatsApp lives in the footer only on this page (also on desktop) — no floating button
 // that competes with the main "בדיקת התאמה" action. Link + phone number preserved.
 const WA_URL = "https://wa.me/972542552222";
 
-export default function GlobalFooter({ accessibilityControl } = {}) {
+export default function GlobalFooter({ accessibilityControl, backTarget } = {}) {
   const year = new Date().getFullYear();
   return (
     <footer className="bg-white" style={{ overflowX: "hidden", maxWidth: "100vw" }} dir="rtl">
@@ -30,6 +31,13 @@ export default function GlobalFooter({ accessibilityControl } = {}) {
             </p>
             <nav className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1 pt-1" aria-label="קישורי תחתית העמוד">
               {accessibilityControl}
+              {backTarget&&<a href={"#"+backTarget} className="bb-gallery-back" onClick={e=>{
+                const target=document.getElementById(backTarget);
+                if(!target) return;
+                e.preventDefault();
+                target.focus({preventScroll:true});
+                scrollToId(backTarget);
+              }}>חזרה לראש העמוד</a>}
               <Link to="/accessibility.html" className="text-xs md:text-sm text-muted-foreground hover:text-primary transition-colors">
                 הצהרת נגישות
               </Link>
