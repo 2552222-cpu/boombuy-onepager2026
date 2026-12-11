@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import GlobalHeader from "../components/employees/GlobalHeader";
 import HeroTransformation from "../components/employees/HeroTransformation";
+import ClubPreview from "../components/employees/ClubPreview";
 import PlatformExplanation from "../components/employees/PlatformExplanation";
 import FeaturedOffersSlider from "../components/employees/FeaturedOffersSlider";
 import ExperienceFilm from "../components/employees/ExperienceFilm";
@@ -85,6 +86,7 @@ export default function EmployeesLanding() {
       <AboutContact />
       <ProgramDetails />
       <FAQ />
+      <ClubPreview />
       <OrganizationFit />
       <BookDemo />
       </main>
