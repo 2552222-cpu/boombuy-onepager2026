@@ -72,8 +72,6 @@ export default function HeroTransformation() {
 
   const proof = [
     { num: 300, suffix: "+", small: "ארגונים כבר איתנו", ltr: true },
-    { num: 8, suffix: " מתוך 10", small: "עובדים מצטרפים תוך שבועות" },
-    { num: 0, suffix: "", small: "ארגונים עזבו" },
   ];
 
   return (
