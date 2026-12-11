@@ -47,7 +47,7 @@ export default function OperationSteps() {
       <style>{`
         @media (max-width:768px){ #operation-steps{ scroll-margin-top:72px; }
           .os-list{ position:relative; }
-          .os-line{ position:absolute; right:15px; top:16px; bottom:16px; width:2px; background:rgba(244,122,90,0.25); }
+          .os-line{ position:absolute; right:15px; top:16px; bottom:16px; width:2px; background:rgba(117,44,185,0.25); }
         }
       `}</style>
 
@@ -72,7 +72,7 @@ export default function OperationSteps() {
 
         {/* Desktop progress line */}
         <div className="os-desktop-line">
-          <div style={{ position: "relative", width: "70%", maxWidth: 600, height: 2, margin: "0 auto 30px", background: "rgba(244,122,90,0.15)", borderRadius: 999 }}>
+          <div style={{ position: "relative", width: "70%", maxWidth: 600, height: 2, margin: "0 auto 30px", background: "rgba(117,44,185,0.15)", borderRadius: 999 }}>
             <motion.div style={{ position: "absolute", inset: 0, background: CORAL, transformOrigin: "right", scaleX: reduce ? 1 : lineScale, borderRadius: 999 }} />
           </div>
         </div>

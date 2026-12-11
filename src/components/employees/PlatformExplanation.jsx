@@ -6,18 +6,18 @@ import { RevealHeading, RevealBlock, EASE } from "./motion";
 import { SECTION } from "./layoutTokens";
 import { PRODUCT_EXPLANATION, OPERATING_MODEL } from "@/components/employees/homeContent";
 
-const PANEL_BG = "#15171B";
-const PANEL_GRADIENT = "radial-gradient(circle at 50% 18%, rgba(244,122,90,0.10), transparent 40%)";
+const PANEL_BG = "#231733";
+const PANEL_GRADIENT = "radial-gradient(circle at 50% 18%, rgba(117,44,185,0.10), transparent 40%)";
 const WHITE = "#FFFFFF";
-const CORAL = "#286AA0";
+const CORAL = "#E2B4FC";
 const TEXT_MUTED = "rgba(255,255,255,0.74)";
 const CARD_BG = "rgba(255,255,255,0.055)";
 const CARD_BORDER = "rgba(255,255,255,0.10)";
 
 const CARDS = [
-  { icon: Gift, kicker: "לעובדים", text: "הטבה חדשה כל בוקר, וולנס, תרבות וחופשות. כל השנה." },
+  { icon: Gift, kicker: "לעובדים", text: "הטבות חדשות כל השנה: קניות, תרבות, וולנס וחופשות." },
   { icon: Building2, kicker: "לארגון", text: "המועדון מופיע בשם ובמיתוג של הארגון." },
-  { icon: Coffee, kicker: "לרווחה", text: "אנחנו מטפלים בהקמה, בתפעול ובשירות לעובדים. אתם מאשרים איתנו את התוכנית." },
+  { icon: Coffee, kicker: "לרווחה", text: "אתם בוחרים מה להציע. אנחנו מטפלים בהקמה, בתפעול ובשירות." },
 ];
 
 export default function PlatformExplanation() {
@@ -85,7 +85,7 @@ export default function PlatformExplanation() {
               as="h2"
               style={{ color: WHITE, fontSize: `clamp(28px,4.4vw,60px)`, fontWeight: SECTION.H2_WEIGHT, lineHeight: 1.12, letterSpacing: "-0.025em", margin: 0 }}
             >
-              מה העובדים מקבלים<br />ומה נשאר בידיים שלכם.
+              מה העובדים מקבלים<br />ומה אתם בוחרים?
             </RevealHeading>
 
             <RevealBlock
@@ -107,16 +107,16 @@ export default function PlatformExplanation() {
           {isMobile ? (
             // Stack the three value cards (employees / org / welfare) vertically so
             // the welfare card is visible without scrolling a second carousel.
-            <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 34 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 24 }}>
               {CARDS.map((c) => {
                 const Icon = c.icon;
                 return (
-                  <div key={c.kicker} className="pe-card" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}`, borderRadius: 24, padding: "26px 24px", boxSizing: "border-box", textAlign: "right" }}>
-                    <span style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(244,122,90,0.14)", color: CORAL, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                  <div key={c.kicker} className="pe-card" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}`, borderRadius: 24, padding: "18px 18px", boxSizing: "border-box", textAlign: "right" }}>
+                    <span style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(117,44,185,0.14)", color: CORAL, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
                       <Icon size={24} strokeWidth={2.2} />
                     </span>
-                    <p style={{ color: CORAL, fontSize: 16, fontWeight: 600, margin: "14px 0 0", letterSpacing: "-0.01em" }}>{c.kicker}</p>
-                    <p style={{ color: "rgba(255,255,255,0.78)", fontSize: "clamp(16px,1.1vw,18px)", fontWeight: 400, lineHeight: 1.6, margin: "10px 0 0" }}>{c.text}</p>
+                    <p style={{ color: CORAL, fontSize: 16, fontWeight: 600, margin: "8px 0 0", letterSpacing: "-0.01em" }}>{c.kicker}</p>
+                    <p style={{ color: "rgba(255,255,255,0.78)", fontSize: "clamp(16px,1.1vw,18px)", fontWeight: 400, lineHeight: 1.6, margin: "5px 0 0" }}>{c.text}</p>
                   </div>
                 );
               })}
@@ -137,11 +137,11 @@ export default function PlatformExplanation() {
                   className="pe-card"
                   style={{ flex: "1 1 280px", maxWidth: 360, background: CARD_BG, border: `1px solid ${CARD_BORDER}`, borderRadius: 24, padding: "30px 28px", boxSizing: "border-box", textAlign: "right" }}
                 >
-                  <span style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(244,122,90,0.14)", color: CORAL, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                  <span style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(117,44,185,0.14)", color: CORAL, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
                     <c.icon size={24} strokeWidth={2.2} />
                   </span>
-                  <p style={{ color: CORAL, fontSize: 16, fontWeight: 600, margin: "14px 0 0", letterSpacing: "-0.01em" }}>{c.kicker}</p>
-                  <p style={{ color: "rgba(255,255,255,0.78)", fontSize: "clamp(16px,1.15vw,18px)", fontWeight: 400, lineHeight: 1.6, margin: "10px 0 0" }}>{c.text}</p>
+                  <p style={{ color: CORAL, fontSize: 16, fontWeight: 600, margin: "8px 0 0", letterSpacing: "-0.01em" }}>{c.kicker}</p>
+                  <p style={{ color: "rgba(255,255,255,0.78)", fontSize: "clamp(16px,1.15vw,18px)", fontWeight: 400, lineHeight: 1.6, margin: "5px 0 0" }}>{c.text}</p>
                 </motion.div>
               ))}
             </motion.div>

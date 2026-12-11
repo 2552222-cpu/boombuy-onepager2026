@@ -14,7 +14,7 @@ export const SECTION = {
   H2_LH: 1.12,
   H2_WEIGHT: 800,
   CHARCOAL: "#17191D",
-  CORAL_TEXT: "#C24A2C",
+  CORAL_TEXT: "#55208C",
   // Kicker above h2
   KICKER_SIZE: 13,
   KICKER_WEIGHT: 700,
@@ -27,7 +27,7 @@ export const SECTION = {
   BTN_H: 52,
   BTN_RADIUS: 999,
   BTN_BG: "#17191D",
-  BTN_CORAL: "#F47A5A",
+  BTN_CORAL: "#752CB9",
   // Alternating section backgrounds (no two adjacent the same)
   BG_WARM: "#FBFAF8",
   BG_WHITE: "#FFFFFF",

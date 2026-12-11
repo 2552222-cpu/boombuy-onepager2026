@@ -255,7 +255,7 @@ export default function ExperienceFilm() {
               aspectRatio: "16 / 9",
               borderRadius: isMobile ? 20 : 34,
               overflow: "hidden",
-              background: "#0B0C0F",
+              background: "#231733",
               boxShadow:
                 "0 24px 70px rgba(0,0,0,0.14), 0 8px 24px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(255,255,255,0.18)",
             }}
@@ -335,7 +335,7 @@ export default function ExperienceFilm() {
           {strip && (
             <div
               style={{
-                background: "#0B0C0F",
+                background: "#231733",
                 padding: "14px 16px",
               }}
             >
