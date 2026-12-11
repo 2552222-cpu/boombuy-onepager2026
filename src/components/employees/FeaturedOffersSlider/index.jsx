@@ -139,7 +139,7 @@ function Photo({offer}){
  const [x,y,w,h]=FRAMES[offer.id], box=[x,y*1.25,w,h*1.25];
  return <svg role="img" aria-label={offer.productName} viewBox={box.join(" ")} preserveAspectRatio="xMidYMid meet">
    <defs><clipPath id={clip}><rect x={box[0]} y={box[1]} width={box[2]} height={box[3]} rx="1.4"/></clipPath></defs>
-   <image href={offer.img} width="100" height="125" preserveAspectRatio="none" clipPath={\`url(#\${clip})\`} />
+   <image href={offer.img} width="100" height="125" preserveAspectRatio="none" clipPath={"url(#"+clip+")"} />
  </svg>;
 }
 const money=(n)=><bdi dir="ltr">{n} ₪</bdi>;

@@ -92,7 +92,7 @@ export default function HeroTransformation() {
 
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: isMobile ? "0 16px" : "0 32px", display: "flex", flexDirection: "column", alignItems: "center" }}>
         <motion.div style={{ marginTop: isMobile ? 18 : 26, marginBottom: isMobile ? 16 : 28, textAlign: "center", width: "100%" }}>
-          <h1 style={{ color: CHARCOAL, fontSize: "clamp(30px,6.2vw,60px)", fontWeight: 700, lineHeight: 1.14, margin: "0 auto", maxWidth: "19ch", textWrap: "balance" }}>
+          <h1 style={{ color: CHARCOAL, fontSize: "clamp(30px,6.2vw,60px)", fontWeight: 700, lineHeight: 1.14, margin: "0 auto", maxWidth: isMobile ? "19ch" : "25ch", textWrap: "balance" }}>
             {HOME_HEADING}
           </h1>
           <p style={{ color: "#3A3C42", fontSize: "clamp(16px,2.45vw,20px)", fontWeight: 400, lineHeight: 1.58, margin: "14px auto 0", maxWidth: "43ch", textWrap: "pretty" }}>
@@ -104,7 +104,7 @@ export default function HeroTransformation() {
         </motion.div>
 
         <div className="bb-hero-frame" style={{ display: "flex", justifyContent: "center" }}>
-          <motion.div style={{ width: "100%", y: (reducedMotion || isMobile) ? 0 : mediaY, scale: (reducedMotion || isMobile) ? 1 : mediaScale }}>
+          <motion.div style={{ width: "100%" }}>
             <motion.div
               initial={(reducedMotion || isMobile) ? false : { scale: 0.985 }}
               animate={(reducedMotion || isMobile) ? {} : { scale: 1 }}
@@ -144,7 +144,6 @@ export default function HeroTransformation() {
           ))}
         </div>
 
-        {isNarrow && <InlineLogoRail />}
       </div>
     </section>
   );

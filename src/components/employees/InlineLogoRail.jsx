@@ -30,7 +30,7 @@ export default function InlineLogoRail() {
       style={{
         width: "100%",
         minWidth: 0,
-        marginTop: 40,
+        marginTop: 0,
         overflow: "hidden",
         WebkitMaskImage: "linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)",
         maskImage: "linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)",
