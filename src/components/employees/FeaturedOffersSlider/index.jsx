@@ -17,7 +17,7 @@ const OFFERS = [
     priceOld: "519",
     priceNew: "299",
     saving: "220",
-    desc: "נעלי SAMBA · אדידס דגם samba og · במחיר בלעדי לעובדים.",
+    desc: "נעלי אדידס מדגם סמבה OG.",
     img: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/b7485969d_-2026-02-18T150744909.png",
   },
   {
@@ -25,7 +25,7 @@ const OFFERS = [
     num: 2,
     cat: "כל בוקר הטבה חדשה",
     brand: "Kate Hill",
-    productName: "מזוודות קייט היל",
+    productName: "שלוש מזוודות קייט היל",
     labelOld: "מחיר שוק",
     priceOld: "1,999",
     priceNew: "249",
@@ -43,7 +43,7 @@ const OFFERS = [
     priceOld: "350",
     priceNew: "77",
     saving: "273",
-    desc: "המחזמר קזבלן בכיכובו של איתי לוי · הבימה · כרטיס בלעדי לעובדים במחיר מיוחד.",
+    desc: "כרטיס למחזמר קזבלן בהבימה, בכיכובו של איתי לוי.",
     img: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/bb4b910ed_-2026-03-22T140039783.png",
   },
   {
@@ -56,7 +56,7 @@ const OFFERS = [
     priceOld: "499",
     priceNew: "224",
     saving: "275",
-    desc: "טייץ יוגה פרימיום של Alo Yoga · בד נושם, גמיש ומחמיא · במחיר בלעדי לעובדים.",
+    desc: "טייץ יוגה של Alo Yoga מבד גמיש ונושם.",
     img: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/82cf01fcc_87.png",
   },
   {
@@ -64,12 +64,12 @@ const OFFERS = [
     num: 5,
     cat: "נופש וחופשות",
     brand: "BoBo TLV",
-    productName: "לילה מפנק ב-BoBo תל אביב",
+    productName: "לילה לזוג במלון בובו תל אביב",
     labelOld: "מחיר שוק",
     priceOld: "1,790",
     priceNew: "899",
     saving: "891",
-    desc: "לילה מפנק ב-BoBo תל אביב · כולל לינה, עיסוי זוגי וארוחת בוקר זוגית.",
+    desc: "לילה לזוג במלון בובו תל אביב · כולל לינה, עיסוי זוגי וארוחת בוקר זוגית.",
     img: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/cf3b11fa5_-2026-03-22T133529822.png",
   },
   {
@@ -77,12 +77,12 @@ const OFFERS = [
     num: 6,
     cat: "חשמל ואלקטרוניקה",
     brand: "Nespresso",
-    productName: "נספרסו Inissia + מקציף + 60 קפסולות",
+    productName: "מכונת נספרסו עם מקציף וקפסולות",
     labelOld: "מחיר שוק",
     priceOld: "833",
     priceNew: "589",
     saving: "244",
-    desc: "מכונת נספרסו Inissia כולל מקציף חלב, 60 קפסולות ומשלוח · הכל במחיר בלעדי לעובדים.",
+    desc: "מכונת נספרסו מדגם Inissia, עם מקציף חלב, 60 קפסולות ומשלוח.",
     img: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/96816d966_92.png",
   },
   {
@@ -95,7 +95,7 @@ const OFFERS = [
     priceOld: "3,388",
     priceNew: "2,499",
     saving: "889",
-    desc: "סמסונג גלאקסי S25+ · מסך 6.7 אינץ׳ · מצלמה משולשת · AI מובנה · במחיר יבואן בלעדי.",
+    desc: "סמסונג גלאקסי S25+ עם מסך 6.7 אינץ׳ ומצלמה משולשת.",
     img: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/c7ef06ffc_-2026-02-18T141936848.png",
   },
   {
@@ -108,7 +108,7 @@ const OFFERS = [
     priceOld: "4,590",
     priceNew: "3,890",
     saving: "700",
-    desc: "iPhone 16 Pro · מעבד A18 Pro · מצלמה 48MP · טיטניום · במחיר בלעדי לעובדים.",
+    desc: "iPhone 16 Pro עם מעבד A18 Pro, מצלמת 48MP ומסגרת טיטניום.",
     img: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/92d8c129a_-2026-02-18T150849922.png",
   },
   {
@@ -121,7 +121,7 @@ const OFFERS = [
     priceOld: "449",
     priceNew: "139",
     saving: "310",
-    desc: "שמיכת מזגן קיצית מפנקת של כיתן — כולל משלוח, במחיר בלעדי לעובדים.",
+    desc: "שמיכת מזגן קיצית של כיתן. המחיר כולל משלוח.",
     img: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/6186b6abc_-2026-03-22T123739070.png",
   },
 ];
@@ -141,6 +141,9 @@ function Photo({offer}){
    <defs><clipPath id={clip}><rect x={box[0]} y={box[1]} width={box[2]} height={box[3]} rx="1.4"/></clipPath></defs>
    <image href={offer.img} width="100" height="125" preserveAspectRatio="none" clipPath={"url(#"+clip+")"} />
  </svg>;
+}
+function MixedText({value}) {
+  return value.split(/((?:iPhone 16 Pro|S25\+|A18 Pro|48MP|Inissia|Alo Yoga|Kate Hill|OG))/).map((s,i)=>i%2?<bdi key={i} lang="en" dir="ltr">{s}</bdi>:s);
 }
 const money=(n)=><bdi dir="ltr">{n} ₪</bdi>;
 function Prices({o}){
@@ -174,7 +177,7 @@ export default function FeaturedOffersSlider(){
     {OFFERS.map((o,i)=><li key={o.id} ref={el=>cards.current[i]=el}>
       <button type="button" className="bb-offer-card" aria-haspopup="dialog" onClick={e=>open(i,e)}>
       <span className="bb-offer-media"><Photo offer={o}/></span>
-      <span className="bb-offer-copy"><bdi className="bb-offer-brand">{o.brand}</bdi><strong className="bb-offer-name">{o.productName}</strong><Prices o={o}/></span>
+      <span className="bb-offer-copy"><bdi className="bb-offer-brand">{o.brand}</bdi><strong className="bb-offer-name"><MixedText value={o.productName} /></strong><Prices o={o}/></span>
       </button>
     </li>)}
   </ul>
@@ -185,7 +188,7 @@ export default function FeaturedOffersSlider(){
       <button type="button" aria-label="הטבה קודמת" onClick={()=>setSelected((selected+OFFERS.length-1)%OFFERS.length)}><ChevronRight aria-hidden="true"/></button>
       <button type="button" aria-label="הטבה הבאה" onClick={()=>setSelected((selected+1)%OFFERS.length)}><ChevronLeft aria-hidden="true"/></button></div>
     <div className="bb-offer-media" key={o.id}><Photo offer={o}/></div>
-    <div className="bb-offer-copy"><bdi className="bb-offer-brand">{o.brand}</bdi><h3 id="bb-offer-modal-title" aria-live="polite">{o.productName}</h3><p>{o.desc}</p><Prices o={o}/><p className="bb-gallery-footnote">דוגמה מפרסום קודם. אינה הצעה בתוקף.</p></div>
+    <div className="bb-offer-copy"><bdi className="bb-offer-brand">{o.brand}</bdi><h3 id="bb-offer-modal-title" aria-live="polite"><MixedText value={o.productName} /></h3><p><MixedText value={o.desc} /></p><Prices o={o}/><p className="bb-gallery-footnote">דוגמה מפרסום קודם. אינה הצעה בתוקף.</p></div>
    </div>
   </dialog>
  </section>;
