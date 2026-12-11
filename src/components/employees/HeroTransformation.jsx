@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Calendar } from "lucide-react";
+import { ArrowDown } from "lucide-react";
+import { HOME_HEADING, HERO_EXPLANATION } from "./homeContent";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { scrollToId } from "./uiHelpers";
 import { CHARCOAL, WARM_WHITE } from "./hero/heroShared";
@@ -16,19 +17,8 @@ export default function HeroTransformation() {
 
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
-  const headingY = useTransform(scrollYProgress, [0, 1], [0, 60]);
-  const headingOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.3]);
   const mediaY = useTransform(scrollYProgress, [0, 1], [0, 40]);
   const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
-
-  const headingWords = [
-    { t: "מועדון", c: false },
-    { t: "העובדים", c: false },
-    { t: "שלכם.", c: false, br: true },
-    { t: "אנחנו", c: true },
-    { t: "מפעילים", c: true },
-    { t: "אותו.", c: true },
-  ];
 
   useEffect(() => {
     const c = () => {
@@ -98,28 +88,16 @@ export default function HeroTransformation() {
       `}</style>
 
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: isMobile ? "0 16px" : "0 32px", display: "flex", flexDirection: "column", alignItems: "center" }}>
-        <motion.div style={{ marginTop: isMobile ? 20 : 18, marginBottom: 24, textAlign: "center", width: "100%", y: (reducedMotion || isMobile) ? 0 : headingY, opacity: (reducedMotion || isMobile) ? 1 : headingOpacity }}>
-          <motion.h1
-            initial="hidden"
-            animate="show"
-            variants={{ hidden: {}, show: { transition: { staggerChildren: reducedMotion ? 0 : 0.06, delayChildren: 0.1 } } }}
-            style={{ color: CHARCOAL, fontSize: isMobile ? 30 : "clamp(34px,5.4vw,68px)", fontWeight: 800, lineHeight: isMobile ? 1.12 : 1.04, letterSpacing: isMobile ? "-0.02em" : "-0.03em", margin: 0 }}
-          >
-            {headingWords.map((w, i) => (
-              <React.Fragment key={i}>
-                <motion.span
-                  variants={{ hidden: { opacity: 1, y: reducedMotion ? 0 : 14 }, show: { opacity: 1, y: 0, transition: { duration: reducedMotion ? 0.15 : 0.5, ease: EASE } } }}
-                  style={{ display: "inline-block", color: w.c ? "#C24A2C" : CHARCOAL, willChange: "transform" }}
-                >
-                  {w.t}
-                </motion.span>
-                {w.br && isMobile ? <br /> : " "}
-              </React.Fragment>
-            ))}
-          </motion.h1>
-          <p style={{ color: "#3A3C42", fontSize: isMobile ? 15 : "clamp(15px,1.8vw,20px)", fontWeight: 500, lineHeight: 1.5, margin: isMobile ? "8px auto 16px" : "12px auto 0", maxWidth: isMobile ? 320 : 640 }}>
-            הטבה חדשה לעובדים כל בוקר, בשם הארגון. אתם מחליטים, אנחנו מבצעים.
+        <motion.div style={{ marginTop: isMobile ? 18 : 26, marginBottom: isMobile ? 16 : 28, textAlign: "center", width: "100%" }}>
+          <h1 style={{ color: CHARCOAL, fontSize: "clamp(30px,6.2vw,60px)", fontWeight: 700, lineHeight: 1.14, margin: "0 auto", maxWidth: "19ch", textWrap: "balance" }}>
+            {HOME_HEADING}
+          </h1>
+          <p style={{ color: "#3A3C42", fontSize: "clamp(16px,2.45vw,20px)", fontWeight: 400, lineHeight: 1.58, margin: "14px auto 0", maxWidth: "43ch", textWrap: "pretty" }}>
+            {HERO_EXPLANATION}
           </p>
+          <button type="button" className="bb-btn" onClick={() => scrollToId("club-preview")} style={{...btnDark, marginTop:20, minHeight:48, height:"auto", padding:"12px 20px"}}>
+            תראו איך זה ייראה אצלכם <ArrowDown size={17} aria-hidden="true" />
+          </button>
         </motion.div>
 
         <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>
@@ -147,15 +125,6 @@ export default function HeroTransformation() {
               </div>
             </motion.div>
           </motion.div>
-        </div>
-
-        {/* Below-media CTA */}
-        <div style={{ marginTop: isMobile ? 16 : 20, display: "flex", flexDirection: isMobile ? "column" : "row", flexWrap: "wrap", gap: isMobile ? 0 : 12, justifyContent: "center", alignItems: "center", width: "100%" }}>
-          <button type="button" className="bb-btn bb-pulse-btn" onClick={() => scrollToId("organization-fit")} style={{ ...btnDark, width: isMobile ? "100%" : undefined, height: isMobile ? 52 : 56, fontSize: isMobile ? 16 : "clamp(15px,1.1vw,17px)" }}>
-            <span className="bb-pulse-dot" style={{ width: 8, height: 8, borderRadius: "50%", background: CORAL, display: "inline-block", flexShrink: 0 }} />
-            <Calendar size={18} color="#fff" strokeWidth={2.4} />
-            לתיאום הדגמה של 15 דקות
-          </button>
         </div>
 
         {/* Proof row */}
