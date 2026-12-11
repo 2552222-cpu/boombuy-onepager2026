@@ -33,3 +33,16 @@
 /* Photo layer always remains above the boombuy shape and clear of the price row. */
 .bb-offer-media::before {content:"";position:absolute;inset:18% 22% 10%;z-index:-1;background:#e2b4fc;opacity:.5;clip-path:polygon(48% 2%,97% 91%,5% 91%);transform:rotate(-9deg)}
 .bb-gallery-rail{scrollbar-width:thin;scrollbar-color:#b48bce #f4edf8}
+
+.bb-gallery-count{display:none}
+@media(max-width:768px){
+ .bb-offer-gallery{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "rail" "pager" "note";row-gap:10px}
+ .bb-gallery-top{display:contents}
+ .bb-gallery-intro{grid-area:intro}
+ .bb-gallery-rail{grid-area:rail;scrollbar-width:none;min-width:0;padding-block:2px 0}
+ .bb-gallery-rail::-webkit-scrollbar{display:none}
+ .bb-gallery-rail>li{flex-basis:100%}
+ .bb-gallery-pager{grid-area:pager;justify-content:center;align-items:center;gap:12px}
+ .bb-gallery-count{display:inline-block;color:#55208c;font-size:13px;font-weight:650;min-width:60px;text-align:center}
+ .bb-offer-gallery>.bb-gallery-footnote{grid-area:note;margin-top:0;text-align:center}
+}

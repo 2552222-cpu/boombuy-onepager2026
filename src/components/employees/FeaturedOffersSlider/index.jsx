@@ -139,7 +139,7 @@ function Photo({offer}){
  if (clean) return <img src={clean} alt={offer.productName} decoding="async" />;
  const [x,y,w,h]=FRAMES[offer.id], box=[x,y*1.25,w,h*1.25];
  return <svg role="img" aria-label={offer.productName} viewBox={box.join(" ")} preserveAspectRatio="xMidYMid meet">
-   <defs><clipPath id={clip}><rect x={box[0]} y={box[1]} width={box[2]} height={box[3]} rx="1.4"/></clipPath></defs>
+   <defs><clipPath id={clip}>{offer.id==="alo_yoga" ? <polygon points="41.5,48 61.5,48 61.5,98 58.8,98 58.8,118.4 41.5,118.4"/> : <rect x={box[0]} y={box[1]} width={box[2]} height={box[3]} rx="1.4"/>}</clipPath></defs>
    <image href={fitImg(offer.img,640,800,76)} width="100" height="125" preserveAspectRatio="none" clipPath={"url(#"+clip+")"} onError={e=>{if(e.currentTarget.getAttribute("href")!==offer.img)e.currentTarget.setAttribute("href",offer.img);}} />
  </svg>;
 }
@@ -168,9 +168,10 @@ export default function FeaturedOffersSlider(){
  const close=()=>dialog.current.close();
  const o=OFFERS[selected];
  return <section id="benefits" className="bb-section bb-offer-gallery" aria-labelledby="bb-gallery-title">
-  <div className="bb-gallery-top"><div><h2 id="bb-gallery-title">ככה נראות ההטבות במועדון</h2><p>דוגמאות ממועדונים שאנחנו מפעילים. בחרו כרטיס לפרטים.</p></div>
-   <div className="bb-gallery-controls" aria-label="דפדוף בהטבות">
+  <div className="bb-gallery-top"><div className="bb-gallery-intro"><h2 id="bb-gallery-title">ככה נראות ההטבות במועדון</h2><p>דוגמאות ממועדונים שאנחנו מפעילים. בחרו כרטיס לפרטים.</p></div>
+   <div className="bb-gallery-controls bb-gallery-pager" aria-label="דפדוף בהטבות">
     <button type="button" aria-label="הטבה קודמת" onClick={()=>go(current-1)}><ChevronRight aria-hidden="true" /></button>
+    <span className="bb-gallery-count" aria-live="polite"><bdi dir="ltr">{current+1}</bdi> מתוך <bdi dir="ltr">{OFFERS.length}</bdi></span>
     <button type="button" aria-label="הטבה הבאה" onClick={()=>go(current+1)}><ChevronLeft aria-hidden="true" /></button>
    </div>
   </div>
