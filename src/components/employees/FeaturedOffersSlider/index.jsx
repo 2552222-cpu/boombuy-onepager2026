@@ -1,6 +1,9 @@
-import React,{useEffect,useRef,useState} from "react";
+import React,{useEffect,useId,useRef,useState} from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import "./gallery.css";
+import bobo from "./photo-bobo_tlv";
+import kazablan from "./photo-kazablan";
+import kitan from "./photo-kitan";
 import { base44 } from "@/api/base44Client";
 
 const OFFERS = [
@@ -124,15 +127,19 @@ const OFFERS = [
 ];
 
 
+const CLEAN_PHOTOS = { bobo_tlv:bobo, kazablan, kitan };
 const FRAMES={
- samba:[14,44,76,28], kate_hill:[26,40,48,41], kazablan:[9,33,83,36],
- alo_yoga:[36,31,24,60], bobo_tlv:[26,42,48,19],
- nespresso:[20,48,60,38], samsung:[44,48,31,51], iphone:[30,40,42,46], kitan:[18,41,66,40],
+ samba:[17,45,73,27], kate_hill:[32,43,42,37], alo_yoga:[40,33,20,55],
+ nespresso:[25,47,46,37], samsung:[45,49,29,43], iphone:[31,41,40,45],
 };
 function Photo({offer}){
- const [x,y,w,h]=FRAMES[offer.id];
- return <svg role="img" aria-label={offer.productName} viewBox={`${x} ${y*1.25} ${w} ${h*1.25}`} preserveAspectRatio="xMidYMid meet">
-   <image href={offer.img} width="100" height="125" preserveAspectRatio="none" />
+ const clip = useId();
+ const clean = CLEAN_PHOTOS[offer.id];
+ if (clean) return <img src={clean} alt={offer.productName} decoding="async" />;
+ const [x,y,w,h]=FRAMES[offer.id], box=[x,y*1.25,w,h*1.25];
+ return <svg role="img" aria-label={offer.productName} viewBox={box.join(" ")} preserveAspectRatio="xMidYMid meet">
+   <defs><clipPath id={clip}><rect x={box[0]} y={box[1]} width={box[2]} height={box[3]} rx="1.4"/></clipPath></defs>
+   <image href={offer.img} width="100" height="125" preserveAspectRatio="none" clipPath={\`url(#\${clip})\`} />
  </svg>;
 }
 const money=(n)=><bdi dir="ltr">{n} ₪</bdi>;
