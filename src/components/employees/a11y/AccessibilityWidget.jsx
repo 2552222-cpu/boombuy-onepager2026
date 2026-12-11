@@ -3,9 +3,7 @@ import { Accessibility } from "lucide-react";
 import { loadSettings, saveSettings, applySettings, DEFAULT_SETTINGS } from "./accessibilitySettings";
 import AccessibilityPanel from "./AccessibilityPanel";
 
-// Floating accessibility button pinned to the side of the screen. It opens a
-// panel of adjustments; every choice is applied to <html> (site-wide) and
-// remembered in the browser.
+// Footer trigger. Saved accessibility preferences stay available site-wide.
 export default function AccessibilityWidget() {
   const [open, setOpen] = useState(false);
   const [settings, setSettings] = useState(loadSettings);
