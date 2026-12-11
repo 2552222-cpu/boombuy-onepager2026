@@ -3,7 +3,7 @@
 export const THEME = {
   bg: "#FBFAF8", // לבן חם
   charcoal: "#17191D", // פחם
-  coral: "#F47A5A", // הדגשה
+  coral: "#286AA0", // הדגשה
   cardBg: "#FFFFFF",
   cardBorder: "rgba(23,25,29,0.06)",
   cardShadow: "0 8px 24px rgba(23,25,29,0.06)",
