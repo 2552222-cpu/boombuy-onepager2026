@@ -11,6 +11,7 @@ import { lazy, Suspense } from 'react';
 import EmployeesLanding from './pages/EmployeesLanding.jsx';
 import Privacy from './pages/Privacy';
 import AccessibilityStatement from './pages/AccessibilityStatement';
+import AccessibilityWidget from './components/employees/a11y/AccessibilityWidget';
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 const ResultsPage = lazy(() => import('./pages/ResultsPage'));
 const OrgPage = lazy(() => import('./pages/OrgPage'));
@@ -66,6 +67,11 @@ const AuthenticatedApp = () => {
           <Route path="*" element={<PageNotFound />} />
         </Routes>
         </Suspense>
+        {location.pathname !== '/' && !location.pathname.startsWith('/admin') && (
+          <footer className="bb-utility-footer" dir="rtl" aria-label="נגישות">
+            <AccessibilityWidget />
+          </footer>
+        )}
       </motion.div>
     </AnimatePresence>
   );
