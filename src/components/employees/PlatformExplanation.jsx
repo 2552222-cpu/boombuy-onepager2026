@@ -9,7 +9,7 @@ import { PRODUCT_EXPLANATION, OPERATING_MODEL } from "@/components/employees/hom
 const PANEL_BG = "#15171B";
 const PANEL_GRADIENT = "radial-gradient(circle at 50% 18%, rgba(244,122,90,0.10), transparent 40%)";
 const WHITE = "#FFFFFF";
-const CORAL = "#F47A5A";
+const CORAL = "#286AA0";
 const TEXT_MUTED = "rgba(255,255,255,0.74)";
 const CARD_BG = "rgba(255,255,255,0.055)";
 const CARD_BORDER = "rgba(255,255,255,0.10)";
