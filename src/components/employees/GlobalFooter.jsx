@@ -1,4 +1,5 @@
 import React from "react";
+import AccessibilityWidget from "./a11y/AccessibilityWidget";
 import { Link } from "react-router-dom";
 
 // WhatsApp lives in the footer only on this page (also on desktop) — no floating button
@@ -28,7 +29,8 @@ export default function GlobalFooter() {
                 boombuyonepage.com
               </a>
             </p>
-            <nav className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1 pt-1">
+            <nav className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1 pt-1" aria-label="קישורי תחתית העמוד">
+              <AccessibilityWidget />
               <Link to="/accessibility.html" className="text-xs md:text-sm text-muted-foreground hover:text-primary transition-colors">
                 הצהרת נגישות
               </Link>
