@@ -424,7 +424,7 @@ export default function OrganizationFit() {
                   כמה פרטים ונתאם שיחה
                 </h3>
                 <p style={{ color: "#6E7177", fontSize: 16, margin: "0 0 22px", textAlign: "center" }}>
-                  ניצור איתכם קשר לתיאום הדגמה של 15 דקות.
+                  אם תרצו להמשיך, נחזור אליכם כדי לדבר על מה שמתאים לארגון.
                 </p>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
