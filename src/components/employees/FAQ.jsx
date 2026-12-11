@@ -34,13 +34,13 @@ export default function FAQ() {
         @media (max-width:768px){ #faq{ scroll-margin-top:72px; padding-left:16px !important; padding-right:16px !important; } }
         .faq-item{ border-bottom:1px solid rgba(19,21,25,0.10); }
         .faq-question{ width:100%; text-align:right; font-family:inherit; background:none; border:0; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 4px; font-weight:700; color:${CHARCOAL}; font-size:clamp(17px,1.5vw,20px); }
-        .faq-question:focus-visible{ outline:3px solid rgba(244,122,90,0.55); outline-offset:2px; border-radius:10px; }
+        .faq-question:focus-visible{ outline:3px solid #752CB9; outline-offset:2px; border-radius:10px; }
         .faq-chev{ transition:transform .4s cubic-bezier(.34,1.56,.64,1); flex:0 0 auto; color:${CORAL}; }
         .faq-question[aria-expanded="true"] .faq-chev{ transform:rotate(180deg); }
         .faq-a{ color:${BODY}; font-size:clamp(15px,1.25vw,18px); line-height:1.7; margin:0; padding:0 4px 22px; }
         .faq-link{ color:#55208C; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
         .faq-link:hover{ color:${CHARCOAL}; }
-        .faq-link:focus-visible{ outline:3px solid rgba(244,122,90,0.55); outline-offset:2px; border-radius:6px; }
+        .faq-link:focus-visible{ outline:3px solid #752CB9; outline-offset:2px; border-radius:6px; }
         .faq-more{ display:flex; align-items:center; gap:8px; margin:24px auto 0; height:48px; padding:0 22px; border-radius:999; border:1.5px solid rgba(19,21,25,0.16); background:#fff; color:${CHARCOAL}; font-family:inherit; font-weight:700; font-size:16px; cursor:pointer; transition: transform .18s ease, box-shadow .18s ease; }
         .faq-more:hover{ transform: translateY(-1px); box-shadow:0 8px 20px rgba(19,21,25,0.10); }
         .faq-more:active{ transform: scale(0.98); }
