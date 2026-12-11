@@ -1,7 +1,7 @@
 import React from "react";
 
 export const CHARCOAL = "#1D1D1F";
-export const CORAL = "#F07858";
+export const CORAL = "#286AA0";
 export const WARM_WHITE = "#FBFAF8";
 
 export const BEFORE_IMG =
