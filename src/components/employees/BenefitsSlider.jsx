@@ -43,7 +43,7 @@ const benefits = [
     title: "בגדים ומותגי אופנה",
     desc: "שוברים למותגים מובילים",
     tag: "הטבות מחיר",
-    gradient: "from-amber-500 to-orange-600",
+    gradient: "from-sky-700 to-slate-800",
   },
 ];
 
