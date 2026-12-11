@@ -358,32 +358,7 @@ export default function ExperienceFilm() {
           {VIDEO_EXPLANATION}
         </p>
 
-        <div style={{ marginTop: isMobile ? 18 : 22, display: "flex", justifyContent: "center" }}>
-          <button
-            type="button"
-            className="bb-btn bb-pulse-btn"
-            onClick={() => scrollToId("organization-fit")}
-            style={{
-              ...btnDark,
-              width: isMobile ? "100%" : undefined,
-              height: isMobile ? 52 : SECTION.BTN_H,
-              fontSize: isMobile ? 16 : "clamp(15px,1.1vw,17px)",
-            }}
-          >
-            <span
-              className="bb-pulse-dot"
-              style={{
-                width: 8,
-                height: 8,
-                borderRadius: "50%",
-                background: CORAL_BTN,
-                display: "inline-block",
-                flexShrink: 0,
-              }}
-            />
-            בואי נדבר על המועדון שלכם
-          </button>
-        </div>
+
       </div>
     </section>
   );

@@ -98,8 +98,8 @@ export default function HeroTransformation() {
           <p style={{ color: "#3A3C42", fontSize: "clamp(16px,2.45vw,20px)", fontWeight: 400, lineHeight: 1.58, margin: "14px auto 0", maxWidth: "43ch", textWrap: "pretty" }}>
             {HERO_EXPLANATION}
           </p>
-          <button type="button" className="bb-btn" onClick={() => scrollToId("club-preview")} style={{...btnDark, marginTop:20, minHeight:48, height:"auto", padding:"12px 20px"}}>
-            תראו איך זה ייראה אצלכם <ArrowDown size={17} aria-hidden="true" />
+          <button type="button" className="bb-btn" onClick={() => scrollToId("benefits")} style={{...btnDark, marginTop:20, minHeight:48, height:"auto", padding:"12px 20px"}}>
+            לראות דוגמאות להטבות <ArrowDown size={17} aria-hidden="true" />
           </button>
         </motion.div>
 

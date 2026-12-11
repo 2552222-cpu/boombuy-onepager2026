@@ -1,14 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import GlobalHeader from "../components/employees/GlobalHeader";
 import HeroTransformation from "../components/employees/HeroTransformation";
-import ClubPreview from "../components/employees/ClubPreview";
 import PlatformExplanation from "../components/employees/PlatformExplanation";
 import FeaturedOffersSlider from "../components/employees/FeaturedOffersSlider";
 import ExperienceFilm from "../components/employees/ExperienceFilm";
 import OperationSteps from "../components/employees/OperationSteps";
 import Testimonials from "../components/employees/Testimonials";
-import OrganizationFit from "../components/employees/OrganizationFit";
-import BookDemo from "../components/employees/BookDemo";
 import GlobalFooter from "../components/employees/GlobalFooter";
 import AccessibilityWidget from "../components/employees/a11y/AccessibilityWidget";
 import OfferPaths from "../components/employees/OfferPaths";
@@ -16,23 +13,16 @@ import FAQ from "../components/employees/FAQ";
 import ProgramDetails from "../components/employees/ProgramDetails";
 import { captureLeadSource } from "../lib/leadSource";
 import { initLinkedIn } from "../lib/linkedin";
-import PersistentCTA from "../components/employees/PersistentCTA";
-import LogoRail from "../components/employees/LogoRail";
-import { pageBottomReserve } from "../components/employees/layoutTokens";
+import InlineLogoRail from "../components/employees/InlineLogoRail";
 import { useLenis } from "@/hooks/useLenis";
 import AboutContact from "@/components/employees/AboutContact";
 import { scrollToId } from "../components/employees/uiHelpers";
 
 export default function EmployeesLanding() {
-  const [isMobile, setIsMobile] = useState(false);
   useLenis();
   useEffect(() => {
     captureLeadSource();
     initLinkedIn();
-    const c = () => setIsMobile(window.innerWidth < 768);
-    c();
-    window.addEventListener("resize", c);
-    return () => window.removeEventListener("resize", c);
   }, []);
 
   // Deep links can arrive before React mounts the target section.
@@ -41,8 +31,8 @@ export default function EmployeesLanding() {
     let frame;
     const followSectionLink = () => {
       const hash = window.location.hash;
-      const targetId = hash === "#offers-slider" ? "benefits" : hash.slice(1);
-      if (targetId !== "benefits" && targetId !== "organization-fit") return;
+      const targetId = ["#offers-slider","#club-preview"].includes(hash) ? "benefits" : ["#organization-fit","#book-demo"].includes(hash) ? "about-contact" : hash.slice(1);
+      if (!["benefits","about-contact"].includes(targetId)) return;
       cancelAnimationFrame(frame);
       Promise.resolve(document.fonts?.ready).then(() => {
         if (cancelled || window.location.hash !== hash) return;
@@ -62,17 +52,15 @@ export default function EmployeesLanding() {
     };
   }, []);
 
-  // After the hero, the fixed rail and CTA share the reserved bottom space.
-  const bottomReserve = pageBottomReserve(isMobile);
-
   return (
     <div
+      className="bb-onepager"
       dir="rtl"
       style={{
         overflowX: "clip",
         maxWidth: "100vw",
         background: "#FBFAF8",
-        paddingBottom: `calc(${bottomReserve}px + env(safe-area-inset-bottom))`,
+        paddingBottom: "env(safe-area-inset-bottom)",
       }}
     >
       <GlobalHeader />
@@ -84,16 +72,12 @@ export default function EmployeesLanding() {
       <OfferPaths />
       <OperationSteps />
       <Testimonials />
+      <InlineLogoRail />
       <AboutContact />
       <ProgramDetails />
       <FAQ />
-      <ClubPreview />
-      <OrganizationFit />
-      <BookDemo />
       </main>
       <GlobalFooter accessibilityControl={<AccessibilityWidget />} />
-      <PersistentCTA />
-      <LogoRail />
     </div>
   );
 }

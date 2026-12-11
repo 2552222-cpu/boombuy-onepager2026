@@ -280,3 +280,8 @@ html.bb-a11y-dark .bb-a11y-ui { filter: invert(1) hue-rotate(180deg); }
   color: #C24A2C; font-size: 14px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px;
 }
 .bb-a11y-statement-link:hover{ color: #17191D; }
+/* OnePager spacing: deliberately denser than other app routes. */
+.bb-onepager { --bb-brand-purple: #752CB9; --bb-brand-deep: #55208C; }
+.bb-onepager .bb-section { padding-block: 32px; }
+.bb-onepager :where(h1,h2,h3) { letter-spacing: normal !important; }
+@media (min-width: 769px) { .bb-onepager .bb-section { padding-block: 56px; } }
