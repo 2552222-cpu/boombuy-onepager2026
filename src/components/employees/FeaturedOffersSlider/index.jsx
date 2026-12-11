@@ -129,8 +129,8 @@ const OFFERS = [
 
 const CLEAN_PHOTOS = { bobo_tlv:bobo, kazablan, kitan };
 const FRAMES={
- samba:[17,45,73,27], kate_hill:[32,43,42,37], alo_yoga:[40,33,20,55],
- nespresso:[25,47,46,37], samsung:[45,49,29,43], iphone:[31,41,40,45],
+ samba:[17,44.4,73,27.2], kate_hill:[22,43,52,42], alo_yoga:[41.5,38.4,20,56.3],
+ nespresso:[21.5,48.2,50,35.9], samsung:[35.7,48.6,34.5,44.3], iphone:[28,46.2,45,42.8],
 };
 function Photo({offer}){
  const clip = useId();
