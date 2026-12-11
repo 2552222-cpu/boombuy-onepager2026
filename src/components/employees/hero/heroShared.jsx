@@ -1,8 +1,8 @@
 import React from "react";
 
 export const CHARCOAL = "#1D1D1F";
-export const CORAL = "#286AA0";
-export const WARM_WHITE = "#FBFAF8";
+export const CORAL = "#752CB9";
+export const WARM_WHITE = "#FBFAFC";
 
 export const BEFORE_IMG =
   "https://media.base44.com/images/public/69e48538aaee477b09fc7b49/51841ddbd_1.png";
