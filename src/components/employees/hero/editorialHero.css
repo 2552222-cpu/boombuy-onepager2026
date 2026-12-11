@@ -36,4 +36,3 @@
  .bb-editorial-art::before { animation: bb-editorial-arrive .7s cubic-bezier(.2,.65,.3,1) both; }
  @keyframes bb-editorial-arrive { from { opacity: 0; transform: translate(6px,-10px) rotate(-21deg) } to { opacity: 1; transform: rotate(-13deg) } }
 }
-

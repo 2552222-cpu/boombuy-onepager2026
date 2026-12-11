@@ -195,4 +195,3 @@ export default function FeaturedOffersSlider(){
   </dialog>
  </section>;
 }
-
