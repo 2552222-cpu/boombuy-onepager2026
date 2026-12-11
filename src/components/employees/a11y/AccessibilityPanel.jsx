@@ -32,6 +32,13 @@ export default function AccessibilityPanel({ settings, onChange, onReset, onClos
         e.preventDefault();
         onClose();
       }
+      if (e.key === "Tab") {
+        const targets = [...(closeRef.current?.closest('[role="dialog"]')?.querySelectorAll('button:not([disabled]), a[href]') ?? [])];
+        if (!targets.length) return;
+        const first = targets[0], last = targets[targets.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !targets.includes(document.activeElement))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !targets.includes(document.activeElement))) { e.preventDefault(); first.focus(); }
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => {
