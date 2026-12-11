@@ -84,7 +84,12 @@ export default function HeroTransformation() {
     >
       <style>{`
         #hero-transformation{ scroll-margin-top:90px; }
-        @media (max-width:768px){ #hero-transformation{ scroll-margin-top:72px; } }
+        .bb-hero-frame{position:relative;isolation:isolate;margin-inline:auto;width:100%}
+        .bb-hero-frame::before,.bb-hero-frame::after{content:"";position:absolute;z-index:-1;inline-size:clamp(90px,24%,240px);block-size:clamp(66px,65%,260px);background:linear-gradient(135deg,#E2B4FC,#752CB9);opacity:.30;pointer-events:none;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='black' d='M11 12Q4 13 7 22L37 88Q41 97 49 89L93 30Q100 20 89 19Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+        .bb-hero-frame::before{inset-block-start:-18px;inset-inline-end:-10px;transform:rotate(-18deg)}
+        .bb-hero-frame::after{inset-block-end:-16px;inset-inline-start:-10px;transform:rotate(162deg)}
+        @media (max-width:768px){ #hero-transformation{ scroll-margin-top:85px; } .bb-hero-frame::before{inset-inline-end:-5px} .bb-hero-frame::after{inset-inline-start:-5px} }
       `}</style>
 
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: isMobile ? "0 16px" : "0 32px", display: "flex", flexDirection: "column", alignItems: "center" }}>
@@ -100,7 +105,7 @@ export default function HeroTransformation() {
           </button>
         </motion.div>
 
-        <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>
+        <div className="bb-hero-frame" style={{ display: "flex", justifyContent: "center" }}>
           <motion.div style={{ width: "100%", y: (reducedMotion || isMobile) ? 0 : mediaY, scale: (reducedMotion || isMobile) ? 1 : mediaScale }}>
             <motion.div
               initial={(reducedMotion || isMobile) ? false : { scale: 0.985 }}
