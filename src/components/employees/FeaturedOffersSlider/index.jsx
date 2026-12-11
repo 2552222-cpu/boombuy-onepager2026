@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import "./gallery.css";
+import { base44 } from "@/api/base44Client";
 
 const OFFERS = [
   {
@@ -136,11 +137,11 @@ function Photo({offer}){
 }
 const money=(n)=><bdi dir="ltr">{n} ₪</bdi>;
 function Prices({o}){
- return <div className="bb-offer-prices"><strong>{money(o.priceNew)}</strong><del aria-label={`${o.labelOld}: ${o.priceOld} שקלים`}>{money(o.priceOld)}</del><span>חיסכון {money(o.saving)}</span></div>;
+ return <span className="bb-offer-prices"><strong>{money(o.priceNew)}</strong><del aria-label={`${o.labelOld}: ${o.priceOld} שקלים`}>{money(o.priceOld)}</del><span>חיסכון {money(o.saving)}</span></span>;
 }
 export default function FeaturedOffersSlider(){
  const rail=useRef(null), cards=useRef([]), dialog=useRef(null), opener=useRef(null), [selected,setSelected]=useState(0), [current,setCurrent]=useState(0);
- useEffect(()=>()=>{if(dialog.current?.open) dialog.current.close();},[]);
+ useEffect(()=>{ const el=rail.current;if(!el)return;const io=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){io.disconnect();Promise.resolve(base44.analytics.track({eventName:"benefits_viewed"})).catch(()=>{});}},{threshold:.25});io.observe(el);return()=>io.disconnect();},[]);
  const go=(i)=>{
   i=(i+OFFERS.length)%OFFERS.length;
   const a=rail.current?.getBoundingClientRect(), b=cards.current[i]?.getBoundingClientRect();
@@ -152,7 +153,7 @@ export default function FeaturedOffersSlider(){
   let n=0, distance=Infinity;
   cards.current.forEach((el,i)=>{const d=Math.abs(el.getBoundingClientRect().right-a.right);if(d<distance){n=i;distance=d;}});setCurrent(n);
  };
- const open=(i,e)=>{opener.current=e.currentTarget;setSelected(i);dialog.current.showModal();};
+ const open=(i,e)=>{opener.current=e.currentTarget;setSelected(i);dialog.current.showModal();Promise.resolve(base44.analytics.track({eventName:"benefit_opened"})).catch(()=>{});};
  const close=()=>dialog.current.close();
  const o=OFFERS[selected];
  return <section id="benefits" className="bb-section bb-offer-gallery" aria-labelledby="bb-gallery-title">

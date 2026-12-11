@@ -8,7 +8,7 @@ import FAQItem from "@/components/employees/FAQItem";
 const BG = "#FBFAF8";
 const CHARCOAL = "#17191D";
 const BODY = "#3A3C42";
-const CORAL = "#F47A5A";
+const CORAL = "#752CB9";
 const EASE = [0.22, 1, 0.36, 1];
 
 export default function FAQ() {
@@ -38,7 +38,7 @@ export default function FAQ() {
         .faq-chev{ transition:transform .4s cubic-bezier(.34,1.56,.64,1); flex:0 0 auto; color:${CORAL}; }
         .faq-question[aria-expanded="true"] .faq-chev{ transform:rotate(180deg); }
         .faq-a{ color:${BODY}; font-size:clamp(15px,1.25vw,18px); line-height:1.7; margin:0; padding:0 4px 22px; }
-        .faq-link{ color:#C24A2C; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+        .faq-link{ color:#55208C; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
         .faq-link:hover{ color:${CHARCOAL}; }
         .faq-link:focus-visible{ outline:3px solid rgba(244,122,90,0.55); outline-offset:2px; border-radius:6px; }
         .faq-more{ display:flex; align-items:center; gap:8px; margin:24px auto 0; height:48px; padding:0 22px; border-radius:999; border:1.5px solid rgba(19,21,25,0.16); background:#fff; color:${CHARCOAL}; font-family:inherit; font-weight:700; font-size:16px; cursor:pointer; transition: transform .18s ease, box-shadow .18s ease; }
@@ -49,7 +49,7 @@ export default function FAQ() {
       `}</style>
 
       <div style={{ maxWidth: 820, margin: "0 auto" }}>
-        <RevealBlock style={{ color: "#C24A2C", fontWeight: 700, fontSize: 13, letterSpacing: "-0.01em", margin: "0 0 8px", textAlign: "center" }}>לפני ששואלים</RevealBlock>
+        <RevealBlock style={{ color: "#55208C", fontWeight: 700, fontSize: 13, letterSpacing: "-0.01em", margin: "0 0 8px", textAlign: "center" }}>מה כדאי לדעת</RevealBlock>
         <RevealHeading
           as="h2"
           amount={0.2}
@@ -63,7 +63,7 @@ export default function FAQ() {
             textAlign: "center",
           }}
         >
-          שאלות <span style={{ color: "#C24A2C" }}>נפוצות</span>
+          שאלות <span style={{ color: "#55208C" }}>נפוצות</span>
         </RevealHeading>
 
         <div style={{ marginTop: 24 }}>

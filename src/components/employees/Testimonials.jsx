@@ -109,7 +109,7 @@ export default function Testimonials() {
         <RevealBlock
           style={{ color: SECTION.CORAL_TEXT, fontWeight: SECTION.KICKER_WEIGHT, fontSize: SECTION.KICKER_SIZE, letterSpacing: "-0.01em", margin: "0 0 8px" }}
         >
-          מה אומרים מי שכבר שדרגו?
+          מה מספרים הלקוחות שלנו?
         </RevealBlock>
 
         <RevealHeading
@@ -117,7 +117,7 @@ export default function Testimonials() {
           amount={0.2}
           style={{ color: CHARCOAL, fontSize: "clamp(26px,4vw,52px)", fontWeight: 800, lineHeight: 1.12, letterSpacing: "-0.025em", margin: 0, textWrap: "balance" }}
         >
-          העובדים מרגישים את ההבדל. וגם <span style={{ color: SECTION.CORAL_TEXT }}>הארגון</span>.
+          מנהלות, מנהלים ונציגי ועדים מספרים על העבודה איתנו.
         </RevealHeading>
 
         {isMobile ? (

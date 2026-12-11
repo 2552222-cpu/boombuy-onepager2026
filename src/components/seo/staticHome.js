@@ -10,11 +10,11 @@ export default function staticHome({ copy, faq, testimonials, contact, video, or
   return `<header class="mx-auto max-w-7xl px-4 py-4"><img src="${e(organization.logo)}" alt="boombuy" width="360" height="120" class="h-12 w-auto object-contain" /></header>
     <main id="main-content" class="mx-auto max-w-5xl px-4 pb-10 text-foreground">
       <section class="py-8"><h1 class="text-4xl font-extrabold">${e(copy.HOME_HEADING)}</h1><p class="mt-5 text-lg leading-relaxed">${e(copy.HERO_EXPLANATION)}</p><a href="https://boombuy.co.il/gift-examples.html">לראות דוגמאות להטבות</a></section>
-      ${section("platform-explanation", "תשתית אחת, הפעלה לאורך השנה", `<p>${e(copy.OPERATING_MODEL)} המועדון פועל לצד פעילות הרווחה הקיימת בארגון.</p>`)}
+      ${section("platform-explanation", "מה העובדים מקבלים ומה נשאר בידיים שלכם", `<p>${e(copy.OPERATING_MODEL)} המועדון פועל לצד פעילות הרווחה הקיימת בארגון.</p>`)}
       <p class="my-6">${link("https://boombuy.co.il/WelfareBudgetGuide.html", "התקציב נשאר. מה אפשר לתת לעובדים מעבר למתנות החג? למדריך המלא")}</p>
       ${section("offer-paths", "למי זה מתאים?", `<p>${e(copy.TARGET_AUDIENCE)}</p>`)}
       ${section("operation-steps", "איך מתחילים?", `<ol class="list-inside list-decimal space-y-3">${copy.START_STEPS.map((step) => `<li>${e(step.title)} ${e(step.text)}</li>`).join("")}</ol>`)}
-      ${section("testimonials", "מה אומרים מי שכבר שדרגו?", testimonials.map((item) => `<figure class="my-6"><blockquote><p>״${e(item.text)}״</p></blockquote><figcaption>${e(item.name)}, ${e(item.role)}</figcaption></figure>`).join(""))}
+      ${section("testimonials", "מה מספרים הלקוחות שלנו?", testimonials.map((item) => `<figure class="my-6"><blockquote><p>״${e(item.text)}״</p></blockquote><figcaption>${e(item.name)}, ${e(item.role)}</figcaption></figure>`).join(""))}
       ${section("experience-film", "חוויות לעובדים לאורך השנה", `<p class="mb-4">${e(copy.VIDEO_EXPLANATION)}</p><video controls muted playsinline preload="none" width="1600" height="900" class="h-auto w-full" src="${e(video.src)}" aria-label="סרטון דוגמאות לחוויות לעובדים ללא קול"></video>`)}
       ${section("about-contact", "מי עומד מאחורי המועדון?", `<p>${e(copy.ABOUT_TEXT)}</p><p class="mt-5 flex flex-wrap gap-5">${link(contact.companyUrl, "אתר החברה: boombuy.co.il")}${link("tel:" + contact.telephone, contact.phone)}${link("mailto:" + contact.email, contact.email)}</p>`)}
       ${PROGRAM_DETAILS.map((item, index) => section(["club-costs", "holiday-gifts", "birthday-gifts"][index], item.title, `<p>${e(item.text)}</p>${(item.questions || []).map(qa => `<details class="my-4"><summary>${e(qa.q)}</summary><p>${e(qa.a)}</p></details>`).join("")}`)).join("")}

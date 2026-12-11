@@ -20,9 +20,9 @@ const CORAL_BTN = SECTION.BTN_CORAL;
 // Scenes 0 & 1 share the same small line; only the title changes between them,
 // so the small line does NOT re-animate across that boundary.
 const SCENES = [
-  { start: 0, end: 7, title: "משחקי כדורגל בחו״ל", small: "Secret Seats · עד 100 אירו לכרטיס" },
-  { start: 7, end: 9.5, title: "הופעות בינלאומיות", small: "Secret Seats · עד 100 אירו לכרטיס" },
-  { start: 9.5, end: 12, title: "עיסויים וטיפולים משלימים", small: "עד 150 ₪ לטיפול" },
+  { start: 0, end: 7, title: "משחקי כדורגל בחו״ל", small: "דוגמה לכרטיסים לחו״ל" },
+  { start: 7, end: 9.5, title: "הופעות בינלאומיות", small: "דוגמה לכרטיסים לחו״ל" },
+  { start: 9.5, end: 12, title: "עיסויים וטיפולים משלימים", small: "דוגמה מעולם הוולנס" },
   { start: 12, end: Infinity, title: "חופשות בארץ ובחו״ל", small: "ועוד חוויות לעובדים שלכם" },
 ];
 
@@ -239,7 +239,7 @@ export default function ExperienceFilm() {
             textWrap: "balance",
           }}
         >
-          וזה רק חלק מהחוויות שהעובדים <span style={{ color: CORAL_TEXT }}>שלכם ייהנו מהן כל השנה.</span>
+          מה עוד אפשר להציע לעובדים?
         </RevealHeading>
 
         <RevealBlock

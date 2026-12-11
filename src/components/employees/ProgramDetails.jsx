@@ -11,7 +11,7 @@ export default function ProgramDetails() {
       .bb-program p{font-size:17px;line-height:1.8;color:#3A3C42;margin:0;overflow-wrap:anywhere}
       .bb-program details{border-top:1px solid #e7e3dd;margin-top:18px;padding-top:14px}
       .bb-program summary{cursor:pointer;font-size:17px;line-height:1.6;font-weight:650;color:#17191D;padding:7px 0}
-      .bb-program summary:focus-visible{outline:3px solid #c24a2c;outline-offset:4px;border-radius:3px}
+      .bb-program summary:focus-visible{outline:3px solid #752CB9;outline-offset:4px;border-radius:3px}
       .bb-program details p{margin-top:12px}
       @media(max-width:600px){.bb-program{padding:36px 16px;scroll-margin-top:72px}.bb-program article{padding:22px 18px}.bb-program p{font-size:16px}}
     `}</style>

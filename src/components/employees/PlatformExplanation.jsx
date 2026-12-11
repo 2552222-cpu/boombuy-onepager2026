@@ -16,7 +16,7 @@ const CARD_BORDER = "rgba(255,255,255,0.10)";
 
 const CARDS = [
   { icon: Gift, kicker: "לעובדים", text: "הטבה חדשה כל בוקר, וולנס, תרבות וחופשות. כל השנה." },
-  { icon: Building2, kicker: "לארגון", text: "מועדון בשם שלכם, שמרגישים בו את הארגון בכל יום." },
+  { icon: Building2, kicker: "לארגון", text: "המועדון מופיע בשם ובמיתוג של הארגון." },
   { icon: Coffee, kicker: "לרווחה", text: "אנחנו מטפלים בהקמה, בתפעול ובשירות לעובדים. אתם מאשרים איתנו את התוכנית." },
 ];
 
@@ -85,7 +85,7 @@ export default function PlatformExplanation() {
               as="h2"
               style={{ color: WHITE, fontSize: `clamp(28px,4.4vw,60px)`, fontWeight: SECTION.H2_WEIGHT, lineHeight: 1.12, letterSpacing: "-0.025em", margin: 0 }}
             >
-              הופכים תקציב רווחה קיים<br />לחוויית עובד שעובדת בכל יום.
+              מה העובדים מקבלים<br />ומה נשאר בידיים שלכם.
             </RevealHeading>
 
             <RevealBlock
@@ -100,7 +100,7 @@ export default function PlatformExplanation() {
               style={{ color: TEXT_MUTED, fontSize: `clamp(${SECTION.BODY_MOBILE}px,1.25vw,19px)`, fontWeight: 400, lineHeight: 1.6, margin: "10px auto 0", maxWidth: 760 }}
             >
               {OPERATING_MODEL} המועדון פועל לצד פעילות הרווחה הקיימת בארגון.
-              <a href="https://boombuy.co.il/WelfareBudgetGuide.html" style={{display:"block",marginTop:20,color:WHITE,textDecoration:"underline",textUnderlineOffset:5}}>התקציב נשאר. מה אפשר לתת לעובדים מעבר למתנות החג? למדריך המלא</a>
+              <a href="https://boombuy.co.il/WelfareBudgetGuide.html" style={{display:"block",marginTop:20,color:WHITE,textDecoration:"underline",textUnderlineOffset:5}}>מה אפשר לתת לעובדים מעבר למתנות החג?</a>
             </RevealBlock>
           </div>
 
