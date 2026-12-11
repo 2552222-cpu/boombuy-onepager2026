@@ -9,7 +9,7 @@ export default function staticHome({ copy, faq, testimonials, contact, video, or
   const section = (id, title, body) => `<section id="${id}" class="py-8"><h2 class="mb-5 text-3xl font-bold">${e(title)}</h2>${body}</section>`;
   return `<header class="mx-auto max-w-7xl px-4 py-4"><img src="${e(organization.logo)}" alt="boombuy" width="360" height="120" class="h-12 w-auto object-contain" /></header>
     <main id="main-content" class="mx-auto max-w-5xl px-4 pb-10 text-foreground">
-      <section class="py-8"><h1 class="text-4xl font-extrabold">${e(copy.HOME_HEADING)}</h1><p class="mt-5 text-lg leading-relaxed">${e(copy.PRODUCT_EXPLANATION)}</p></section>
+      <section class="py-8"><h1 class="text-4xl font-extrabold">${e(copy.HOME_HEADING)}</h1><p class="mt-5 text-lg leading-relaxed">${e(copy.HERO_EXPLANATION)}</p><a href="#club-preview">תראו איך זה ייראה אצלכם</a></section>
       ${section("platform-explanation", "תשתית אחת, הפעלה לאורך השנה", `<p>${e(copy.OPERATING_MODEL)} המועדון פועל לצד פעילות הרווחה הקיימת בארגון.</p>`)}
       <p class="my-6">${link("https://boombuy.co.il/WelfareBudgetGuide.html", "התקציב נשאר. מה אפשר לתת לעובדים מעבר למתנות החג? למדריך המלא")}</p>
       ${section("offer-paths", "למי זה מתאים?", `<p>${e(copy.TARGET_AUDIENCE)}</p>`)}
