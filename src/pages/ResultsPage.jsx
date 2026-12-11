@@ -177,7 +177,7 @@ export default function ResultsPage() {
                   rel="noopener noreferrer"
                   className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-4 rounded-lg transition-all text-center"
                 >
-                  קבע דמו — 15 דקות
+                  דברו איתנו על המועדון שלכם
                 </a>
                 <a
                   href="https://wa.me/972542552222"
