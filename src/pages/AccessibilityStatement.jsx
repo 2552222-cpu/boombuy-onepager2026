@@ -52,7 +52,7 @@ export default function AccessibilityStatement() {
           </StatementSection>
 
           <StatementSection title="אמצעי הנגישות באתר">
-            <p style={{ margin: 0 }}>בכל עמוד באתר זמין תפריט נגישות צף, הכולל את ההתאמות הבאות:</p>
+            <p style={{ margin: 0 }}>בתחתית העמודים הציבוריים באתר זמין כפתור ״נגישות״, הכולל את ההתאמות הבאות:</p>
             <ul style={LIST}>
               <li>התאמת גודל הטקסט בארבע דרגות.</li>
               <li>ניגודיות גבוהה לשיפור קריאות הטקסט.</li>
