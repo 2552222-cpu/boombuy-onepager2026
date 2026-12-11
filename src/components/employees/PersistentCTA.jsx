@@ -5,7 +5,7 @@ import { scrollToId } from "./uiHelpers";
 import { railHeight, ctaHeight, LAYOUT } from "./layoutTokens";
 
 const CHARCOAL = "#17191D";
-const CORAL = "#F47A5A";
+const CORAL = "#286AA0";
 
 // Persistent CTA → "בדיקת התאמה".
 // Available as soon as the opening has scrolled out of view (no dependency on
