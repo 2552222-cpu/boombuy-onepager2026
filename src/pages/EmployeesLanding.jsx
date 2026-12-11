@@ -10,6 +10,7 @@ import Testimonials from "../components/employees/Testimonials";
 import OrganizationFit from "../components/employees/OrganizationFit";
 import BookDemo from "../components/employees/BookDemo";
 import GlobalFooter from "../components/employees/GlobalFooter";
+import AccessibilityWidget from "../components/employees/a11y/AccessibilityWidget";
 import OfferPaths from "../components/employees/OfferPaths";
 import FAQ from "../components/employees/FAQ";
 import ProgramDetails from "../components/employees/ProgramDetails";
@@ -90,7 +91,7 @@ export default function EmployeesLanding() {
       <OrganizationFit />
       <BookDemo />
       </main>
-      <GlobalFooter />
+      <GlobalFooter accessibilityControl={<AccessibilityWidget />} />
       <PersistentCTA />
       <LogoRail />
     </div>
