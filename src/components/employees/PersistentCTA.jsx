@@ -56,8 +56,8 @@ export default function PersistentCTA() {
           <button
             type="button"
             className="bb-pulse-btn"
-            onClick={() => scrollToId("organization-fit")}
-            aria-label="בדיקת התאמה לארגון"
+            onClick={() => scrollToId("club-preview")}
+            aria-label="תראו איך זה ייראה אצלכם"
             style={{
               width: isMobile ? "100%" : "auto",
               background: CHARCOAL,
@@ -79,7 +79,7 @@ export default function PersistentCTA() {
             }}
           >
             <span className="bb-pulse-dot bb-pulse-idle" style={{ width: 8, height: 8, borderRadius: "50%", background: CORAL, display: "inline-block", flexShrink: 0 }} />
-            בדיקת התאמה
+            תראו איך זה ייראה אצלכם
           </button>
         </motion.div>
       )}
