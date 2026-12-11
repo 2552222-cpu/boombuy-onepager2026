@@ -40,10 +40,10 @@ export default function ClubPreview() {
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-5">
             <label className="block font-semibold">שם הארגון
-              <input className="mt-1 block min-h-11 w-full rounded-xl border border-slate-400 px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#174F89]" value={org} maxLength={55} onChange={(e)=>setOrg(e.target.value)} placeholder="למשל: שם הארגון שלכם" />
+              <input className="mt-1 block min-h-11 w-full rounded-xl border border-slate-400 px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#752CB9]" value={org} maxLength={55} onChange={(e)=>setOrg(e.target.value)} placeholder="למשל: שם הארגון שלכם" />
             </label>
             <label className="block font-semibold">מספר עובדים
-              <input className="mt-1 block min-h-11 w-full rounded-xl border border-slate-400 px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#174F89]" value={headcount} inputMode="numeric" pattern="[0-9]*" maxLength={7} onChange={(e)=>setHeadcount(e.target.value.replace(/[^0-9]/g,""))} placeholder="למשל 350" />
+              <input className="mt-1 block min-h-11 w-full rounded-xl border border-slate-400 px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#752CB9]" value={headcount} inputMode="numeric" pattern="[0-9]*" maxLength={7} onChange={(e)=>setHeadcount(e.target.value.replace(/[^0-9]/g,""))} placeholder="למשל 350" />
             </label>
             <label className="block font-semibold">לוגו הארגון <span className="font-normal">(לא חובה)</span>
               <input className="mt-1 block min-h-11 w-full text-sm" type="file" accept="image/png,image/jpeg,image/webp" onChange={onLogo} aria-describedby="bb-preview-logo-note" />
@@ -61,14 +61,14 @@ export default function ClubPreview() {
             </div>
             <div className="p-5">
               <div className="flex flex-wrap gap-2" aria-label="עולמות הטבות לדוגמה">
-                {GROUPS.map(([id,label])=><button key={id} aria-pressed={active===id} type="button" className={"min-h-11 rounded-full border px-3 text-sm font-semibold "+(active===id?"bg-[#174F89] text-white":"border-slate-400 bg-white")} onClick={()=>setActive(id)}>{label}</button>)}
+                {GROUPS.map(([id,label])=><button key={id} aria-pressed={active===id} type="button" className={"min-h-11 rounded-full border px-3 text-sm font-semibold "+(active===id?"bg-[#752CB9] text-white":"border-slate-400 bg-white")} onClick={()=>setActive(id)}>{label}</button>)}
               </div>
               <p className="mt-4 min-h-12 text-[#283546]" aria-live="polite">{selected[2]}</p>
               <p className="text-xs leading-relaxed text-slate-600">דוגמאות להמחשה בלבד. ההטבות בפועל נבחרות עם הארגון.</p>
             </div>
           </div>
         </div>
-        <button type="button" className="mt-5 min-h-11 rounded-full border border-[#174F89] px-4 font-semibold text-[#153858]" onClick={()=>scrollToId("organization-fit")}>מתאים לכם? דברו איתנו</button>
+        <button type="button" className="mt-5 min-h-11 rounded-full border border-[#752CB9] px-4 font-semibold text-[#55208C]" onClick={()=>scrollToId("organization-fit")}>מתאים לכם? דברו איתנו</button>
       </div>
     </section>
   );
