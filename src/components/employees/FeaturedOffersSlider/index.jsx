@@ -5,6 +5,7 @@ import bobo from "./photo-bobo_tlv";
 import kazablan from "./photo-kazablan";
 import kitan from "./photo-kitan";
 import { base44 } from "@/api/base44Client";
+import { fitImg } from "@/lib/img";
 
 const OFFERS = [
   {
@@ -139,7 +140,7 @@ function Photo({offer}){
  const [x,y,w,h]=FRAMES[offer.id], box=[x,y*1.25,w,h*1.25];
  return <svg role="img" aria-label={offer.productName} viewBox={box.join(" ")} preserveAspectRatio="xMidYMid meet">
    <defs><clipPath id={clip}><rect x={box[0]} y={box[1]} width={box[2]} height={box[3]} rx="1.4"/></clipPath></defs>
-   <image href={offer.img} width="100" height="125" preserveAspectRatio="none" clipPath={"url(#"+clip+")"} />
+   <image href={fitImg(offer.img,640,800,76)} width="100" height="125" preserveAspectRatio="none" clipPath={"url(#"+clip+")"} onError={e=>{if(e.currentTarget.getAttribute("href")!==offer.img)e.currentTarget.setAttribute("href",offer.img);}} />
  </svg>;
 }
 function MixedText({value}) {
