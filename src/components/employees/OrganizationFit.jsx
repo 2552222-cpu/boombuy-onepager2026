@@ -9,7 +9,7 @@ import { LINKEDIN_CONV_LEAD } from "@/lib/siteConfig";
 
 const BG = "#FFFFFF";
 const CHARCOAL = "#17191D";
-const CORAL = "#F47A5A";
+const CORAL = "#286AA0";
 const WHITE = "#FFFFFF";
 const EASE = [0.22, 1, 0.36, 1];
 
