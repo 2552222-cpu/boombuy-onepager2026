@@ -31,6 +31,13 @@ export default function GlobalFooter({ accessibilityControl, backTarget } = {}) 
             </p>
             <nav className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1 pt-1" aria-label="קישורי תחתית העמוד">
               {accessibilityControl}
+              {backTarget && <details className="text-sm text-muted-foreground">
+                <summary className="cursor-pointer">לקריאה נוספת</summary>
+                <ul className="mt-2 space-y-1">
+                  <li><a href="https://boombuy.co.il/WelfareBudgetCaseStudy.html" className="underline">מתנות לחג והטבות לאורך השנה</a></li>
+                  <li><a href="https://boombuy.co.il/SolutionsHR.html" className="underline">מועדון לעובדים ומתנות יום הולדת</a></li>
+                </ul>
+              </details>}
               {backTarget&&<a href={"#"+backTarget} className="bb-gallery-back" onClick={e=>{
                 const target=document.getElementById(backTarget);
                 if(!target) return;
