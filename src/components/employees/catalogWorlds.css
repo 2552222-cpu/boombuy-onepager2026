@@ -10,10 +10,13 @@
 .bb-catalog-world-photo{height:clamp(56px,11vw,127px);display:block;background:#f7f5f8;overflow:hidden}
 .bb-catalog-world-photo img{display:block;width:100%;height:100%;object-fit:contain}
 .bb-catalog-world-photo[data-world=fashion] img{object-fit:cover;object-position:center 49%}
-.bb-catalog-world-photo[data-world=groceries] img{object-fit:cover;object-position:center 58%}
+.bb-catalog-world-photo[data-world=groceries] img,.bb-catalog-world-photo[data-world=fashion] img{object-fit:contain;object-position:center}
 .bb-catalog-world-body{position:relative;display:grid;align-content:start;min-height:70px;padding:9px 11px 12px;gap:3px}
 .bb-catalog-world-name{font-size:clamp(14px,2.2vw,21px);font-weight:700;line-height:1.22}
 .bb-catalog-world-desc{font-size:14px;color:#4d4654;line-height:1.4}
+.bb-world-brand{width:52px;height:16px;object-fit:contain;background:#231733;border-radius:3px}
+.bb-catalog-worlds-grid:focus-visible{outline:2px solid #752cb9;outline-offset:2px}
+@media(max-width:670px){.bb-catalog-worlds-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(132px,45%);overflow-x:auto;scroll-snap-type:x proximity;padding:4px}.bb-catalog-world{scroll-snap-align:start}}
 .bb-catalog-world-arrow{color:#55208c;position:absolute;inset-inline-end:11px;inset-block-end:11px}
 .bb-catalog-brands{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-block-start:15px}
 .bb-catalog-brands>span{font-size:13px;color:#4d4654;margin-inline-end:5px}
