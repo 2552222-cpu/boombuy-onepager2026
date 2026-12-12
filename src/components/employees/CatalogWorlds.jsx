@@ -44,7 +44,7 @@ export default function CatalogWorlds() {
       </div>
       <div className="bb-catalog-brands" aria-label="מותגים מדוגמאות ההטבות">
         <span>מהמותגים שהופיעו בהטבות</span>
-        <img src="/catalog/hoka-logo.png" alt="HOKA" width={81} height={22} decoding="async" />
+        <img src="/catalog/hoka-logo.png" alt="HOKA" className="bb-catalog-hoka" width={81} height={22} decoding="async" />
         <img src="/catalog/tommy-logo.svg" alt="" className="bb-catalog-tommy" width={26} height={17} decoding="async" />
         <bdi className="bb-catalog-tommy-label">Tommy Hilfiger</bdi>
       </div>

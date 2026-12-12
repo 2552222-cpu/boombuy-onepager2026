@@ -33,8 +33,7 @@ function sceneAt(t) {
   return SCENES.length - 1;
 }
 
-const ARIA_DESC =
-  "סרטון קצר ללא קול. מציג ארבע חוויות לעובדים: משחק כדורגל בחו״ל, הופעה בינלאומית, בריכת ספא וחופשה משפחתית.";
+const FALLBACK_TEXT = "דוגמאות לחוויות לעובדים: משחקי כדורגל בחו״ל, הופעות, טיפולים וחופשות. ההיצע והתנאים משתנים לפי המועדון והמסלול.";
 
 // Captions crossfade inside a single grid cell. All scenes render stacked in
 // the same cell, so the tallest title / sub-line sets the row height — no jump
@@ -81,6 +80,7 @@ export default function ExperienceFilm() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [saveData, setSaveData] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [mediaFailed, setMediaFailed] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const [activeScene, setActiveScene] = useState(0);
 
@@ -110,7 +110,7 @@ export default function ExperienceFilm() {
     if (!v || !el) return;
     const canAutoplay = !reducedMotion && !saveData;
     const tryPlay = async () => {
-      if (userPaused || !canAutoplay || document.hidden) return;
+      if (mediaFailed || userPaused || !canAutoplay || document.hidden) return;
       try {
         if (!v.getAttribute("src")) v.src = VIDEO_SRC;
         const p = v.play();
@@ -145,7 +145,7 @@ export default function ExperienceFilm() {
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [reducedMotion, saveData, userPaused]);
+  }, [mediaFailed, reducedMotion, saveData, userPaused]);
 
   // Sync captions to currentTime via rAF — handles play, pause, seek, replay.
   useEffect(() => {
@@ -242,7 +242,12 @@ export default function ExperienceFilm() {
           מה עוד אפשר להציע לעובדים?
         </RevealHeading>
 
-        <RevealBlock
+        {mediaFailed ? (
+          <div role="status" style={{ maxWidth: 700, margin: "20px auto 0", padding: "18px 20px", borderRadius: 16, background: "#f7f1fb", color: "#231733", textAlign: "start" }}>
+            <p style={{ margin: "0 0 6px", fontWeight: 700 }}>הסרטון לא זמין כרגע.</p>
+            <p style={{ margin: 0 }}>{FALLBACK_TEXT}</p>
+          </div>
+        ) : <RevealBlock
           amount={0.1}
           delay={0.05}
           style={{ marginTop: 28, borderRadius: isMobile ? 20 : 34, overflow: "hidden" }}
@@ -270,7 +275,8 @@ export default function ExperienceFilm() {
               loop
               preload="none"
               onEnded={() => setPlaying(false)}
-              aria-label={ARIA_DESC}
+              aria-hidden="true"
+              onError={() => { setPlaying(false); setMediaFailed(true); }}
               style={{
                 position: "absolute",
                 inset: 0,
@@ -302,7 +308,8 @@ export default function ExperienceFilm() {
             <button
               type="button"
               onClick={togglePlay}
-              aria-label={playing ? "השהה" : "נגן"}
+              aria-label={playing ? "השהיית סרטון החוויות" : "ניגון סרטון החוויות"}
+              aria-describedby="bb-experience-description"
               style={{
                 position: "absolute",
                 bottom: isMobile ? 10 : 14,
@@ -342,10 +349,9 @@ export default function ExperienceFilm() {
               <CaptionContent activeScene={activeScene} reducedMotion={reducedMotion} strip={true} />
             </div>
           )}
-        </RevealBlock>
+        </RevealBlock>}
 
-        {/* Fixed line below the video. */}
-        <p
+        {!mediaFailed && <p id="bb-experience-description"
           style={{
             color: SECTION.BODY_COLOR,
             fontSize: `clamp(${SECTION.BODY_MOBILE}px,1.6vw,${SECTION.BODY_DESKTOP}px)`,
@@ -356,7 +362,7 @@ export default function ExperienceFilm() {
           }}
         >
           {VIDEO_EXPLANATION}
-        </p>
+        </p>}
 
 
       </div>
