@@ -14,12 +14,15 @@ export default function MobileHeroMedia({ reducedMotion, buttonStyle, playOnView
   useEffect(() => {
     const el = video.current;
     if (!el) return;
-    if (reducedMotion) { el.pause(); return; }
+    if (reducedMotion) el.pause();
     if (!playOnView) return;
     let inView = false;
     function update() {
-      if (inView && !document.hidden && !manualPause.current) el.play().catch(() => {});
-      else if (!el.paused) el.pause();
+      if (!inView || document.hidden) {
+        if (!el.paused) el.pause();
+      } else if (!reducedMotion && !manualPause.current) {
+        el.play().catch(() => {});
+      }
     }
     if (!("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(([entry]) => { inView=entry.isIntersecting; update(); }, {threshold:.35});
