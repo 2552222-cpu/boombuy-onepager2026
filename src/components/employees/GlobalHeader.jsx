@@ -16,7 +16,7 @@ export default function GlobalHeader() {
         <div className="flex items-center">
           <svg role="img" aria-label="boombuy"
             viewBox="980 1205 4040 1190"
-            className="w-[116px] h-[37px] md:w-[144px] md:h-[46px] block overflow-hidden"
+            className="w-[138px] h-[42px] md:w-[166px] md:h-[50px] block overflow-hidden"
             preserveAspectRatio="xMidYMid meet">
             <image width="6000" height="3375" preserveAspectRatio="xMidYMid meet"
               href={fitImg("https://media.base44.com/images/public/69e48538aaee477b09fc7b49/4cebf7412_15.png", 650, 366)} />
