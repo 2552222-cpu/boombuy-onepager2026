@@ -9,7 +9,7 @@ import "./gallery.css";
 const MEDIA = "https://boombuy.co.il/images/dec26-offers/";
 const OFFERS = [
   {id:"indigo", kind:"חופשות ותרבות",brand:"Hotel Indigo",title:"לילה והצגה לזוג",photo:"indigo-dec26.webp",alt:"מלון אינדיגו",note:"לילה במלון אינדיגו ברמת גן, ארוחת בוקר ושני כרטיסים להצגה לבחירה.",price:789,from:true},
-  {id:"eureka",kind:"חשמל לבית",brand:"Eureka",title:"שואב ושוטף רצפות אלחוטי",photo:"bf26-eureka-wet-dry.webp",alt:"השואב האלחוטי של Eureka",note:"בדוגמת נובמבר נכלל משלוח עד הבית.",price:699,reference:1699},
+  {id:"ninja",kind:"חשמל למטבח",brand:"Ninja",title:"בלנדר ושייקר Nutri Pro-X",photo:"ninja-nutri-pro-x.webp",alt:"בלנדר ושייקר Ninja Nutri Pro-X",note:"בלנדר בנפח 2.1 ליטר ושייקר אישי בנפח 700 מ״ל.",price:499,reference:1390},
   {id:"vega",kind:"חיסכון בקניות",brand:"VEGA",title:"תנור חימום לבית",photo:"vega-quartz.webp",alt:"תנור חימום קוורץ של VEGA על מעמד",note:"תנור קוורץ בהספק 2,000 ואט, עם מעמד.",price:99,reference:149},
   {id:"leeva",kind:"בית",brand:"Carbon",title:"כורסה שנפתחת למיטת יחיד",photo:"leeva-carbon.webp",alt:"כורסה נפתחת מדגם LEEVA",note:"דגם LEEVA עם שלושה מצבי גב וטעינת USB.",price:999,reference:2890},
 ];
@@ -60,4 +60,3 @@ export default function FeaturedOffersSlider({backTarget}){
     {backTarget&&<a className="bb-gallery-back" href={"#"+backTarget} onClick={jump}><ArrowUp size={17} aria-hidden="true"/>חזרה לראש העמוד</a>}
   </section>;
 }
-

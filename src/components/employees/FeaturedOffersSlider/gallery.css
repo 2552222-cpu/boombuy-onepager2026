@@ -7,14 +7,16 @@
 .bb-offer-card{min-width:0;display:grid;align-content:start;background:var(--bb-offer-paper);border:0}
 .bb-offer-media{position:relative;isolation:isolate;aspect-ratio:1.65;overflow:hidden;border-radius:16px;background:var(--bb-offer-paper)}
 .bb-offer-media img{display:block;width:100%;height:100%;object-fit:contain;position:relative}
-.bb-offer-card[data-offer-id=indigo] .bb-offer-media img{object-fit:cover}
+.bb-offer-card[data-offer-id=indigo] .bb-offer-media img{object-fit:cover;object-position:center top;height:106%;transition:none}
+.bb-offer-card[data-offer-id=indigo]:hover .bb-offer-media img{transform:none}
+.bb-offer-card[data-offer-id=ninja] .bb-offer-media img{object-fit:cover;object-position:center 65%}
 .bb-offer-copy{min-width:0;padding-block:12px 6px}
 .bb-offer-meta{margin:0;font-size:13px;color:#55208c;font-weight:650}
 .bb-offer-copy h3{font-size:clamp(21px,2.1vw,26px);font-weight:700;line-height:1.2;margin:4px 0 0}
 .bb-offer-desc{font-size:15px;color:#4d4654;line-height:1.5;margin:5px 0 0}
 .bb-offer-price-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;margin-top:4px;font-size:16px;line-height:1.35}
 .bb-offer-price-line strong{font-size:clamp(24px,3.1vw,32px);font-weight:750}
-.bb-offer-price-line strong>span{font-size:15px;margin-inline-end:1px}
+.bb-offer-price-line strong>span{font-size:15px;margin-inline-end:5px}
 .bb-offer-price-line del{color:#4d4654}
 .bb-offer-saving{color:#55208c;font-size:14px;font-weight:650;white-space:nowrap}
 .bb-amount{unicode-bidi:isolate;white-space:nowrap}
@@ -22,4 +24,3 @@
 .bb-gallery-back:focus-visible{outline:2px solid #752cb9;outline-offset:2px;border-radius:4px}
 @media(min-width:700px){.bb-gallery-scroll{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}}
 @media(prefers-reduced-motion:no-preference){.bb-offer-media img{transition:transform .24s ease-out}.bb-offer-card:hover .bb-offer-media img{transform:scale(1.018)}}
-
