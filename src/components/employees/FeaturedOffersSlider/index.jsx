@@ -1,4 +1,4 @@
-import React,{useEffect,useRef} from "react";
+import React,{useEffect,useRef,useState} from "react";
 import { ArrowUp } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { scrollToId } from "../uiHelpers";
@@ -15,6 +15,70 @@ const OFFERS = [
 ];
 const numberFormat=new Intl.NumberFormat("en");
 function Money({amount}) {return <bdi dir="ltr" className="bb-amount">₪&nbsp;{numberFormat.format(amount)}</bdi>;}
+const HERO_OFFERS = [
+  {id:"hoka",kind:"הנעלה",brand:"HOKA",title:"מבחר נעלי HOKA",src:"/images/boombuy-hoka-catalog.webp",alt:"נעל ריצה שחורה של HOKA",price:499,logo:"/catalog/hoka-logo.png"},
+  ...OFFERS.map(offer=>({...offer,src:MEDIA+offer.photo})),
+];
+
+export function HeroOffers() {
+  const [index,setIndex] = useState(0);
+  const [playing,setPlaying] = useState(false);
+  const pointer = useRef(null);
+  const offer = HERO_OFFERS[index];
+  const total = HERO_OFFERS.length;
+  const move = delta => {
+    setPlaying(false);
+    setIndex(current => (current + delta + total) % total);
+  };
+  useEffect(() => {
+    if (!playing) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (preference.matches) { setPlaying(false); return; }
+    const stop = () => { if (preference.matches) setPlaying(false); };
+    preference.addEventListener("change",stop);
+    const timer = window.setInterval(() => setIndex(current => (current + 1) % total), 6000);
+    return () => { window.clearInterval(timer); preference.removeEventListener("change",stop); };
+  }, [playing,total]);
+  return <section id="benefits" className="bb-hero-offers" aria-label="דוגמאות להטבות מהעבר"
+    onKeyDown={event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? 1 : -1);
+    }}>
+    <div className="bb-hero-offer-stage"
+      onPointerDown={event => { pointer.current = [event.clientX,event.clientY]; }}
+      onPointerCancel={() => { pointer.current = null; }}
+      onPointerUp={event => {
+        if (!pointer.current) return;
+        const [x,y] = pointer.current;
+        pointer.current = null;
+        const dx = event.clientX - x;
+        if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(event.clientY-y)*1.4) move(dx>0 ? 1 : -1);
+      }}>
+      <div key={offer.id} className="bb-hero-offer-motion">
+        <div className="bb-hero-offer-picture"><img src={offer.src} alt={offer.alt} decoding="async" draggable={false} fetchPriority={index===0 ? "high" : "auto"} /></div>
+        <div className="bb-hero-offer-copy" aria-live={playing ? "off" : "polite"}>
+          <p className="bb-offer-meta">{offer.kind} · {offer.logo ? <img src={offer.logo} alt={offer.brand} /> : <bdi>{offer.brand}</bdi>}</p>
+          <h2>{offer.title}</h2>
+          {offer.from && <p>{offer.note}</p>}
+          <div className="bb-offer-price-line">
+            <strong>{offer.from && <span>החל מ־</span>}<Money amount={offer.price}/></strong>
+            {offer.reference && <><del aria-label={"מחיר השוואה: "+numberFormat.format(offer.reference)+" שקלים"}><Money amount={offer.reference}/></del><span className="bb-offer-saving">חיסכון <Money amount={offer.reference-offer.price}/></span></>}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div className="bb-hero-offer-controls">
+      <button type="button" onClick={()=>move(-1)} aria-label="הטבה קודמת">›</button>
+      <span aria-live={playing ? "off" : "polite"}>{index + 1} מתוך {total}</span>
+      <button type="button" onClick={()=>move(1)} aria-label="הטבה הבאה">‹</button>
+      <button className="bb-hero-offer-autoplay" type="button" aria-pressed={playing} onClick={()=>setPlaying(value=>!value)}>{playing ? "השהיה" : "הפעלה אוטומטית"}</button>
+    </div>
+    <p className="bb-hero-offer-history">דוגמאות מהטבות שכבר פרסמנו. המחירים אינם בתוקף כיום.</p>
+  </section>;
+}
+
 export default function FeaturedOffersSlider({backTarget}){
   const list=useRef(null);
   useEffect(()=>{
