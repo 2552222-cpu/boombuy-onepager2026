@@ -2,7 +2,6 @@ import React, { useEffect } from "react";
 import GlobalHeader from "../components/employees/GlobalHeader";
 import HeroTransformation, { WelfareFilm } from "../components/employees/HeroTransformation";
 import PlatformExplanation from "../components/employees/PlatformExplanation";
-import FeaturedOffersSlider from "../components/employees/FeaturedOffersSlider";
 import CatalogWorlds from "../components/employees/CatalogWorlds";
 import ExperienceFilm from "../components/employees/ExperienceFilm";
 import OperationSteps from "../components/employees/OperationSteps";
@@ -70,7 +69,6 @@ export default function EmployeesLanding() {
       <main id="main-content" tabIndex={-1}>
       <HeroTransformation />
       <CatalogWorlds />
-      <FeaturedOffersSlider backTarget="onepager-start" />
       <WelfareFilm />
       <ExperienceFilm />
       <PlatformExplanation />
