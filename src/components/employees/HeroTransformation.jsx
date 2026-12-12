@@ -31,7 +31,7 @@ export function WelfareFilm() {
         <p>סרטון המחשה: מה צוות הרווחה בוחר, ומה העובדים רואים במועדון.</p>
       </div>
       <div className="bb-editorial-video">
-        <MobileHeroMedia reducedMotion={reduceMotion} buttonStyle={videoControl} playOnView={false} />
+        <MobileHeroMedia reducedMotion={reduceMotion} buttonStyle={videoControl} playOnView />
       </div>
     </section>
   );
