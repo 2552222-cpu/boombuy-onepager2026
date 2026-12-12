@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowDown } from "lucide-react";
-import { HOME_HEADING, HERO_EXPLANATION } from "./homeContent";
+import { HOME_HEADING } from "./homeContent";
+import { HeroOffers } from "./FeaturedOffersSlider";
 import { scrollToId } from "./uiHelpers";
 import MobileHeroMedia from "@/components/employees/hero/MobileHeroMedia";
 import "./hero/editorialHero.css";
@@ -46,29 +47,19 @@ export default function HeroTransformation() {
             <span>{HOME_HEADING.slice(0, firstSentenceEnd)}</span>{' '}
             <span>{HOME_HEADING.slice(firstSentenceEnd).trim()}</span>
           </h1>
-          <p className="bb-editorial-body">{HERO_EXPLANATION}</p>
+          <div className="bb-editorial-body bb-editorial-points">
+            <p>אתם בוחרים אילו הטבות להציע ולמי.</p>
+            <p><strong>אנחנו מקימים מועדון במותג שלכם.</strong></p>
+            <p>אנחנו מטפלים בתפעול ובשירות, והעובדים נהנים מהטבות כל השנה.</p>
+          </div>
           <div className="bb-editorial-actions">
-            <button type="button" onClick={() => scrollToId("benefits")} className="bb-editorial-action">
+            <button type="button" onClick={() => scrollToId("catalog-worlds")} className="bb-editorial-action">
               ככה זה נראה לעובדים <ArrowDown size={17} aria-hidden="true" />
             </button>
             <span className="bb-editorial-proof"><bdi dir="ltr">300+</bdi> ארגונים כבר איתנו</span>
           </div>
         </div>
-        <figure className="bb-editorial-art bb-editorial-example">
-          <div className="bb-editorial-example-picture">
-            <img src="/images/boombuy-hoka-catalog.webp" alt="נעל ריצה שחורה של HOKA, תמונה מתוך הקטלוג" width="760" height="994" decoding="async" fetchPriority="high" />
-          </div>
-          <figcaption className="bb-editorial-example-caption">
-            <div>
-              <span>מההטבות שכבר הצענו</span>
-              <strong>מבחר נעלי <bdi>HOKA</bdi></strong>
-            </div>
-            <div className="bb-editorial-example-price">
-              <strong><bdi dir="ltr">₪&nbsp;499</bdi></strong>
-              <span>בפרסום המקורי</span>
-            </div>
-          </figcaption>
-        </figure>
+        <HeroOffers />
       </div>
     </section>
   );
