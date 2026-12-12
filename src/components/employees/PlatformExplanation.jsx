@@ -28,6 +28,5 @@ export default function PlatformExplanation() {
         <span role="status">{approved ? "אושר בדוגמה" : "ממתין לאישור"}</span>
       </div>
     </div>
-    <a className="bb-control-guide" href="https://boombuy.co.il/WelfareBudgetGuide.html">מה אפשר לתת לעובדים מעבר למתנות החג?</a>
   </section>;
 }
