@@ -36,3 +36,23 @@
  .bb-editorial-art::before { animation: bb-editorial-arrive .7s cubic-bezier(.2,.65,.3,1) both; }
  @keyframes bb-editorial-arrive { from { opacity: 0; transform: translate(6px,-10px) rotate(-21deg) } to { opacity: 1; transform: rotate(-13deg) } }
 }
+
+/* Real catalogue proof replaces the autoplay video in the hero. */
+.bb-editorial-wrap{gap:16px;padding-block:22px 27px}
+.bb-editorial-art.bb-editorial-example{margin:0}
+.bb-editorial-art.bb-editorial-example::before{display:none}
+.bb-editorial-example{background:#fff;border-radius:20px;overflow:hidden}
+.bb-editorial-example-picture{aspect-ratio:2.12;overflow:hidden;background:#f6f6f6}
+.bb-editorial-example-picture img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 49%}
+.bb-editorial-example-caption{padding:10px 14px 12px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.bb-editorial-example-caption>div{display:grid;gap:1px;min-width:0}
+.bb-editorial-example-caption span{color:#5a5361;font-size:12px;line-height:1.4}
+.bb-editorial-example-caption strong{font-size:clamp(17px,4.1vw,24px);font-weight:700;line-height:1.2}
+.bb-editorial-example-price{text-align:left;white-space:nowrap}
+.bb-editorial-example-price strong{color:#55208c;font-size:clamp(23px,6vw,34px)}
+.bb-welfare-film{max-width:1040px;margin-inline:auto;padding-inline:clamp(16px,4vw,36px);scroll-margin-top:82px}
+.bb-welfare-film-copy{margin-bottom:14px}
+.bb-welfare-film h2{font-family:"Rubik Hebrew",Heebo,sans-serif;font-size:clamp(28px,4vw,42px);font-weight:625;line-height:1.14;margin:0}
+.bb-welfare-film p{font-size:clamp(16px,2vw,19px);color:#4d4654;line-height:1.5;margin:6px 0 0}
+@media(max-width:799px){.bb-editorial-body{line-height:1.52;margin-top:12px}.bb-editorial-actions{margin-top:12px}.bb-editorial-example-picture{aspect-ratio:2.25}.bb-editorial-proof{font-size:12px}}
+@media(min-width:800px){.bb-editorial-wrap{gap:clamp(24px,3.5vw,52px);padding-block:clamp(28px,3.3vw,52px)}.bb-editorial-example{border-radius:28px}.bb-editorial-example-caption{padding:13px 21px 17px}}

@@ -13,7 +13,8 @@ const videoControl = {
   justifyContent: "center", gap: 8, whiteSpace: "nowrap",
 };
 
-export default function HeroTransformation() {
+
+export function WelfareFilm() {
   const [reduceMotion, setReduceMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   useEffect(() => {
     const q = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -21,8 +22,22 @@ export default function HeroTransformation() {
     q.addEventListener?.("change", handle);
     return () => q.removeEventListener?.("change", handle);
   }, []);
-  const firstSentenceEnd = HOME_HEADING.indexOf(".") + 1;
 
+  return (
+    <section id="welfare-film" className="bb-section bb-welfare-film" aria-labelledby="bb-welfare-film-title">
+      <div className="bb-welfare-film-copy">
+        <h2 id="bb-welfare-film-title">איך המועדון עובד ביום־יום?</h2>
+        <p>סרטון המחשה: מה צוות הרווחה בוחר, ומה העובדים רואים במועדון.</p>
+      </div>
+      <div className="bb-editorial-video">
+        <MobileHeroMedia reducedMotion={reduceMotion} buttonStyle={videoControl} playOnView={false} />
+      </div>
+    </section>
+  );
+}
+
+export default function HeroTransformation() {
+  const firstSentenceEnd = HOME_HEADING.indexOf(".") + 1;
   return (
     <section id="hero-transformation" lang="he" dir="rtl" aria-labelledby="bb-editorial-title">
       <div className="bb-editorial-wrap">
@@ -34,16 +49,26 @@ export default function HeroTransformation() {
           <p className="bb-editorial-body">{HERO_EXPLANATION}</p>
           <div className="bb-editorial-actions">
             <button type="button" onClick={() => scrollToId("benefits")} className="bb-editorial-action">
-              לראות דוגמאות להטבות <ArrowDown size={17} aria-hidden="true" />
+              ככה זה נראה לעובדים <ArrowDown size={17} aria-hidden="true" />
             </button>
             <span className="bb-editorial-proof"><bdi dir="ltr">300+</bdi> ארגונים כבר איתנו</span>
           </div>
         </div>
-        <div className="bb-editorial-art">
-          <div className="bb-editorial-video">
-            <MobileHeroMedia reducedMotion={reduceMotion} buttonStyle={videoControl} />
+        <figure className="bb-editorial-art bb-editorial-example">
+          <div className="bb-editorial-example-picture">
+            <img src="/images/boombuy-hoka-catalog.webp" alt="נעל ריצה שחורה של HOKA, תמונה מתוך הקטלוג" width="760" height="994" decoding="async" fetchPriority="high" />
           </div>
-        </div>
+          <figcaption className="bb-editorial-example-caption">
+            <div>
+              <span>מההטבות שכבר הצענו</span>
+              <strong>מבחר נעלי <bdi>HOKA</bdi></strong>
+            </div>
+            <div className="bb-editorial-example-price">
+              <strong><bdi dir="ltr">499&nbsp;₪</bdi></strong>
+              <span>בפרסום המקורי</span>
+            </div>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import GlobalHeader from "../components/employees/GlobalHeader";
-import HeroTransformation from "../components/employees/HeroTransformation";
+import HeroTransformation, { WelfareFilm } from "../components/employees/HeroTransformation";
 import PlatformExplanation from "../components/employees/PlatformExplanation";
 import FeaturedOffersSlider from "../components/employees/FeaturedOffersSlider";
 import ExperienceFilm from "../components/employees/ExperienceFilm";
@@ -69,6 +69,7 @@ export default function EmployeesLanding() {
       <main id="main-content" tabIndex={-1}>
       <HeroTransformation />
       <FeaturedOffersSlider backTarget="onepager-start" />
+      <WelfareFilm />
       <ExperienceFilm />
       <PlatformExplanation />
       <OfferPaths />

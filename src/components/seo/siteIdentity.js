@@ -15,7 +15,7 @@ export const ORGANIZATION_JSON_LD = {
   logo: "https://media.base44.com/images/public/69e48538aaee477b09fc7b49/4cebf7412_15.png",
   description: "פלטפורמה ישראלית שמקימה ומפעילה מועדון הטבות לעובדים במותג הארגון.",
   contactPoint: {
-    "@type": "ContactPoint", telephone: CONTACT.telephone, email: CONTACT.email,
+    "@type": "ContactPoint", email: CONTACT.email,
     contactType: "customer support", areaServed: "IL", availableLanguage: ["Hebrew"],
   },
 };
