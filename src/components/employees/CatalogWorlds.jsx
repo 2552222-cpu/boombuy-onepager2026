@@ -30,24 +30,20 @@ export default function CatalogWorlds() {
         <h2 id="bb-catalog-worlds-title">מה מחכה לעובדים במועדון?</h2>
         <p>בחרו קטגוריה כדי לראות דוגמאות מהקטלוג.</p>
       </div>
-      <div className="bb-catalog-worlds-grid">
+      <div className="bb-catalog-worlds-grid" role="region" tabIndex={0} aria-label="קטגוריות הטבות בגלילה לרוחב">
         {worlds.map(({id,title,desc,src}) => (
           <a className="bb-catalog-world" key={id} href={`/catalog/${id}.html`}>
             <span className="bb-catalog-world-photo" data-world={id}><img src={src} alt="" loading="lazy" decoding="async" /></span>
             <span className="bb-catalog-world-body">
               <span className="bb-catalog-world-name">{title}</span>
+              {id === "fashion" && <img src="/catalog/hoka-logo.png" alt="HOKA" width="52" height="16" className="bb-world-brand" />}
               <span className="bb-catalog-world-desc">{desc}</span>
               <ArrowLeft className="bb-catalog-world-arrow" size={16} aria-hidden="true" />
             </span>
           </a>
         ))}
       </div>
-      <div className="bb-catalog-brands" aria-label="מותגים מדוגמאות ההטבות">
-        <span>מהמותגים שהופיעו בהטבות</span>
-        <img src="/catalog/hoka-logo.png" alt="HOKA" className="bb-catalog-hoka" width={81} height={22} decoding="async" />
-        <img src="/catalog/tommy-logo.svg" alt="" className="bb-catalog-tommy" width={26} height={17} decoding="async" />
-        <bdi className="bb-catalog-tommy-label">Tommy Hilfiger</bdi>
-      </div>
+
     </section>
   );
 }
