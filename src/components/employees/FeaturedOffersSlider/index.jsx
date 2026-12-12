@@ -42,11 +42,11 @@ export default function FeaturedOffersSlider({backTarget}){
     </header>
     <ul className="bb-gallery-scroll" ref={list} role="list" aria-label="דוגמאות להטבות">
       {OFFERS.map((o,index)=><li key={o.id} data-offer-id={o.id} className="bb-offer-card">
+        <p className="bb-offer-meta">{o.kind}<span aria-hidden="true"> · </span><bdi>{o.brand}</bdi></p>
         <div className="bb-offer-media">
           <img src={MEDIA+o.photo} alt={o.alt} decoding="async" loading={index===0?"eager":"lazy"} />
         </div>
         <div className="bb-offer-copy">
-          <p className="bb-offer-meta">{o.kind}<span aria-hidden="true"> · </span><bdi>{o.brand}</bdi></p>
           <h3>{o.title}</h3>
           <p className="bb-offer-desc">{o.note}</p>
           <div className="bb-offer-price-line">
