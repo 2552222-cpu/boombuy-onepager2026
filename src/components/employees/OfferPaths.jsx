@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { RevealHeading, RevealBlock } from "./motion";
 import { SECTION } from "./layoutTokens";
 import { TARGET_AUDIENCE } from "@/components/employees/homeContent";
@@ -14,12 +14,9 @@ const PATHS = [
   { title: "ועדי עובדים", text: "ועדים שרוצים להציע לעובדים הטבות ושירות לאורך השנה." },
 ];
 
-const MODULES = ["מתנות חג", "הטבות יומיות", "וולנס", "תרבות", "חופשות ונסיעות", "מותגים וקניות"];
 
 export default function OfferPaths() {
   const [isMobile, setIsMobile] = useState(false);
-  const chipsRef = useRef(null);
-  const [activeChip, setActiveChip] = useState(0);
 
   useEffect(() => {
     const c = () => setIsMobile(window.innerWidth < 768);
@@ -28,18 +25,6 @@ export default function OfferPaths() {
     return () => window.removeEventListener("resize", c);
   }, []);
 
-  const onChipsScroll = () => {
-    const el = chipsRef.current;
-    if (!el) return;
-    const center = el.getBoundingClientRect().left + el.clientWidth / 2;
-    let best = 0, bestD = Infinity;
-    Array.from(el.children).forEach((child, i) => {
-      const cc = child.getBoundingClientRect().left + child.clientWidth / 2;
-      const d = Math.abs(cc - center);
-      if (d < bestD) { bestD = d; best = i; }
-    });
-    setActiveChip(best);
-  };
 
   return (
     <section
@@ -87,72 +72,7 @@ export default function OfferPaths() {
           ))}
         </div>
 
-        {isMobile ? (
-          <div
-            ref={chipsRef}
-            onScroll={onChipsScroll}
-            className="op-chips"
-            role="region"
-            aria-label="סוגי ההטבות"
-            tabIndex={0}
-            style={{
-              display: "flex",
-              gap: 10,
-              marginTop: 26,
-              overflowX: "auto",
-              scrollSnapType: "x mandatory",
-              WebkitOverflowScrolling: "touch",
-              scrollbarWidth: "none",
-              padding: "4px 0",
-              flexWrap: "nowrap",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {MODULES.map((m, i) => (
-              <span
-                key={m}
-                style={{
-                  scrollSnapAlign: "center",
-                  flex: "0 0 auto",
-                  background: "#fff",
-                  border: "1px solid rgba(19,21,25,0.10)",
-                  borderRadius: 999,
-                  padding: "10px 18px",
-                  color: CHARCOAL,
-                  fontSize: 15,
-                  fontWeight: 600,
-                  transform: i === activeChip ? "scale(1)" : "scale(0.96)",
-                  opacity: i === activeChip ? 1 : 0.8,
-                  transition: "transform .25s ease, opacity .25s ease",
-                }}
-              >
-                {m}
-              </span>
-            ))}
-          </div>
-        ) : (
-          <RevealBlock
-            delay={0.12}
-            style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center", marginTop: 32 }}
-          >
-            {MODULES.map((m) => (
-              <span
-                key={m}
-                style={{
-                  background: "#fff",
-                  border: "1px solid rgba(19,21,25,0.10)",
-                  borderRadius: 999,
-                  padding: "10px 18px",
-                  color: CHARCOAL,
-                  fontSize: 15,
-                  fontWeight: 600,
-                }}
-              >
-                {m}
-              </span>
-            ))}
-          </RevealBlock>
-        )}
+
       </div>
     </section>
   );
