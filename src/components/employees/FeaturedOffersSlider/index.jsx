@@ -17,6 +17,7 @@ const numberFormat=new Intl.NumberFormat("en");
 function Money({amount}) {return <bdi dir="ltr" className="bb-amount">₪&nbsp;{numberFormat.format(amount)}</bdi>;}
 const HERO_OFFERS = [
   {id:"hoka",kind:"הנעלה",brand:"HOKA",title:"מבחר נעלי HOKA",src:"/images/boombuy-hoka-catalog.webp",alt:"נעל ריצה שחורה של HOKA",price:499,logo:"/catalog/hoka-logo.png"},
+  {id:"alo",kind:"אופנה",brand:"Alo Yoga",title:"טייץ נשים של Alo Yoga",src:"https://media.base44.com/images/public/69bc4105141d932b80ba9f27/82cf01fcc_87.png",alt:"טייץ נשים של Alo Yoga",price:224},
   ...OFFERS.map(offer=>({...offer,src:MEDIA+offer.photo})),
 ];
 
