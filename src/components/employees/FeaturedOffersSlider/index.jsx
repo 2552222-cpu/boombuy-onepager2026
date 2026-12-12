@@ -9,7 +9,7 @@ import "./gallery.css";
 const MEDIA = "https://boombuy.co.il/images/dec26-offers/";
 const OFFERS = [
   {id:"indigo", kind:"חופשות ותרבות",brand:"Hotel Indigo",title:"לילה והצגה לזוג",photo:"indigo-dec26.webp",alt:"מלון אינדיגו",note:"לילה במלון אינדיגו ברמת גן, ארוחת בוקר ושני כרטיסים להצגה לבחירה.",price:789,from:true},
-  {id:"ninja",kind:"חשמל למטבח",brand:"Ninja",title:"בלנדר ושייקר Nutri Pro-X",photo:"ninja-nutri-pro-x.webp",alt:"בלנדר ושייקר Ninja Nutri Pro-X",note:"בלנדר בנפח 2.1 ליטר ושייקר אישי בנפח 700 מ״ל.",price:499,reference:1390},
+  {id:"calabria",kind:"הטבות לבית",brand:"Buona Casa",title:"פח Calabria על רגליים, 33 ליטר",photo:"buona-casa-calabria-33-black.jpg",alt:"פח Calabria שחור על רגליים",note:"פח בנפח 33 ליטר עם סגירה שקטה. בפרסום המקורי נכללו 20 שקיות.",price:170,reference:362},
   {id:"vega",kind:"חיסכון בקניות",brand:"VEGA",title:"תנור חימום לבית",photo:"vega-quartz.webp",alt:"תנור חימום קוורץ של VEGA על מעמד",note:"תנור קוורץ בהספק 2,000 ואט, עם מעמד.",price:99,reference:149},
   {id:"leeva",kind:"בית",brand:"Carbon",title:"כורסה שנפתחת למיטת יחיד",photo:"leeva-carbon.webp",alt:"כורסה נפתחת מדגם LEEVA",note:"דגם LEEVA עם שלושה מצבי גב וטעינת USB.",price:999,reference:2890},
 ];

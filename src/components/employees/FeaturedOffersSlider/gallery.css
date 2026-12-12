@@ -9,7 +9,6 @@
 .bb-offer-media img{display:block;width:100%;height:100%;object-fit:contain;position:relative}
 .bb-offer-card[data-offer-id=indigo] .bb-offer-media img{object-fit:cover;object-position:center top;height:106%;transition:none}
 .bb-offer-card[data-offer-id=indigo]:hover .bb-offer-media img{transform:none}
-.bb-offer-card[data-offer-id=ninja] .bb-offer-media img{object-fit:cover;object-position:center 65%}
 .bb-offer-copy{min-width:0;padding-block:12px 6px}
 .bb-offer-meta{margin:0;font-size:13px;color:#55208c;font-weight:650}
 .bb-offer-copy h3{font-size:clamp(21px,2.1vw,26px);font-weight:700;line-height:1.2;margin:4px 0 0}
