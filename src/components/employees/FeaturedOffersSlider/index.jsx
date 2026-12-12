@@ -14,7 +14,7 @@ const OFFERS = [
   {id:"leeva",kind:"בית",brand:"Carbon",title:"כורסה שנפתחת למיטת יחיד",photo:"leeva-carbon.webp",alt:"כורסה נפתחת מדגם LEEVA",note:"דגם LEEVA עם שלושה מצבי גב וטעינת USB.",price:999,reference:2890},
 ];
 const numberFormat=new Intl.NumberFormat("en");
-function Money({amount}) {return <bdi dir="ltr" className="bb-amount">{numberFormat.format(amount)}&nbsp;₪</bdi>;}
+function Money({amount}) {return <bdi dir="ltr" className="bb-amount">₪&nbsp;{numberFormat.format(amount)}</bdi>;}
 export default function FeaturedOffersSlider({backTarget}){
   const list=useRef(null);
   useEffect(()=>{

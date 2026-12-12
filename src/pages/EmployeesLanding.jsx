@@ -3,6 +3,7 @@ import GlobalHeader from "../components/employees/GlobalHeader";
 import HeroTransformation, { WelfareFilm } from "../components/employees/HeroTransformation";
 import PlatformExplanation from "../components/employees/PlatformExplanation";
 import FeaturedOffersSlider from "../components/employees/FeaturedOffersSlider";
+import CatalogWorlds from "../components/employees/CatalogWorlds";
 import ExperienceFilm from "../components/employees/ExperienceFilm";
 import OperationSteps from "../components/employees/OperationSteps";
 import Testimonials from "../components/employees/Testimonials";
@@ -32,7 +33,7 @@ export default function EmployeesLanding() {
     const followSectionLink = () => {
       const hash = window.location.hash;
       const targetId = ["#offers-slider","#club-preview"].includes(hash) ? "benefits" : ["#organization-fit","#book-demo"].includes(hash) ? "about-contact" : hash.slice(1);
-      if (!["benefits","about-contact"].includes(targetId)) return;
+      if (!["benefits","about-contact","catalog-worlds"].includes(targetId)) return;
       cancelAnimationFrame(frame);
       Promise.resolve(document.fonts?.ready).then(() => {
         if (cancelled || window.location.hash !== hash) return;
@@ -68,6 +69,7 @@ export default function EmployeesLanding() {
       <GlobalHeader />
       <main id="main-content" tabIndex={-1}>
       <HeroTransformation />
+      <CatalogWorlds />
       <FeaturedOffersSlider backTarget="onepager-start" />
       <WelfareFilm />
       <ExperienceFilm />

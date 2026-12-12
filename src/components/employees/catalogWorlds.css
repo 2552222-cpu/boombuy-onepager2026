@@ -1,0 +1,22 @@
+
+.bb-catalog-worlds{max-width:1156px;margin-inline:auto;padding:clamp(26px,3vw,42px) clamp(16px,4vw,36px) clamp(22px,2.7vw,38px);color:#17131f;scroll-margin-top:82px}
+.bb-catalog-worlds-copy{margin-block-end:clamp(12px,1.8vw,21px)}
+.bb-catalog-worlds h2{font-family:"Rubik Hebrew",Heebo,sans-serif;margin:0;font-size:clamp(26px,3.3vw,39px);font-weight:625;line-height:1.17}
+.bb-catalog-worlds-copy p{margin:6px 0 0;font-size:16px;line-height:1.45;color:#4d4654}
+.bb-catalog-worlds-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,17px)}
+.bb-catalog-world{border:1px solid #e8e0ed;border-radius:16px;background:#fff;color:inherit;display:flex;flex-direction:column;min-width:0;overflow:hidden;text-decoration:none}
+.bb-catalog-world:hover{border-color:#a77bc6;background:#fbf8fd}
+.bb-catalog-world:focus-visible{outline:3px solid #752cb9;outline-offset:3px}
+.bb-catalog-world-photo{height:clamp(56px,11vw,127px);display:block;background:#f7f5f8;overflow:hidden}
+.bb-catalog-world-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.bb-catalog-world-photo[data-world=fashion] img{object-fit:cover;object-position:center 49%}
+.bb-catalog-world-photo[data-world=groceries] img{object-fit:cover;object-position:center 58%}
+.bb-catalog-world-body{position:relative;display:grid;align-content:start;min-height:70px;padding:9px 11px 12px;gap:3px}
+.bb-catalog-world-name{font-size:clamp(14px,2.2vw,21px);font-weight:700;line-height:1.22}
+.bb-catalog-world-desc{font-size:14px;color:#4d4654;line-height:1.4}
+.bb-catalog-world-arrow{color:#55208c;position:absolute;inset-inline-end:11px;inset-block-end:11px}
+.bb-catalog-brands{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-block-start:15px}
+.bb-catalog-brands>span{font-size:13px;color:#4d4654;margin-inline-end:5px}
+.bb-catalog-brands img{object-fit:contain;border:0;display:block}
+.bb-catalog-tommy-label{font:650 13px/1.2 Heebo,Arial,sans-serif}
+@media(max-width:540px){.bb-catalog-world{border-radius:12px}.bb-catalog-world-body{min-height:61px;padding:7px 7px 9px}.bb-catalog-world-name{font-size:14px;letter-spacing:0}.bb-catalog-world-desc{display:none}.bb-catalog-world-arrow{width:13px;height:13px;inset-inline-end:7px;inset-block-end:7px}.bb-catalog-brands{gap:5px 7px}.bb-catalog-brands>span{flex-basis:100%;margin:0 0 3px}.bb-catalog-brands img:not(.bb-catalog-tommy){width:66px;height:19px}}

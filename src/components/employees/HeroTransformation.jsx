@@ -64,7 +64,7 @@ export default function HeroTransformation() {
               <strong>מבחר נעלי <bdi>HOKA</bdi></strong>
             </div>
             <div className="bb-editorial-example-price">
-              <strong><bdi dir="ltr">499&nbsp;₪</bdi></strong>
+              <strong><bdi dir="ltr">₪&nbsp;499</bdi></strong>
               <span>בפרסום המקורי</span>
             </div>
           </figcaption>
