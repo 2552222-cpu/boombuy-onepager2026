@@ -18,6 +18,9 @@ function Money({amount}) {return <bdi dir="ltr" className="bb-amount">₪&nbsp;{
 const HERO_OFFERS = [
   {id:"hoka",kind:"הנעלה",brand:"HOKA",title:"מבחר נעלי HOKA",src:"/images/boombuy-hoka-catalog.webp",alt:"נעל ריצה שחורה של HOKA",price:499,logo:"/catalog/hoka-logo.png"},
   {id:"alo",kind:"אופנה",brand:"Alo Yoga",title:"טייץ נשים של Alo Yoga",src:"https://media.base44.com/images/public/69bc4105141d932b80ba9f27/82cf01fcc_87.png",alt:"טייץ נשים של Alo Yoga",price:224},
+  {id:"ninja",kind:"חשמל ואלקטרוניקה",brand:"Ninja",title:"בלנדר ושייקר Nutri Pro-X",src:MEDIA+"ninja-nutri-pro-x.webp",alt:"בלנדר ושייקר Ninja Nutri Pro-X",price:499,reference:1390},
+  {id:"olive",kind:"לבית וליוקר המחיה",brand:"סבא חביב",title:"מארז 6 ליטר שמן זית אסף גרניט",src:MEDIA+"saba-habib-asaf-granit-6l.webp",alt:"מארז שמן זית אסף גרניט",price:239,reference:479},
+  {id:"iphone",kind:"חשמל ואלקטרוניקה",brand:"Apple",title:"iPhone 16 Pro",src:"https://media.base44.com/images/public/69bc4105141d932b80ba9f27/92d8c129a_-2026-02-18T150849922.png",alt:"iPhone 16 Pro מתוך קטלוג ההטבה",price:3890},
   ...OFFERS.map(offer=>({...offer,src:MEDIA+offer.photo})),
 ];
 
