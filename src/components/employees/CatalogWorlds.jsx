@@ -26,21 +26,21 @@ const worlds = [
     id: "vacations",
     title: "חופשות",
     desc: "חופשות בארץ ובחו״ל",
-    src: "https://boombuy.co.il/images/union2026/pool.webp",
+    src: "/catalog/bb-vacations.webp",
     href: "https://boombuy.co.il/UnionSolution.html#categories",
   },
   {
     id: "performances",
     title: "תרבות והופעות",
     desc: "הצגות, הופעות ובילויים",
-    src: "https://boombuy.co.il/images/audience-hero/kazablan.webp",
+    src: "/catalog/bb-performances.webp",
     href: "https://boombuy.co.il/UnionSolution.html#categories",
   },
   {
     id: "popups",
     title: "ירידים ותוכן",
     desc: "ירידי פופ־אפ ותוכן לאורך השנה",
-    src: "https://boombuy.co.il/images/union2026/council/boombuy-summer-fair.webp",
+    src: "/catalog/bb-popups.webp",
     href: "https://boombuy.co.il/UnionSolution.html#union-fairs",
   }
 ];
