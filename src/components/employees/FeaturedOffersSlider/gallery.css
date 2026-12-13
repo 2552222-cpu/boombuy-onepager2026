@@ -67,3 +67,22 @@
 .bb-gallery-back:focus-visible{outline:2px solid #752cb9;outline-offset:2px;border-radius:4px}
 @media(min-width:700px){.bb-gallery-scroll{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}}
 @media(prefers-reduced-motion:no-preference){.bb-offer-media img{transition:transform .24s ease-out}.bb-offer-card:hover .bb-offer-media img{transform:scale(1.018)}}
+
+/* A softly lit stage follows the composition of the supplied purple board. */
+.bb-hero-offer-picture::before{
+  inset:16% 14% 8%;
+  clip-path:none;
+  border-radius:0;
+  background:linear-gradient(145deg,#f3e7fc 4%,#e2b4fc 52%,#b982e2 100%);
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='black' d='M41 12Q48 4 55 13L95 76Q100 85 91 87L12 96Q1 97 6 87Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+.bb-hero-offer-copy{min-height:128px}
+.bb-hero-offer-stage>button{font-size:22px}
+.bb-hero-offer-stage>button:hover{background:#f1ebf9}
+@media(max-width:799px){
+ #hero-transformation .bb-editorial-wrap{gap:13px;padding-block:17px 20px}
+ #hero-transformation .bb-editorial-body{line-height:1.43;margin-top:9px}
+ #hero-transformation .bb-editorial-points p+p{margin-block-start:.23em}
+ #hero-transformation .bb-editorial-actions{margin-top:9px}
+ .bb-hero-offer-copy{min-height:112px;padding-top:4px}
+}

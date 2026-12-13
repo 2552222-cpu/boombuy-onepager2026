@@ -25,15 +25,44 @@ const HERO_OFFERS = [
   ...OFFERS.map(offer=>({...offer,src:MEDIA+offer.photo})),
 ];
 
+const heroImages = new Map();
+
+function prepareHeroImage(src) {
+  if (!heroImages.has(src)) {
+    const image = new Image();
+    image.src = src;
+    const ready = image.decode().then(() => true, () => {
+      heroImages.delete(src);
+      return false;
+    });
+    heroImages.set(src, ready);
+  }
+  return heroImages.get(src);
+}
+
 export function HeroOffers() {
   const [frame,setFrame] = useState({ index:0, direction:1 });
   const reducedMotion = useReducedMotion();
   const pointer = useRef(null);
+  const request = useRef(0);
+  const [notice,setNotice] = useState("");
   const offer = HERO_OFFERS[frame.index];
   const total = HERO_OFFERS.length;
-  const move = direction => setFrame(current => ({
-    index:(current.index + direction + total) % total, direction,
-  }));
+  useEffect(() => {
+    for (const direction of [1,-1]) {
+      prepareHeroImage(HERO_OFFERS[(frame.index + direction + total) % total].src);
+    }
+  },[frame.index,total]);
+  useEffect(() => () => { request.current++; },[]);
+  const move = async direction => {
+    const id = ++request.current;
+    const index = (frame.index + direction + total) % total;
+    setNotice("");
+    const ready = await prepareHeroImage(HERO_OFFERS[index].src);
+    if (id !== request.current) return;
+    if (ready) setFrame({index,direction});
+    else setNotice("התמונה לא נטענה. אפשר לנסות שוב.");
+  };
   const variants = {
     enter:direction=>({opacity:0,x:direction*18}),
     active:{opacity:1,x:0},
@@ -76,7 +105,7 @@ export function HeroOffers() {
       <button className="bb-hero-previous" type="button" onClick={()=>move(-1)} aria-label="הטבה קודמת">›</button>
       <button className="bb-hero-next" type="button" onClick={()=>move(1)} aria-label="הטבה הבאה">‹</button>
     </div>
-    <span className="sr-only" aria-live="polite">{offer.title}</span>
+    <span className="sr-only" aria-live="polite">{notice || offer.title}</span>
     <p className="bb-hero-offer-history">דוגמאות מהטבות שכבר פרסמנו. המחירים אינם בתוקף כיום.</p>
   </section>;
 }
