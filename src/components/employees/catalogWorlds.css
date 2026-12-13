@@ -32,5 +32,6 @@
 .bb-catalog-gift-copy p:last-child{margin:.75rem 0 0;max-width:36ch;color:#413949;font-size:clamp(1rem,1.7vw,1.18rem);line-height:1.52}
 .bb-catalog-gift-media{position:relative;display:grid;place-items:center;isolation:isolate;min-width:0;min-height:220px}
 .bb-catalog-gift-media::before{content:"";position:absolute;z-index:-1;inset:12% 14% 8%;background:#ead9f7;clip-path:polygon(47% 1%,100% 90%,0 83%);transform:rotate(-10deg)}
-.bb-catalog-gift img{display:block;height:clamp(174px,23vw,270px);width:100%;object-fit:contain;padding:.6rem}
-@media(max-width:600px){.bb-catalog-gift{grid-template-columns:1fr}.bb-catalog-gift-copy{padding-block-end:0}.bb-catalog-gift-media{min-height:0}.bb-catalog-gift img{height:196px}.bb-catalog-world-name{padding-inline-end:13px}}
+.bb-catalog-gift-photo{width:min(65%,330px);aspect-ratio:1.31;position:relative;overflow:hidden;border-radius:14px;margin:14px auto}
+.bb-catalog-gift .bb-catalog-gift-photo img{display:block;position:absolute;width:122%;height:auto;max-width:none;top:-40%;left:-11%;padding:0}
+@media(max-width:600px){.bb-catalog-gift{grid-template-columns:1fr}.bb-catalog-gift-copy{padding-block-end:0}.bb-catalog-gift-media{min-height:0}.bb-catalog-gift-photo{width:min(69%,230px)}.bb-catalog-world-name{padding-inline-end:13px}}

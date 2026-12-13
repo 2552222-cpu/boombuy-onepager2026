@@ -51,7 +51,7 @@ export default function CatalogWorlds() {
           <p>הארנק זמין בנייד של העובדים. אתם קובעים את התקציב, והעובדים בוחרים מתנה או שובר מתוך המבחר שפתוח להם, במחירי מועדון</p>
         </div>
         <div className="bb-catalog-gift-media">
-          <img src="https://media.base44.com/images/public/69bc4105141d932b80ba9f27/28d0b6e89_-2026-03-22T163901041.png" alt="מבחר מתנות לעובדים" width="819" height="1024" loading="lazy" decoding="async" />
+          <div className="bb-catalog-gift-photo"><img src="https://media.base44.com/images/public/69bc4105141d932b80ba9f27/28d0b6e89_-2026-03-22T163901041.png" alt="קופסת מתנה עם סרט ומבחר מתנות לבחירה" width="819" height="1024" loading="lazy" decoding="async" /></div>
         </div>
       </article>
     </section>

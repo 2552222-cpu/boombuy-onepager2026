@@ -2,7 +2,7 @@ import React from "react";
 import { PROGRAM_DETAILS } from "./programDetails";
 
 export default function ProgramDetails() {
-  return <section id="welfare-program" dir="rtl" className="bb-section bb-program" aria-label="עלויות ומתנות לעובדים">
+  return <section id="welfare-program" dir="rtl" className="bb-section bb-program" aria-label="מסלולי המועדון ועלויות">
     <style>{`
       .bb-program{padding:56px 24px;background:#FBFAF8;font-family:var(--font-heebo),Heebo,Arial,sans-serif;scroll-margin-top:90px}
       .bb-program-wrap{max-width:1040px;margin:0 auto;display:grid;gap:24px}
@@ -15,7 +15,7 @@ export default function ProgramDetails() {
       .bb-program details p{margin-top:12px}
       @media(max-width:600px){.bb-program{padding:36px 16px;scroll-margin-top:72px}.bb-program article{padding:22px 18px}.bb-program p{font-size:16px}}
     `}</style>
-    <div className="bb-program-wrap">{PROGRAM_DETAILS.map((item,index)=><article key={item.title} id={["plus-plan","premium-plan","club-costs","holiday-gifts","birthday-gifts"][index]}>
+    <div className="bb-program-wrap">{PROGRAM_DETAILS.slice(0,3).map((item,index)=><article key={item.title} id={["plus-plan","premium-plan","club-costs"][index]}>
       <h2>{item.title}</h2><p>{item.text}</p>
       {item.questions?.map(qa=><details key={qa.q}><summary>{qa.q}</summary><p>{qa.a}</p></details>)}
     </article>)}</div>

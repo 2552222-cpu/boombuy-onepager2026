@@ -35,7 +35,7 @@ export default function GlobalFooter({ accessibilityControl, backTarget } = {}) 
                 <summary className="cursor-pointer">לקריאה נוספת</summary>
                 <ul className="mt-2 space-y-1">
                   <li><a href="https://boombuy.co.il/WelfareBudgetCaseStudy.html" className="underline">מתנות לחג והטבות לאורך השנה</a></li>
-                  <li><a href="https://boombuy.co.il/SolutionsHR.html" className="underline">מועדון לעובדים ומתנות יום הולדת</a></li>
+                  <li><a href="https://boombuy.co.il/WelfareBudgetGuide.html" className="underline">איך נותנים לעובדים יותר מתקציב הרווחה</a></li>
                 </ul>
               </details>}
               {backTarget&&<a href={"#"+backTarget} className="bb-gallery-back" onClick={e=>{
