@@ -24,3 +24,13 @@
 .bb-catalog-brands .bb-catalog-hoka{box-sizing:content-box;padding:4px 8px;background:#231733;border-radius:5px}
 .bb-catalog-tommy-label{font:650 13px/1.2 Heebo,Arial,sans-serif}
 @media(max-width:540px){.bb-catalog-world{border-radius:12px}.bb-catalog-world-body{min-height:61px;padding:7px 7px 9px}.bb-catalog-world-name{font-size:14px;letter-spacing:0}.bb-catalog-world-desc{display:none}.bb-catalog-world-arrow{width:13px;height:13px;inset-inline-end:7px;inset-block-end:7px}.bb-catalog-brands{gap:5px 7px}.bb-catalog-brands>span{flex-basis:100%;margin:0 0 3px}.bb-catalog-brands img:not(.bb-catalog-tommy){width:66px;height:19px}}
+
+.bb-catalog-gift{display:grid;grid-template-columns:1.07fr .93fr;align-items:center;min-height:240px;margin-block-start:clamp(16px,3vw,28px);overflow:hidden;background:#f9f6fc;border-radius:clamp(16px,2.2vw,26px)}
+.bb-catalog-gift-copy{padding:clamp(20px,4vw,45px);position:relative;z-index:1}
+.bb-catalog-worlds .bb-catalog-gift-label{font-weight:700;color:#55208c;font-size:.875rem;margin:0 0 5px}
+.bb-catalog-gift h3{font-family:"Rubik Hebrew",Heebo,sans-serif;font-weight:625;font-size:clamp(29px,4vw,44px);line-height:1.15;margin:0}
+.bb-catalog-gift-copy p:last-child{margin:.75rem 0 0;max-width:36ch;color:#413949;font-size:clamp(1rem,1.7vw,1.18rem);line-height:1.52}
+.bb-catalog-gift-media{position:relative;display:grid;place-items:center;isolation:isolate;min-width:0;min-height:220px}
+.bb-catalog-gift-media::before{content:"";position:absolute;z-index:-1;inset:12% 14% 8%;background:#ead9f7;clip-path:polygon(47% 1%,100% 90%,0 83%);transform:rotate(-10deg)}
+.bb-catalog-gift img{display:block;height:clamp(174px,23vw,270px);width:100%;object-fit:contain;padding:.6rem}
+@media(max-width:600px){.bb-catalog-gift{grid-template-columns:1fr}.bb-catalog-gift-copy{padding-block-end:0}.bb-catalog-gift-media{min-height:0}.bb-catalog-gift img{height:196px}.bb-catalog-world-name{padding-inline-end:13px}}

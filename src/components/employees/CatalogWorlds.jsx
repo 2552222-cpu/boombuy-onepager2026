@@ -6,7 +6,7 @@ import "./catalogWorlds.css";
 const worlds = [
   {
     "id": "fashion",
-    "title": "אופנה",
+    "title": "אופנה והנעלה",
     "desc": "הנעלה וביגוד",
     "src": "/images/boombuy-hoka-catalog.webp"
   },
@@ -18,8 +18,8 @@ const worlds = [
   },
   {
     "id": "groceries",
-    "title": "סופר",
-    "desc": "קניות לבית",
+    "title": "לבית וליוקר המחיה",
+    "desc": "מוצרים שימושיים במחירי מועדון",
     "src": "https://boombuy.co.il/images/dec26-offers/saba-habib-asaf-granit-6l.webp"
   }
 ];
@@ -28,7 +28,7 @@ export default function CatalogWorlds() {
     <section className="bb-catalog-worlds" id="catalog-worlds" aria-labelledby="bb-catalog-worlds-title">
       <div className="bb-catalog-worlds-copy">
         <h2 id="bb-catalog-worlds-title">מה מחכה לעובדים במועדון?</h2>
-        <p>בחרו קטגוריה כדי לראות דוגמאות מהקטלוג.</p>
+        <p>בחרו קטגוריה כדי לראות דוגמאות מהקטלוג</p>
       </div>
       <div className="bb-catalog-worlds-grid" role="region" tabIndex={0} aria-label="קטגוריות הטבות בגלילה לרוחב">
         {worlds.map(({id,title,desc,src}) => (
@@ -44,6 +44,16 @@ export default function CatalogWorlds() {
         ))}
       </div>
 
+      <article className="bb-catalog-gift" aria-labelledby="bb-catalog-gift-title">
+        <div className="bb-catalog-gift-copy">
+          <p className="bb-catalog-gift-label">הארנק הדיגיטלי של בומביי</p>
+          <h3 id="bb-catalog-gift-title">מתנות חג ויום הולדת</h3>
+          <p>הארנק זמין בנייד של העובדים. אתם קובעים את התקציב, והעובדים בוחרים מתנה או שובר מתוך המבחר שפתוח להם, במחירי מועדון</p>
+        </div>
+        <div className="bb-catalog-gift-media">
+          <img src="https://media.base44.com/images/public/69bc4105141d932b80ba9f27/28d0b6e89_-2026-03-22T163901041.png" alt="מבחר מתנות לעובדים" width="819" height="1024" loading="lazy" decoding="async" />
+        </div>
+      </article>
     </section>
   );
 }

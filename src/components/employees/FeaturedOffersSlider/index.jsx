@@ -18,7 +18,6 @@ function Money({amount}) {return <bdi dir="ltr" className="bb-amount">₪&nbsp;{
 const HERO_OFFERS = [
   {id:"hoka",kind:"הנעלה",brand:"HOKA",title:"מבחר נעלי HOKA",src:"/images/boombuy-hoka-catalog.webp",alt:"נעל ריצה שחורה של HOKA",price:499,logo:"/catalog/hoka-logo.png"},
   {id:"alo",kind:"אופנה",brand:"Alo Yoga",title:"טייץ נשים של Alo Yoga",src:"https://media.base44.com/images/public/69bc4105141d932b80ba9f27/82cf01fcc_87.png",alt:"טייץ נשים של Alo Yoga",price:224},
-  {id:"gifts",kind:"הארנק הדיגיטלי",title:"מתנות חג ויום הולדת",src:"https://media.base44.com/images/public/69bc4105141d932b80ba9f27/28d0b6e89_-2026-03-22T163901041.png",alt:"מבחר מתנות לעובדים",note:"הארנק הדיגיטלי של בומביי זמין בנייד של העובדים. אתם קובעים את התקציב, והעובדים בוחרים מתנה או שובר מתוך המבחר שפתוח להם, במחירי מועדון."},
   ...OFFERS.map(offer=>({...offer,src:MEDIA+offer.photo})),
 ];
 
@@ -63,7 +62,7 @@ export function HeroOffers() {
         <div className="bb-hero-offer-copy" aria-live={playing ? "off" : "polite"}>
           <p className="bb-offer-meta">{offer.kind}{offer.brand && " · "}{offer.logo ? <img src={offer.logo} alt={offer.brand} /> : <bdi>{offer.brand}</bdi>}</p>
           <h2>{offer.title}</h2>
-          {(offer.from || offer.id === "gifts") && <p>{offer.note}</p>}
+          {offer.from && <p>{offer.note}</p>}
           {Number.isFinite(offer.price) && <div className="bb-offer-price-line">
             <strong>{offer.from && <span>החל מ־</span>}<Money amount={offer.price}/></strong>
             {offer.reference && <><del aria-label={"מחיר השוואה: "+numberFormat.format(offer.reference)+" שקלים"}><Money amount={offer.reference}/></del><span className="bb-offer-saving">חיסכון <Money amount={offer.reference-offer.price}/></span></>}
