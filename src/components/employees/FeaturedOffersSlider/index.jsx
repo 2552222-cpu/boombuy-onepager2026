@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from "react";
 import { ArrowUp } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { base44 } from "@/api/base44Client";
 import { scrollToId } from "../uiHelpers";
 import "./gallery.css";
@@ -16,7 +17,7 @@ const OFFERS = [
 const numberFormat=new Intl.NumberFormat("en");
 function Money({amount}) {return <bdi dir="ltr" className="bb-amount">₪&nbsp;{numberFormat.format(amount)}</bdi>;}
 const HERO_OFFERS = [
-  {id:"hoka",kind:"הנעלה",brand:"HOKA",title:"מבחר נעלי HOKA",src:"/images/boombuy-hoka-catalog.webp",alt:"נעל ריצה שחורה של HOKA",price:499,logo:"/catalog/hoka-logo.png"},
+  {id:"hoka",kind:"הנעלה",brand:"HOKA",title:"HOKA",src:"/images/boombuy-hoka-catalog.webp",alt:"נעל ריצה שחורה של HOKA",price:499,logo:"/catalog/hoka-logo.png"},
   {id:"alo",kind:"אופנה",brand:"Alo Yoga",title:"טייץ נשים של Alo Yoga",src:"https://media.base44.com/images/public/69bc4105141d932b80ba9f27/82cf01fcc_87.png",alt:"טייץ נשים של Alo Yoga",price:224},
   {id:"ninja",kind:"חשמל ואלקטרוניקה",brand:"Ninja",title:"בלנדר ושייקר Nutri Pro-X",src:MEDIA+"ninja-nutri-pro-x.webp",alt:"בלנדר ושייקר Ninja Nutri Pro-X",price:499,reference:1390},
   {id:"olive",kind:"לבית וליוקר המחיה",brand:"סבא חביב",title:"מארז 6 ליטר שמן זית אסף גרניט",src:MEDIA+"saba-habib-asaf-granit-6l.webp",alt:"מארז שמן זית אסף גרניט",price:239,reference:479},
@@ -25,60 +26,57 @@ const HERO_OFFERS = [
 ];
 
 export function HeroOffers() {
-  const [index,setIndex] = useState(0);
-  const [playing,setPlaying] = useState(false);
+  const [frame,setFrame] = useState({ index:0, direction:1 });
+  const reducedMotion = useReducedMotion();
   const pointer = useRef(null);
-  const offer = HERO_OFFERS[index];
+  const offer = HERO_OFFERS[frame.index];
   const total = HERO_OFFERS.length;
-  const move = delta => {
-    setPlaying(false);
-    setIndex(current => (current + delta + total) % total);
+  const move = direction => setFrame(current => ({
+    index:(current.index + direction + total) % total, direction,
+  }));
+  const variants = {
+    enter:direction=>({opacity:0,x:direction*18}),
+    active:{opacity:1,x:0},
+    exit:direction=>({opacity:0,x:direction*-12}),
   };
-  useEffect(() => {
-    if (!playing) return;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (preference.matches) { setPlaying(false); return; }
-    const stop = () => { if (preference.matches) setPlaying(false); };
-    preference.addEventListener("change",stop);
-    const timer = window.setInterval(() => setIndex(current => (current + 1) % total), 6000);
-    return () => { window.clearInterval(timer); preference.removeEventListener("change",stop); };
-  }, [playing,total]);
-  return <section id="benefits" className="bb-hero-offers" aria-label="דוגמאות להטבות מהעבר"
+  return <section id="benefits" className="bb-hero-offers" aria-labelledby="bb-hero-offer-title"
     onKeyDown={event => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
       move(event.key === "ArrowLeft" ? 1 : -1);
     }}>
+    <h2 id="bb-hero-offer-title">הטבות לדוגמה</h2>
     <div className="bb-hero-offer-stage"
-      onPointerDown={event => { pointer.current = [event.clientX,event.clientY]; }}
-      onPointerCancel={() => { pointer.current = null; }}
-      onPointerUp={event => {
+      onPointerDown={event=>{pointer.current=[event.clientX,event.clientY];}}
+      onPointerCancel={()=>{pointer.current=null;}}
+      onPointerUp={event=>{
         if (!pointer.current) return;
-        const [x,y] = pointer.current;
-        pointer.current = null;
-        const dx = event.clientX - x;
+        const [x,y]=pointer.current;
+        pointer.current=null;
+        const dx=event.clientX-x;
         if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(event.clientY-y)*1.4) move(dx>0 ? 1 : -1);
       }}>
-      <div key={offer.id} className="bb-hero-offer-motion">
-        <div className="bb-hero-offer-picture"><img src={offer.src} alt={offer.alt} decoding="async" draggable={false} fetchPriority={index===0 ? "high" : "auto"} /></div>
-        <div className="bb-hero-offer-copy" aria-live={playing ? "off" : "polite"}>
-          <p className="bb-offer-meta">{offer.kind}{offer.brand && " · "}{offer.logo ? <img src={offer.logo} alt={offer.brand} /> : <bdi>{offer.brand}</bdi>}</p>
-          <h2>{offer.title}</h2>
-          {offer.from && <p>{offer.note}</p>}
-          {Number.isFinite(offer.price) && <div className="bb-offer-price-line">
-            <strong>{offer.from && <span>החל מ־</span>}<Money amount={offer.price}/></strong>
-            {offer.reference && <><del aria-label={"מחיר השוואה: "+numberFormat.format(offer.reference)+" שקלים"}><Money amount={offer.reference}/></del><span className="bb-offer-saving">חיסכון <Money amount={offer.reference-offer.price}/></span></>}
-          </div>}
-        </div>
-      </div>
+      <AnimatePresence initial={false} custom={frame.direction}>
+        <motion.div key={offer.id} className="bb-hero-offer-motion" custom={frame.direction}
+          variants={variants} initial={reducedMotion ? false : "enter"} animate="active" exit={reducedMotion ? undefined : "exit"}
+          transition={{duration:reducedMotion ? 0 : .34,ease:[.22,1,.36,1]}}>
+          <div className="bb-hero-offer-picture"><img src={offer.src} alt={offer.alt} decoding="async" draggable={false} fetchPriority={frame.index===0 ? "high" : "auto"} /></div>
+          <div className="bb-hero-offer-copy">
+            <p className="bb-offer-meta">{offer.kind}{offer.brand && offer.id!=="hoka" && " · "}{offer.logo ? <img src={offer.logo} alt={offer.brand} /> : <bdi>{offer.brand}</bdi>}</p>
+            <h3>{offer.title}</h3>
+            {offer.note && (offer.from || !Number.isFinite(offer.price)) && <p>{offer.note}</p>}
+            {Number.isFinite(offer.price) && <div className="bb-offer-price-line">
+              <strong>{offer.from && <span>החל מ־</span>}<Money amount={offer.price}/></strong>
+              {offer.reference && <><del aria-label={"מחיר השוואה: "+numberFormat.format(offer.reference)+" שקלים"}><Money amount={offer.reference}/></del><span className="bb-offer-saving">חיסכון <Money amount={offer.reference-offer.price}/></span></>}
+            </div>}
+          </div>
+        </motion.div>
+      </AnimatePresence>
+      <button className="bb-hero-previous" type="button" onClick={()=>move(-1)} aria-label="הטבה קודמת">›</button>
+      <button className="bb-hero-next" type="button" onClick={()=>move(1)} aria-label="הטבה הבאה">‹</button>
     </div>
-    <div className="bb-hero-offer-controls">
-      <button type="button" onClick={()=>move(-1)} aria-label="הטבה קודמת">›</button>
-      <span aria-live={playing ? "off" : "polite"}>{index + 1} מתוך {total}</span>
-      <button type="button" onClick={()=>move(1)} aria-label="הטבה הבאה">‹</button>
-      <button className="bb-hero-offer-autoplay" type="button" aria-pressed={playing} onClick={()=>setPlaying(value=>!value)}>{playing ? "השהיה" : "הפעלה אוטומטית"}</button>
-    </div>
+    <span className="sr-only" aria-live="polite">{offer.title}</span>
     <p className="bb-hero-offer-history">דוגמאות מהטבות שכבר פרסמנו. המחירים אינם בתוקף כיום.</p>
   </section>;
 }

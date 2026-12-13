@@ -1,5 +1,5 @@
 // Public copy only. No business statistics or unverified company history.
-export const HOME_HEADING = "יותר הטבות לעובדים. בלי להגדיל את תקציב הרווחה.";
+export const HOME_HEADING = "יותר הטבות לעובדים בלי להגדיל את תקציב הרווחה";
 export const HERO_EXPLANATION = "אתם בוחרים אילו הטבות להציע ולמי. אנחנו מקימים מועדון במותג שלכם ומטפלים בתפעול ובשירות. העובדים נהנים מהטבות כל השנה.";
 export const PRODUCT_EXPLANATION = "המועדון פועל בשם הארגון. אתם בוחרים למי הוא מיועד ומה ייכלל בו. אנחנו מקימים ומפעילים אותו ומטפלים בשירות לעובדים.";
 export const OPERATING_MODEL = "בחלק מהמסלולים אנחנו מסבסדים הטבות. אם רוכשים דרכנו גם מתנות לחג, אפשר להפחית או לקזז את דמי התפעול לפי תנאי המסלול.";

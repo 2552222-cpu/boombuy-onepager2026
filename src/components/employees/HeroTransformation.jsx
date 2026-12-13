@@ -38,7 +38,7 @@ export function WelfareFilm() {
 }
 
 export default function HeroTransformation() {
-  const firstSentenceEnd = HOME_HEADING.indexOf(".") + 1;
+  const firstSentenceEnd = HOME_HEADING.indexOf(" בלי");
   return (
     <section id="hero-transformation" lang="he" dir="rtl" aria-labelledby="bb-editorial-title">
       <div className="bb-editorial-wrap">
