@@ -32,6 +32,8 @@
 .bb-hero-offer-picture{position:relative;isolation:isolate;height:clamp(186px,27vw,320px);display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center}
 .bb-hero-offer-picture::before{content:"";position:absolute;inset:9% 17% 6%;background:#e8d9f6;clip-path:polygon(48% 4%,98% 91%,4% 85%);border-radius:28%;z-index:-1}
 .bb-hero-offer-picture img{position:relative;display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;border:0;box-shadow:none}
+.bb-hero-offer-picture:has(img[src$="boombuy-hoka-catalog.webp"]){overflow:hidden}
+.bb-hero-offer-picture img[src$="boombuy-hoka-catalog.webp"]{position:absolute;inset-inline:9%;top:50%;width:82%;height:auto;transform:translateY(-49%);clip-path:polygon(10.4% 34%,12.6% 33.5%,16.6% 34.7%,20.5% 39%,25% 41.2%,30% 41.2%,34.1% 39.5%,36.1% 37.5%,36.3% 35.1%,36.8% 34.1%,36.4% 32.4%,38% 32.1%,41.6% 32.8%,43.5% 33.9%,47.7% 34.7%,51.2% 35.3%,55.1% 35.4%,59% 36.5%,62% 38%,65.1% 39.9%,68.8% 41.7%,73% 43.1%,76% 43.8%,81.5% 44.9%,86% 45.4%,89.4% 46.1%,91.2% 47.4%,92.1% 49%,92.4% 51.8%,91.4% 54.4%,89% 56.8%,86% 59.1%,82% 61.5%,78% 63.2%,71.2% 64.1%,63% 64.6%,48% 64.6%,34% 64%,24% 64.3%,18% 63.6%,13% 62.3%,9.8% 60.2%,8% 57.5%,8.1% 55%,9.1% 52.9%,10.4% 50.7%,10.9% 47%,11.3% 42.9%,12.5% 39.4%,11.3% 37.2%)}
 .bb-hero-offer-copy{min-height:132px;padding:8px 4px 0}
 .bb-hero-offer-copy h3{margin:3px 0;font:700 clamp(19px,2vw,25px)/1.25 Heebo,Arial,sans-serif;overflow-wrap:anywhere}
 .bb-hero-offer-copy p{margin:0}
