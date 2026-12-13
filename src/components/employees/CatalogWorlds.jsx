@@ -21,6 +21,27 @@ const worlds = [
     "title": "לבית וליוקר המחיה",
     "desc": "מוצרים שימושיים במחירי מועדון",
     "src": "https://boombuy.co.il/images/dec26-offers/saba-habib-asaf-granit-6l.webp"
+  },
+  {
+    id: "vacations",
+    title: "חופשות",
+    desc: "חופשות בארץ ובחו״ל",
+    src: "https://boombuy.co.il/images/union2026/pool.webp",
+    href: "https://boombuy.co.il/UnionSolution.html#categories",
+  },
+  {
+    id: "performances",
+    title: "תרבות והופעות",
+    desc: "הצגות, הופעות ובילויים",
+    src: "https://boombuy.co.il/images/audience-hero/kazablan.webp",
+    href: "https://boombuy.co.il/UnionSolution.html#categories",
+  },
+  {
+    id: "popups",
+    title: "ירידים ותוכן",
+    desc: "ירידי פופ־אפ ותוכן לאורך השנה",
+    src: "https://boombuy.co.il/images/union2026/council/boombuy-summer-fair.webp",
+    href: "https://boombuy.co.il/UnionSolution.html#union-fairs",
   }
 ];
 export default function CatalogWorlds() {
@@ -31,8 +52,8 @@ export default function CatalogWorlds() {
         <p>בחרו קטגוריה כדי לראות דוגמאות מהקטלוג</p>
       </div>
       <div className="bb-catalog-worlds-grid" role="region" tabIndex={0} aria-label="קטגוריות הטבות בגלילה לרוחב">
-        {worlds.map(({id,title,desc,src}) => (
-          <a className="bb-catalog-world" key={id} href={`/catalog/${id}.html`}>
+        {worlds.map(({id,title,desc,src,href}) => (
+          <a className="bb-catalog-world" key={id} href={href ?? `/catalog/${id}.html`}>
             <span className="bb-catalog-world-photo" data-world={id}><img src={src} alt="" loading="lazy" decoding="async" /></span>
             <span className="bb-catalog-world-body">
               <span className="bb-catalog-world-name">{title}</span>
@@ -43,6 +64,8 @@ export default function CatalogWorlds() {
           </a>
         ))}
       </div>
+
+      <p className="bb-wellness-planned">וולנס: מתוכנן להיכנס החל מינואר 2027, בכפוף להשקה.</p>
 
       <article className="bb-catalog-gift" aria-labelledby="bb-catalog-gift-title">
         <div className="bb-catalog-gift-copy">

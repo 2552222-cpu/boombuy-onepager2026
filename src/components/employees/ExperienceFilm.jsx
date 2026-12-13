@@ -7,7 +7,7 @@ import { scrollToId } from "./uiHelpers";
 import { VIDEO_EXPLANATION } from "@/components/employees/homeContent";
 
 // Experience film — a short, muted clip that shows the wider world of the
-// club (sport, shows, wellness, trips). Sits right below the offers slider.
+// club (sport, shows, trips). The wellness scene is skipped until launch.
 // Captions are an HTML layer synced to currentTime (not burned in, not a timer).
 const VIDEO_SRC = EXPERIENCES_VIDEO.src;
 const VIDEO_POSTER = EXPERIENCES_VIDEO.poster;
@@ -22,9 +22,10 @@ const CORAL_BTN = SECTION.BTN_CORAL;
 const SCENES = [
   { start: 0, end: 7, title: "משחקי כדורגל בחו״ל", small: "דוגמה לכרטיסים לחו״ל" },
   { start: 7, end: 9.5, title: "הופעות בינלאומיות", small: "דוגמה לכרטיסים לחו״ל" },
-  { start: 9.5, end: 12, title: "עיסויים וטיפולים משלימים", small: "דוגמה מעולם הוולנס" },
   { start: 12, end: Infinity, title: "חופשות בארץ ובחו״ל", small: "ועוד חוויות לעובדים שלכם" },
 ];
+
+const WELLNESS_SEGMENT = { start: 9.5, end: 12 };
 
 function sceneAt(t) {
   for (let i = 0; i < SCENES.length; i++) {
@@ -33,7 +34,7 @@ function sceneAt(t) {
   return SCENES.length - 1;
 }
 
-const FALLBACK_TEXT = "דוגמאות לחוויות לעובדים: משחקי כדורגל בחו״ל, הופעות, טיפולים וחופשות. ההיצע והתנאים משתנים לפי המועדון והמסלול.";
+const FALLBACK_TEXT = "דוגמאות לחוויות לעובדים: משחקי כדורגל בחו״ל, הופעות וחופשות. ההיצע והתנאים משתנים לפי המועדון והמסלול.";
 
 // Captions crossfade inside a single grid cell. All scenes render stacked in
 // the same cell, so the tallest title / sub-line sets the row height — no jump
@@ -152,8 +153,15 @@ export default function ExperienceFilm() {
     const v = videoRef.current;
     if (!v) return;
     let raf = null;
+    const skipWellness = () => {
+      const t = v.currentTime || 0;
+      if (t >= WELLNESS_SEGMENT.start && t < WELLNESS_SEGMENT.end) {
+        v.currentTime = WELLNESS_SEGMENT.end;
+      }
+      return sceneAt(v.currentTime || 0);
+    };
     const tick = () => {
-      const idx = sceneAt(v.currentTime || 0);
+      const idx = skipWellness();
       setActiveScene((prev) => (prev !== idx ? idx : prev));
       if (!v.paused && !v.ended) raf = requestAnimationFrame(tick);
       else raf = null;
@@ -163,7 +171,7 @@ export default function ExperienceFilm() {
       if (!raf) raf = requestAnimationFrame(tick);
     };
     const onPause = () => setPlaying(false);
-    const onSeeked = () => setActiveScene(sceneAt(v.currentTime || 0));
+    const onSeeked = () => setActiveScene(skipWellness());
     v.addEventListener("play", onPlay);
     v.addEventListener("pause", onPause);
     v.addEventListener("seeked", onSeeked);
