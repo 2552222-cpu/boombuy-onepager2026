@@ -1,81 +1,55 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { ArrowLeft } from "lucide-react";
 import "./catalogWorlds.css";
 
-// Links open complete category pages in a single tap, with no carousel within a modal.
 const worlds = [
-  {
-    "id": "fashion",
-    "title": "אופנה והנעלה",
-    "desc": "הנעלה וביגוד",
-    "src": "/images/boombuy-hoka-catalog.webp"
-  },
-  {
-    "id": "electronics",
-    "title": "חשמל ואלקטרוניקה",
-    "desc": "מסכים ומוצרי חשמל",
-    "src": "/catalog/hisense-e79q.webp"
-  },
-  {
-    "id": "groceries",
-    "title": "לבית וליוקר המחיה",
-    "desc": "מוצרים שימושיים במחירי מועדון",
-    "src": "https://boombuy.co.il/images/dec26-offers/saba-habib-asaf-granit-6l.webp"
-  },
-  {
-    id: "vacations",
-    title: "חופשות",
-    desc: "דוגמאות לחופשות בארץ",
-    src: "/catalog/bb-vacations.webp",
-    href: "/catalog/vacations.html",
-  },
-  {
-    id: "performances",
-    title: "תרבות והופעות",
-    desc: "הצגות, הופעות ובילויים",
-    src: "/catalog/bb-performances.webp",
-  },
-  {
-    id: "popups",
-    title: "ירידים ותוכן",
-    desc: "ירידי פופ־אפ ותוכן לאורך השנה",
-    src: "/catalog/bb-popups.webp",
-  }
+  { id: "fashion", title: "אופנה והנעלה", src: "/images/boombuy-hoka-catalog.webp" },
+  { id: "electronics", title: "חשמל ואלקטרוניקה", src: "/catalog/hisense-e79q.webp" },
+  { id: "groceries", title: "לבית וליוקר המחיה", src: "https://boombuy.co.il/images/dec26-offers/saba-habib-asaf-granit-6l.webp" },
+  { id: "vacations", title: "חופשות", src: "/catalog/bb-vacations.webp" },
+  { id: "performances", title: "תרבות והופעות", src: "/catalog/bb-performances.webp" },
+  { id: "popups", title: "ירידים ותוכן", src: "/catalog/bb-popups.webp" },
+  { id: "gifts", title: "מתנות חג ויום הולדת", src: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/28d0b6e89_-2026-03-22T163901041.png" },
 ];
+
 export default function CatalogWorlds() {
+  const section = useRef(null);
+
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    if (!motion.matches) return;
+    const cards = [...section.current.querySelectorAll(".bb-catalog-world")];
+    const reveal = entry => {
+      entry.target.dataset.revealed = "true";
+      observer.unobserve(entry.target);
+    };
+    const observer = new IntersectionObserver(entries => {
+      entries.filter(entry => entry.isIntersecting).forEach(reveal);
+    }, { threshold: 0.22 });
+    cards.forEach(card => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="bb-catalog-worlds" id="catalog-worlds" aria-labelledby="bb-catalog-worlds-title">
-      <div className="bb-catalog-worlds-copy">
-        <h2 id="bb-catalog-worlds-title">מה מחכה לעובדים במועדון?</h2>
-        <p>בחרו קטגוריה כדי לראות דוגמאות מהקטלוג</p>
-      </div>
-      <div className="bb-catalog-worlds-grid" role="region" tabIndex={0} aria-label="קטגוריות הטבות בגלילה לרוחב">
-        {worlds.map(({id,title,desc,src,href}) => (
-          <a className="bb-catalog-world" key={id} id={`catalog-${id}`} href={href ?? `/catalog/${id}.html`}>
-            <span className="bb-catalog-world-photo" data-world={id}><img src={src} alt="" loading="lazy" decoding="async" /></span>
+    <section className="bb-catalog-worlds" id="catalog-worlds" ref={section} aria-labelledby="bb-catalog-worlds-title">
+      <div className="bb-catalog-worlds-grid">
+        <div className="bb-catalog-worlds-copy">
+          <h2 id="bb-catalog-worlds-title">מה מחכה לעובדים במועדון?</h2>
+          <p>בחרו קטגוריה כדי לראות דוגמאות מהקטלוג</p>
+        </div>
+        {worlds.map(({id, title, src}, index) => (
+          <a className="bb-catalog-world" key={id} id={`catalog-${id}`}
+            data-world={id} data-wave={index < 2 ? "intro" : "gallery"} href={`/catalog/${id}.html`}>
+            <span className="bb-catalog-world-photo"><img src={src} alt="" loading="lazy" decoding="async" /></span>
             <span className="bb-catalog-world-body">
-              <span className="bb-catalog-world-name">{title}</span>
-              {id === "fashion" && <img src="/catalog/hoka-logo.png" alt="HOKA" width="52" height="16" className="bb-world-brand" />}
-              <span className="bb-catalog-world-desc">{desc}</span>
-              <ArrowLeft className="bb-catalog-world-arrow" size={16} aria-hidden="true" />
+              <span>{title}</span>
+              <ArrowLeft size={17} aria-hidden="true" />
             </span>
           </a>
         ))}
       </div>
-
       <p className="bb-wellness-planned">וולנס: מתוכנן להיכנס החל מינואר 2027, בכפוף להשקה.</p>
-
-      <article className="bb-catalog-gift" aria-labelledby="bb-catalog-gift-title">
-        <div className="bb-catalog-gift-copy">
-          <p className="bb-catalog-gift-label">הארנק הדיגיטלי של בומביי</p>
-          <h3 id="bb-catalog-gift-title">מתנות חג ויום הולדת</h3>
-          <p>הארנק זמין בנייד של העובדים. אתם קובעים את התקציב, והעובדים בוחרים מתנה או שובר מתוך המבחר שפתוח להם, במחירי מועדון</p>
-          <a id="catalog-gifts" href="/catalog/gifts.html">למתנות חג ויום הולדת</a>
-        </div>
-        <div className="bb-catalog-gift-media">
-          <div className="bb-catalog-gift-photo"><img src="https://media.base44.com/images/public/69bc4105141d932b80ba9f27/28d0b6e89_-2026-03-22T163901041.png" alt="קופסת מתנה עם סרט ומבחר מתנות לבחירה" width="819" height="1024" loading="lazy" decoding="async" /></div>
-        </div>
-      </article>
     </section>
   );
 }
