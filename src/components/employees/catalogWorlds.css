@@ -38,3 +38,7 @@
 
 .bb-catalog-world-photo[data-world=vacations] img,.bb-catalog-world-photo[data-world=performances] img{object-fit:cover}
 .bb-wellness-planned{margin:12px 0 0;font-size:.875rem;line-height:1.45;color:#4d4654}
+
+.bb-catalog-world[id], #catalog-gifts {
+  scroll-margin-block-start: 110px;
+}

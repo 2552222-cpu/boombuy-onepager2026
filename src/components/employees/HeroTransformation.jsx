@@ -49,8 +49,8 @@ export default function HeroTransformation() {
           </h1>
           <div className="bb-editorial-body bb-editorial-points">
             <p><strong>השליטה והבקרה אצלכם</strong></p>
-            <p>אתם בוחרים אילו הטבות להציע ולמי, ומאשרים מה נשלח.</p>
-            <p>אנחנו מקימים את המועדון במותג שלכם ומטפלים בתפעול ובשירות.</p>
+            <p>אתם בוחרים מי זכאי, אילו הטבות יוצגו ומה יפורסם.</p>
+            <p>אנחנו מקימים מועדון במותג שלכם, מטפלים בתפעול ובשירות, ומביאים הטבות במחירי מועדון.</p>
           </div>
           <div className="bb-editorial-actions">
             <button type="button" onClick={() => scrollToId("catalog-worlds")} className="bb-editorial-action">

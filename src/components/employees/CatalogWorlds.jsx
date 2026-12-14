@@ -25,7 +25,7 @@ const worlds = [
   {
     id: "vacations",
     title: "חופשות",
-    desc: "חופשות בארץ ובחו״ל",
+    desc: "דוגמאות לחופשות בארץ",
     src: "/catalog/bb-vacations.webp",
     href: "/catalog/vacations.html",
   },
@@ -51,7 +51,7 @@ export default function CatalogWorlds() {
       </div>
       <div className="bb-catalog-worlds-grid" role="region" tabIndex={0} aria-label="קטגוריות הטבות בגלילה לרוחב">
         {worlds.map(({id,title,desc,src,href}) => (
-          <a className="bb-catalog-world" key={id} href={href ?? `/catalog/${id}.html`}>
+          <a className="bb-catalog-world" key={id} id={`catalog-${id}`} href={href ?? `/catalog/${id}.html`}>
             <span className="bb-catalog-world-photo" data-world={id}><img src={src} alt="" loading="lazy" decoding="async" /></span>
             <span className="bb-catalog-world-body">
               <span className="bb-catalog-world-name">{title}</span>
@@ -70,7 +70,7 @@ export default function CatalogWorlds() {
           <p className="bb-catalog-gift-label">הארנק הדיגיטלי של בומביי</p>
           <h3 id="bb-catalog-gift-title">מתנות חג ויום הולדת</h3>
           <p>הארנק זמין בנייד של העובדים. אתם קובעים את התקציב, והעובדים בוחרים מתנה או שובר מתוך המבחר שפתוח להם, במחירי מועדון</p>
-          <a href="/catalog/gifts.html">למתנות חג ויום הולדת</a>
+          <a id="catalog-gifts" href="/catalog/gifts.html">למתנות חג ויום הולדת</a>
         </div>
         <div className="bb-catalog-gift-media">
           <div className="bb-catalog-gift-photo"><img src="https://media.base44.com/images/public/69bc4105141d932b80ba9f27/28d0b6e89_-2026-03-22T163901041.png" alt="קופסת מתנה עם סרט ומבחר מתנות לבחירה" width="819" height="1024" loading="lazy" decoding="async" /></div>
