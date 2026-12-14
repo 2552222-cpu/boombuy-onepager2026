@@ -48,9 +48,9 @@ export default function HeroTransformation() {
             <span>{HOME_HEADING.slice(firstSentenceEnd).trim()}</span>
           </h1>
           <div className="bb-editorial-body bb-editorial-points">
-            <p>אתם בוחרים אילו הטבות להציע ולמי.</p>
-            <p><strong>אנחנו מקימים מועדון במותג שלכם.</strong></p>
-            <p>אנחנו מטפלים בתפעול ובשירות, והעובדים נהנים מהטבות כל השנה.</p>
+            <p><strong>השליטה והבקרה אצלכם</strong></p>
+            <p>אתם בוחרים אילו הטבות להציע ולמי, ומאשרים מה נשלח.</p>
+            <p>אנחנו מקימים את המועדון במותג שלכם ומטפלים בתפעול ובשירות.</p>
           </div>
           <div className="bb-editorial-actions">
             <button type="button" onClick={() => scrollToId("catalog-worlds")} className="bb-editorial-action">

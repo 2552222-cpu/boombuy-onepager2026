@@ -27,7 +27,7 @@ const worlds = [
     title: "חופשות",
     desc: "חופשות בארץ ובחו״ל",
     src: "/catalog/bb-vacations.webp",
-    href: "https://boombuy.co.il/UnionSolution.html#categories",
+    href: "/catalog/vacations.html",
   },
   {
     id: "performances",
