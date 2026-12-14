@@ -34,14 +34,12 @@ const worlds = [
     title: "תרבות והופעות",
     desc: "הצגות, הופעות ובילויים",
     src: "/catalog/bb-performances.webp",
-    href: "https://boombuy.co.il/UnionSolution.html#categories",
   },
   {
     id: "popups",
     title: "ירידים ותוכן",
     desc: "ירידי פופ־אפ ותוכן לאורך השנה",
     src: "/catalog/bb-popups.webp",
-    href: "https://boombuy.co.il/UnionSolution.html#union-fairs",
   }
 ];
 export default function CatalogWorlds() {
@@ -72,6 +70,7 @@ export default function CatalogWorlds() {
           <p className="bb-catalog-gift-label">הארנק הדיגיטלי של בומביי</p>
           <h3 id="bb-catalog-gift-title">מתנות חג ויום הולדת</h3>
           <p>הארנק זמין בנייד של העובדים. אתם קובעים את התקציב, והעובדים בוחרים מתנה או שובר מתוך המבחר שפתוח להם, במחירי מועדון</p>
+          <a href="/catalog/gifts.html">למתנות חג ויום הולדת</a>
         </div>
         <div className="bb-catalog-gift-media">
           <div className="bb-catalog-gift-photo"><img src="https://media.base44.com/images/public/69bc4105141d932b80ba9f27/28d0b6e89_-2026-03-22T163901041.png" alt="קופסת מתנה עם סרט ומבחר מתנות לבחירה" width="819" height="1024" loading="lazy" decoding="async" /></div>
