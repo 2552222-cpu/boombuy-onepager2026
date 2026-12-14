@@ -18,7 +18,7 @@ const numberFormat=new Intl.NumberFormat("en");
 function Money({amount}) {return <bdi dir="ltr" className="bb-amount">₪&nbsp;{numberFormat.format(amount)}</bdi>;}
 const HERO_OFFERS = [
   {id:"hoka",kind:"הנעלה",brand:"HOKA",title:"HOKA",src:"/images/boombuy-hoka-catalog.webp",alt:"נעל ריצה שחורה של HOKA",price:499,logo:"/catalog/hoka-logo.png"},
-  {id:"iphone",kind:"חשמל ואלקטרוניקה",brand:"Apple",title:"iPhone 16 Pro",src:"https://media.base44.com/images/public/69bc4105141d932b80ba9f27/92d8c129a_-2026-02-18T150849922.png",alt:"iPhone 16 Pro מתוך קטלוג ההטבה",price:3890},
+  {id:"iphone",kind:"חשמל ואלקטרוניקה",brand:"Apple",title:"iPhone 16 Pro",src:"/images/iphone-16-pro.jpg",alt:"iPhone 16 Pro מתוך קטלוג ההטבה",price:3890},
   {id:"bosch",kind:"חשמל ואלקטרוניקה",brand:"Bosch",title:"מכונת כביסה, 8 ק״ג",src:MEDIA+"bf26-bosch-washer-8.webp",alt:"מכונת כביסה Bosch בנפח 8 ק״ג",price:1689},
   {id:"poli",kind:"חופשות ותרבות",brand:"Poli House",title:"לילה והצגה לזוג",src:MEDIA+"poli-house-dec26.webp",alt:"מלון פולי האוס בתל אביב",note:"לילה, ארוחת בוקר ושני כרטיסים להצגה לבחירה.",price:810,from:true},
   ...OFFERS.map(offer=>({...offer,src:MEDIA+offer.photo})),
@@ -63,9 +63,9 @@ export function HeroOffers() {
     else setNotice("התמונה לא נטענה. אפשר לנסות שוב.");
   };
   const variants = {
-    enter:direction=>({opacity:0,x:direction*18}),
-    active:{opacity:1,x:0},
-    exit:direction=>({opacity:0,x:direction*-12}),
+    enter: direction => ({ opacity: 0, x: direction * 22 }),
+    active: { opacity: 1, x: 0, transition: { duration: .23, ease: [.22, 1, .36, 1] } },
+    exit: direction => ({ opacity: 0, x: direction * -14, transition: { duration: .14, ease: [.4, 0, 1, 1] } }),
   };
   return <section id="benefits" className="bb-hero-offers" aria-labelledby="bb-hero-offer-title"
     onKeyDown={event => {
@@ -85,12 +85,11 @@ export function HeroOffers() {
         const dx=event.clientX-x;
         if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(event.clientY-y)*1.4) move(dx>0 ? 1 : -1);
       }}>
-      <AnimatePresence initial={false} custom={frame.direction}>
+      <AnimatePresence initial={false} mode="wait" custom={frame.direction}>
         <motion.div key={offer.id} className="bb-hero-offer-motion" custom={frame.direction}
-          variants={variants} initial={reducedMotion ? false : "enter"} animate="active" exit={reducedMotion ? undefined : "exit"}
-          transition={{duration:reducedMotion ? 0 : .34,ease:[.22,1,.36,1]}}>
+          variants={variants} initial={reducedMotion ? false : "enter"} animate={reducedMotion ? undefined : "active"} exit={reducedMotion ? undefined : "exit"}>
           <div className="bb-hero-offer-picture"><img src={offer.src} alt={offer.alt} decoding="async" draggable={false} fetchPriority={frame.index===0 ? "high" : "auto"} /></div>
-          <div className="bb-hero-offer-copy">
+          <div className="bb-hero-offer-copy" data-reveal={frame.index !== 0 || frame.direction === -1}>
             <p className="bb-offer-meta">{offer.kind}{offer.brand && offer.id!=="hoka" && " · "}{offer.logo ? <img src={offer.logo} alt={offer.brand} /> : <bdi>{offer.brand}</bdi>}</p>
             <h3>{offer.title}</h3>
             {offer.note && (offer.from || !Number.isFinite(offer.price)) && <p>{offer.note}</p>}
