@@ -10,6 +10,7 @@ export default function staticHome({ copy, faq, testimonials, contact, video, or
   return `<header class="mx-auto max-w-7xl px-4 py-4"><img src="${e(organization.logo)}" alt="boombuy" width="360" height="120" class="h-12 w-auto object-contain" /></header>
     <main id="main-content" class="mx-auto max-w-5xl px-4 pb-10 text-foreground">
       <section class="py-8"><h1 class="text-4xl font-extrabold">${e(copy.HOME_HEADING)}</h1><p class="mt-5 text-lg leading-relaxed">${e(copy.PRODUCT_EXPLANATION)}</p></section>
+      ${section("organizations-tour", "סיור במועדון הטבות לעובדים", `<p>ראו איך עובד מועדון במיתוג הארגון, מה מגיע לנייד, ואיך בוחרים מתנות לחג ושוברים. boombuy מטפלת בהקמה, בהקצאה, במימוש ובשירות לעובדים.</p><p class="mt-4">${link("/organizations-tour.html", "לסיור במועדון הטבות לעובדים")}</p>`)}
       ${section("platform-explanation", "תשתית אחת, הפעלה לאורך השנה", `<p>${e(copy.OPERATING_MODEL)} המועדון פועל לצד פעילות הרווחה הקיימת בארגון.</p>`)}
       <p class="my-6">${link("https://boombuy.co.il/WelfareBudgetGuide.html", "התקציב נשאר. מה אפשר לתת לעובדים מעבר למתנות החג? למדריך המלא")}</p>
       ${section("offer-paths", "למי זה מתאים?", `<p>${e(copy.TARGET_AUDIENCE)}</p>`)}
@@ -20,5 +21,5 @@ export default function staticHome({ copy, faq, testimonials, contact, video, or
       ${PROGRAM_DETAILS.map((item, index) => section(["club-costs", "holiday-gifts", "birthday-gifts"][index], item.title, `<p>${e(item.text)}</p>${(item.questions || []).map(qa => `<details class="my-4"><summary>${e(qa.q)}</summary><p>${e(qa.a)}</p></details>`).join("")}`)).join("")}
       ${section("faq", "שאלות נפוצות", faq.map((item) => `<section class="my-5"><h3 class="text-xl font-bold">${e(item.q)}</h3><p class="mt-2 leading-relaxed">${e(item.a)}${(item.links || []).map((l) => " " + link(l.href, l.text)).join("")}</p></section>`).join(""))}
       ${section("organization-fit", "רוצים לראות איך זה יכול לעבוד אצלכם?", `<p>בשיחה קצרה נכיר את הארגון ואת מה שחשוב לכם. אחריה, אם תרצו, נציג לכם את המערכת בהדגמה קצרה: מה העובדים רואים בנייד, איך בוחרים מתנות והטבות ואיך אתם מנהלים את הפעילות.</p><p class="my-4">מתחילים בטלפון. הדגמה בזום רק אם תרצו.</p><p>${link("tel:" + contact.telephone, "בואו נדבר ונראה אם זה מתאים")}</p><p class="my-4">${link("https://boombuy.co.il/gift-examples.html", "קודם אראה דוגמאות")}</p>`)}
-    </main><footer class="mx-auto flex max-w-5xl flex-wrap gap-6 px-4 py-8">${link("/privacy.html", "מדיניות פרטיות")}${link("/accessibility.html", "הצהרת נגישות")}</footer>`;
+    </main><footer class="mx-auto flex max-w-5xl flex-wrap gap-6 px-4 py-8">${link("/privacy.html", "מדיניות פרטיות")}${link("/accessibility.html", "הצהרת נגישות")}${link("https://boombuy.co.il/functions/partnerPresentation", "כניסה לפרטנרים")}</footer>`;
 }

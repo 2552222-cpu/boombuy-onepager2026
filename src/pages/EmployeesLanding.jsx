@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import GlobalHeader from "../components/employees/GlobalHeader";
 import HeroTransformation from "../components/employees/HeroTransformation";
 import PlatformExplanation from "../components/employees/PlatformExplanation";
+import OrganizationsTourFeature from "../components/employees/OrganizationsTourFeature";
 import FeaturedOffersSlider from "../components/employees/FeaturedOffersSlider";
 import ExperienceFilm from "../components/employees/ExperienceFilm";
 import OperationSteps from "../components/employees/OperationSteps";
@@ -41,7 +42,7 @@ export default function EmployeesLanding() {
     const followSectionLink = () => {
       const hash = window.location.hash;
       const targetId = hash === "#offers-slider" ? "benefits" : hash.slice(1);
-      if (targetId !== "benefits" && targetId !== "organization-fit") return;
+      if (targetId !== "benefits" && targetId !== "organization-fit" && targetId !== "organizations-tour") return;
       cancelAnimationFrame(frame);
       Promise.resolve(document.fonts?.ready).then(() => {
         if (cancelled || window.location.hash !== hash) return;
@@ -79,6 +80,7 @@ export default function EmployeesLanding() {
       <HeroTransformation />
       <FeaturedOffersSlider />
       <ExperienceFilm />
+      <OrganizationsTourFeature />
       <PlatformExplanation />
       <OfferPaths />
       <OperationSteps />
