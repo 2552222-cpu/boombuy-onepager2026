@@ -100,8 +100,7 @@
     </div>
     <div class="culture-copy">
       <span class="culture-new">חדש באתר</span>
-      <h1 id="culture-title">חצי קרדיט</h1>
-      <p class="culture-types">תרבות, סדנאות, הרצאות ותערוכות</p>
+      <h1 id="culture-title">תרבות, סדנאות,<br>הרצאות ותערוכות</h1>
       <p class="culture-launch">לכבוד ההשקה, כל התכנים</p>
       <p class="culture-price">בחצי מחיר</p>
       <p class="culture-terms">עד שתי הטבות מסובסדות בחודש לעובד</p>
@@ -153,4 +152,21 @@
     updatePlayback();
   });
   updatePlayback();
+
+  const secret = document.querySelector('.secret-reel');
+  let secretVisible = false;
+  function playSecret() {
+    if (!secretVisible || motion.matches || document.hidden) {
+      secret.pause();
+      return;
+    }
+    if (!secret.src) secret.src = secret.dataset.src;
+    if (!secret.ended) secret.play().catch(() => {});
+  }
+  new IntersectionObserver(([entry]) => {
+    secretVisible = entry.isIntersecting;
+    playSecret();
+  }, { threshold: .35 }).observe(secret);
+  document.addEventListener('visibilitychange', playSecret);
+  motion.addEventListener('change', playSecret);
 </script>
