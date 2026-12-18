@@ -33,10 +33,9 @@ p { margin: 0 0 .8rem; }
 .tour-actions > a:not(.tour-button) { color: #f1e4ff; font-size: .93rem; }
 .tour-button { display: inline-flex; align-items: center; min-height: 45px; border-radius: 999px; padding: .58rem 1.05rem; text-decoration: none; background: #e9d8ff; color: #241831; font-weight: 850; }
 .tour-button:hover { background: #fff; box-shadow: 0 0 0 1px #a87cd5; }
-.tour-landing-visual { position: relative; isolation: isolate; margin: 0; min-height: clamp(11rem,33vw,24rem); display: grid; align-content: end; overflow: hidden; }
-.tour-landing-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.tour-landing-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#120f23e6,transparent 52%); }
-.tour-landing-visual figcaption { z-index: 1; position: relative; margin: 1rem 1.25rem; color: #fff; font-size: .96rem; font-weight: 750; }
+.tour-landing-visual { margin: 0; min-height: clamp(11rem,33vw,24rem); display: grid; align-content: center; gap: .8rem; padding: clamp(1rem,4.3vw,3.4rem); overflow: hidden; background: radial-gradient(ellipse at 45% 36%,#fff 0,#f2e8ff 56%,#ddcef2 100%); }
+.tour-landing-visual img { display: block; width: 100%; height: auto; max-height: 20rem; object-fit: contain; }
+.tour-landing-visual figcaption { text-align: center; color: #392653; font-size: .96rem; font-weight: 750; }
 .tour-player { margin-top: 1.15rem; padding: .65rem; border: 1px solid #e0d0e9; border-radius: 1.1rem; background: #fff; }
 .tour-player-header { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; padding: .25rem .55rem .55rem; }
 .tour-player-header h2 { font-size: 1.15rem; margin: 0; margin-inline-end: auto; }
@@ -63,7 +62,6 @@ p { margin: 0 0 .8rem; }
 @media(min-width: 760px) {
   .tour-landing-hero { grid-template-columns: 1.04fr .96fr; }
   .tour-points { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .tour-landing-visual::after { background: linear-gradient(0deg,#120f23bf,transparent 46%),linear-gradient(270deg,#120f23c0,transparent 45%); }
 }
 @media(min-width: 1140px) {
   .tour-culture { height: 360px; }

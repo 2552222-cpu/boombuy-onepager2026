@@ -63,10 +63,9 @@
 .bb-tour-feature__primary:hover { background: #fff; }
 .bb-tour-feature__textlink { color: #f0e3ff; text-decoration: underline; text-underline-offset: .24em; }
 .bb-tour-feature a:focus-visible { outline: 3px solid #b797ef; outline-offset: 4px; }
-.bb-tour-feature__image { display: grid; min-height: 175px; isolation: isolate; position: relative; overflow: hidden; color: #fff; }
-.bb-tour-feature__image img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: 50% 44%; }
-.bb-tour-feature__image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#0c0b1ee8,transparent 53%); }
-.bb-tour-feature__image span { position: relative; z-index: 1; align-self: end; padding: 1.1rem 1.35rem; font-size: 1.08rem; font-weight: 800; }
+.bb-tour-feature__image { display: grid; align-content: center; gap: .7rem; min-height: 175px; padding: clamp(.95rem,3vw,2.15rem); overflow: hidden; color: #392653; background: radial-gradient(ellipse at 45% 36%,#fff 0,#f2e8ff 56%,#ddcef2 100%); }
+.bb-tour-feature__image img { display: block; width: 100%; height: auto; max-height: 17rem; object-fit: contain; }
+.bb-tour-feature__image span { text-align: center; font-size: .91rem; font-weight: 800; }
 .bb-tour-feature__highlights {
   display: grid;
   gap: .7rem;
@@ -88,7 +87,6 @@
 @media (min-width: 740px) {
   .bb-tour-feature__panel { grid-template-columns: 1.05fr .95fr; }
   .bb-tour-feature__image { min-height: 100%; }
-  .bb-tour-feature__image::after { background: linear-gradient(0deg,#0c0b1ee8,transparent 43%),linear-gradient(270deg,#121024aa,transparent 45%); }
   .bb-tour-feature__highlights { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media (prefers-reduced-motion: no-preference) {

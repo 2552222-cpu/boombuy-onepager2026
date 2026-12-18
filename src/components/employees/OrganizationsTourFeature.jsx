@@ -1,7 +1,7 @@
 import React from "react";
 
 const site = "https://boombuyonepage.com";
-const media = "https://boombuy-organizations-final-review.super-stork-9505.chatgpt.site/assets/culture";
+const media = "https://boombuy-organizations-final-review.super-stork-9505.chatgpt.site/assets";
 const tour = "/organizations-tour.html";
 
 export default function OrganizationsTourFeature({ corporate = false }) {
@@ -12,7 +12,7 @@ export default function OrganizationsTourFeature({ corporate = false }) {
       <div className="bb-tour-feature__panel">
         <div className="bb-tour-feature__copy">
           <p className="bb-tour-feature__eyebrow">
-            <img src={media + "/tour-guide-avatar.webp"} width="44" height="44" alt="" loading="lazy" />
+            <img src={media + "/culture/tour-guide-avatar.webp"} width="44" height="44" alt="" loading="lazy" />
             סיור מודרך למנהלות ומנהלי רווחה
           </p>
           <h2 id="bb-tour-title">מה העובדים שלכם<br />יכולים לקבל כל השנה?</h2>
@@ -22,9 +22,9 @@ export default function OrganizationsTourFeature({ corporate = false }) {
             <a className="bb-tour-feature__textlink" href={href + "#culture"}>לתרבות ולהופעות</a>
           </div>
         </div>
-        <a className="bb-tour-feature__image" href={href + "#culture"} aria-label="דוגמאות לתרבות ולהופעות במועדון">
-          <img src={media + "/culture-tony-robbins.jpg"} alt="" loading="lazy" width="1200" height="675" />
-          <span>תרבות, הופעות וסדנאות</span>
+        <a className="bb-tour-feature__image" href={href} aria-label="לסיור במועדון העובדים של MAX">
+          <img src={media + "/club/max-club-screens.png"} alt="" loading="lazy" width="641" height="303" />
+          <span>מועדון עובדי MAX במחשב ובנייד</span>
         </a>
       </div>
       <ul className="bb-tour-feature__highlights" aria-label="מה רואים בסיור">
