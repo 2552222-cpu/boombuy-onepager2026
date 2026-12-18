@@ -31,13 +31,12 @@ const QUESTIONS = [
   },
   {
     key: "upgradeGoal",
-    prompt: "מה הכי חשוב לכם לשדרג?",
+    prompt: "מה תרצו לשדרג?",
     options: [
       "להפחית עומס תפעולי",
       "לתת לעובדים יותר באותו תקציב",
       "להגדיל מחוברות לאורך השנה",
       "לשדרג את חוויית מתנות החג",
-      "הכול יחד",
     ],
   },
 ];
@@ -136,6 +135,8 @@ export default function OrganizationFit() {
   const qDur = reducedMotion ? 0.01 : 0.4;
   const isQuestion = step < 3;
   const isForm = step === 3;
+  const choosingGoals = QUESTIONS[step]?.key === "upgradeGoal";
+  const selectedGoals = answers.upgradeGoal || [];
   const currentKey = submitted ? "success" : isForm ? "form" : `q-${step}`;
   currentKeyRef.current = currentKey;
 
@@ -163,6 +164,14 @@ export default function OrganizationFit() {
     }
     const next = step + 1;
     setStep(next);
+  };
+
+  const toggleGoal = (goal) => {
+    if (lockRef.current) return;
+    setAnswers(current => {
+      const goals = current.upgradeGoal || [];
+      return { ...current, upgradeGoal: goals.includes(goal) ? goals.filter(item => item !== goal) : [...goals, goal] };
+    });
   };
 
   const back = () => {
@@ -209,7 +218,7 @@ export default function OrganizationFit() {
       sessionId: sessionIdRef.current,
       orgSize: answers.orgSize,
       welfareState: answers.welfareState,
-      upgradeGoal: answers.upgradeGoal,
+      upgradeGoal: QUESTIONS[2].options.filter(goal => selectedGoals.includes(goal)).join(" · "),
       fullName: form.fullName.trim(),
       orgName: form.orgName.trim(),
       phone: form.phone.trim(),
@@ -322,7 +331,7 @@ export default function OrganizationFit() {
           בשיחה קצרה נכיר את הארגון ואת מה שחשוב לכם. אחריה, אם תרצו, נציג לכם את המערכת בהדגמה קצרה: מה העובדים רואים בנייד, איך בוחרים מתנות והטבות ואיך אתם מנהלים את הפעילות.
         </motion.p>
 
-        <p style={{color:"#3A3C42",fontSize:18,lineHeight:1.7,margin:"18px 0"}}>מתחילים בטלפון. הדגמה בזום רק אם תרצו.<br/><a href="https://boombuy.co.il/gift-examples.html" style={{color:"#17191D",textDecoration:"underline",textUnderlineOffset:5}}>קודם אראה דוגמאות</a></p>
+        <p style={{color:"#3A3C42",fontSize:18,lineHeight:1.7,margin:"18px 0"}}>בסוף תוכלו לדבר איתנו או לבקש לתאם הדגמה בזום.<br/><a href="https://boombuy.co.il/gift-examples.html" style={{color:"#17191D",textDecoration:"underline",textUnderlineOffset:5}}>קודם אראה דוגמאות</a></p>
         {!submitted && (
           <div style={{ maxWidth: 360, margin: "30px auto 0", height: 6, borderRadius: 999, background: "rgba(19,21,25,0.10)", overflow: "hidden" }}>
             <motion.div
@@ -353,7 +362,7 @@ export default function OrganizationFit() {
                   הפרטים התקבלו.
                 </h3>
                 <p style={{ color: "#6E7177", fontSize: 16, margin: 0, textAlign: "center" }}>
-                  נחזור אליכם לתיאום שיחת היכרות.
+                  נחזור אליכם לתיאום הדגמה או שיחת היכרות.
                 </p>
               </motion.div>
             ) : isQuestion ? (
@@ -368,15 +377,16 @@ export default function OrganizationFit() {
                 <h3 style={{ color: CHARCOAL, fontSize: "clamp(22px,2.6vw,30px)", fontWeight: 700, lineHeight: 1.2, letterSpacing: "-0.02em", margin: "0 0 22px" }}>
                   {QUESTIONS[step].prompt}
                 </h3>
-                <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 480, margin: "0 auto" }}>
+                {choosingGoals && <p style={{ color: "#54565D", margin: "-10px 0 16px" }}>אפשר לבחור יותר ממטרה אחת</p>}
+                <div role="group" aria-label={QUESTIONS[step].prompt} style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 480, margin: "0 auto" }}>
                   {QUESTIONS[step].options.map((opt) => {
-                    const selected = answers[QUESTIONS[step].key] === opt;
+                    const selected = choosingGoals ? selectedGoals.includes(opt) : answers[QUESTIONS[step].key] === opt;
                     return (
                       <button
                         key={opt}
                         type="button"
                         className="of-option"
-                        onClick={() => choose(QUESTIONS[step].key, opt)}
+                        onClick={() => choosingGoals ? toggleGoal(opt) : choose(QUESTIONS[step].key, opt)}
                         aria-pressed={selected}
                         style={{
                           background: WHITE,
@@ -397,12 +407,25 @@ export default function OrganizationFit() {
                           gap: 10,
                         }}
                       >
-                        <span style={{ width: 8, height: 8, borderRadius: "50%", background: CORAL, flex: "0 0 auto" }} />
+                        <span aria-hidden="true" style={choosingGoals ? {
+                          display: "inline-grid", placeItems: "center", width: 21, height: 21,
+                          border: "1.5px solid " + (selected ? CHARCOAL : "#8A878B"), borderRadius: 5,
+                          color: WHITE, background: selected ? CHARCOAL : WHITE, flex: "0 0 auto",
+                        } : { width: 8, height: 8, borderRadius: "50%", background: CORAL, flex: "0 0 auto" }}>
+                          {choosingGoals && selected && "✓"}
+                        </span>
                         {opt}
                       </button>
                     );
                   })}
                 </div>
+                {choosingGoals && <button
+                  type="button" disabled={selectedGoals.length === 0}
+                  onClick={() => choose("upgradeGoal", selectedGoals)}
+                  style={{ display: "block", margin: "16px auto 0", minHeight: 46, padding: "8px 20px", border: 0, borderRadius: 999,
+                    background: CHARCOAL, color: WHITE, fontFamily: "inherit", fontWeight: 750,
+                    opacity: selectedGoals.length ? 1 : .46, cursor: selectedGoals.length ? "pointer" : "default" }}
+                >המשך לפרטים ←</button>}
                 {step > 0 && (
                   <button type="button" onClick={back} style={{ marginTop: 18, background: "none", border: "none", color: "#6E7177", fontFamily: "inherit", fontSize: 15, cursor: "pointer", textDecoration: "underline" }}>
                     חזרה לשאלה הקודמת
@@ -424,7 +447,7 @@ export default function OrganizationFit() {
                   כמה פרטים ונתאם שיחה
                 </h3>
                 <p style={{ color: "#6E7177", fontSize: 16, margin: "0 0 22px", textAlign: "center" }}>
-                  ניצור איתכם קשר לתיאום הדגמה של 15 דקות.
+                  נחזור אליכם לתאם שיחה או הדגמה קצרה בזום.
                 </p>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
