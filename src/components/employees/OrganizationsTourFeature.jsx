@@ -15,11 +15,11 @@ export default function OrganizationsTourFeature({ corporate = false }) {
             <img src={media + "/culture/tour-guide-avatar.webp"} width="44" height="44" alt="" loading="lazy" />
             סיור מודרך למנהלות ומנהלי רווחה
           </p>
-          <h2 id="bb-tour-title">מה העובדים שלכם<br />יכולים לקבל כל השנה?</h2>
-          <p>היכנסו לסיור קצר במועדון עובדים במיתוג הארגון. תראו מה מגיע לנייד, איך בוחרים מתנות ושוברים ומה boombuy מטפלת עבורכם.</p>
+          <h2 id="bb-tour-title">מועדון ההטבות<br />מבפנים</h2>
+          <p>רוצה לראות איך זה עובד לפני שמתקדמים? בסיור המלא תראו מה העובדים מקבלים לנייד, איך בוחרים מתנות ושוברים ומה אנחנו מנהלים עבורכם.</p>
           <div className="bb-tour-feature__actions">
-            <a className="bb-tour-feature__primary" href={href}>להתחיל את הסיור <span aria-hidden="true">←</span></a>
-            <a className="bb-tour-feature__textlink" href={href + "#culture"}>לתרבות ולהופעות</a>
+            <a className="bb-tour-feature__primary" href={href}>לסיור המלא <span aria-hidden="true">←</span></a>
+            <a className="bb-tour-feature__textlink" href={href + "#questions"}>שאלות ותשובות של מלאני</a>
           </div>
         </div>
         <a className="bb-tour-feature__image" href={href} aria-label="לסיור במועדון העובדים של MAX">

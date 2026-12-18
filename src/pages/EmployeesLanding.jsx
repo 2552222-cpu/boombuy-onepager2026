@@ -80,7 +80,6 @@ export default function EmployeesLanding() {
       <HeroTransformation />
       <FeaturedOffersSlider />
       <ExperienceFilm />
-      <OrganizationsTourFeature />
       <PlatformExplanation />
       <OfferPaths />
       <OperationSteps />
@@ -89,6 +88,7 @@ export default function EmployeesLanding() {
       <ProgramDetails />
       <FAQ />
       <OrganizationFit />
+      <OrganizationsTourFeature />
       <BookDemo />
       </main>
       <GlobalFooter />

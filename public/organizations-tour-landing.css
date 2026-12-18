@@ -66,3 +66,13 @@ p { margin: 0 0 .8rem; }
 @media(min-width: 1140px) {
   .tour-culture { height: 360px; }
 }
+
+.tour-faq-featured { grid-template-columns: repeat(auto-fit,minmax(min(100%,21rem),1fr)); }
+.tour-faq-featured h3 { font-size:clamp(1.05rem,2vw,1.35rem); }
+.tour-faq-featured strong { color:#552790; }
+.tour-questions-nav { display:flex; flex-wrap:wrap; gap:.55rem; margin:1.5rem 0; }
+.tour-questions-nav a { display:inline-flex; align-items:center; min-height:44px; padding:.3rem .8rem; border-radius:1rem; border:1px solid #e7ddee; }
+.tour-question-group { margin-block: 1.6rem; scroll-margin-block-start:1rem; }
+.tour-question-group h3 { margin-block:.5rem; scroll-margin-block-start:1rem; }
+.tour-faq details[id] summary { line-height:1.45; }
+.tour-faq details[id] p { max-width:75ch; }

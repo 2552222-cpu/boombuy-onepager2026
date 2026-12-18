@@ -36,7 +36,7 @@ export default function GlobalFooter() {
                 מדיניות פרטיות
               </Link>
               <a href="/organizations-tour.html" className="text-xs md:text-sm text-muted-foreground hover:text-primary transition-colors">
-                סיור במועדון
+                סיור וירטואלי
               </a>
               <a href="https://boombuy.co.il/functions/partnerPresentation" className="text-xs md:text-sm text-muted-foreground hover:text-primary transition-colors">
                 כניסה לפרטנרים
