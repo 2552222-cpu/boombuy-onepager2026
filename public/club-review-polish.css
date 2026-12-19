@@ -1,0 +1,396 @@
+/* Shared price and club presentation details. */
+.meeting-presentation #slides #cost-of-living .cost-comparison {
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+.meeting-presentation #slides #cost-of-living .cost-comparison-card {
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  row-gap: clamp(.45rem,1.1vw,.85rem);
+  padding-inline: clamp(.5rem,2.6vw,2.1rem);
+}
+.meeting-presentation #slides #cost-of-living .cost-comparison-card dt {
+  margin: 0;
+  line-height: 1.2;
+  text-align: center;
+}
+.meeting-presentation #slides #cost-of-living .cost-comparison-card dd {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -.042em;
+  font-size: clamp(2.4rem,5vw,5.55rem);
+}
+.meeting-presentation #slides #cost-of-living .cost-comparison-card dd bdi {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .16em;
+  white-space: nowrap;
+}
+.meeting-presentation #slides #cost-of-living .cost-comparison-card dd small {
+  font-size: .5em;
+  line-height: 1;
+  font-weight: inherit;
+}
+
+.meeting-presentation #focus.club-story-sequence .club-showcase {
+  min-width: 0;
+}
+.meeting-presentation #focus.club-story-sequence .club-stage:has([data-club-example="max"]:not([inert])),
+.meeting-presentation #focus.club-story-sequence .club-stage:has([data-club-example="budget"]:not([inert])) {
+  background: #fff;
+}
+.meeting-presentation #focus.club-story-sequence .club-example[data-club-example="max"] {
+  padding: clamp(.56rem,1.2vw,1.1rem);
+  gap: .35rem;
+}
+.meeting-presentation #focus.club-story-sequence .club-example[data-club-example="max"] .club-visual {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  container-type: size;
+  padding: clamp(.3rem,1.4vw,1rem);
+  border: 0;
+  background: radial-gradient(ellipse at 52% 57%,#f1eefb 0%,#faf8fe 50%,#fff 82%);
+}
+.meeting-presentation #focus.club-story-sequence .club-max-screen {
+  position: relative;
+  width: min(100%,128cqh,38rem);
+  aspect-ratio: 397 / 303;
+  overflow: hidden;
+  direction: ltr;
+  filter: drop-shadow(0 .7rem .65rem #21173b30);
+}
+.meeting-presentation #focus.club-story-sequence .club-example[data-club-example="max"] .club-max-screen .club-product {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  width: 161.46%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
+  padding: 0;
+  clip-path: none;
+  object-view-box: none;
+  object-fit: initial;
+  animation: none;
+}
+
+.meeting-presentation #focus .budget-demo {
+  border-color: #f0e8ee;
+  background: #fff;
+  box-shadow: 0 .5rem 1.65rem #4026340d;
+}
+.meeting-presentation #focus .budget-screen-hero {
+  overflow: hidden;
+  grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr);
+  align-items: center;
+  min-height: clamp(12rem,23vw,20.5rem);
+  padding: clamp(.66rem,1.8vw,1.45rem);
+  background: #fff;
+}
+.meeting-presentation #focus .budget-screen-hero > .budget-brand {
+  position: relative;
+  z-index: 1;
+  padding-block: 0;
+}
+.meeting-presentation #focus .budget-wordmark {
+  width: min(100%,13rem);
+  mix-blend-mode: normal;
+  filter: contrast(1.08) brightness(1.10);
+}
+.meeting-presentation #focus .budget-screen-hero h2 {
+  max-width: 19ch;
+  margin-block-start: clamp(.42rem,1vw,.78rem);
+  color: #223858;
+  font-size: clamp(.93rem,1.52vw,1.58rem);
+}
+.meeting-presentation #focus .budget-screen-hero > .budget-car-scene {
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding-block: 0;
+}
+.budget-car-scene::before,
+.budget-car-scene::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: 31% -2% 12% -12%;
+  border-radius: 50%;
+  transform: rotate(-13deg);
+  border-block-end: .46rem solid #e8a8cd8a;
+  opacity: .75;
+}
+.budget-car-scene::after {
+  inset: 42% 4% 4% -10%;
+  border-width: .24rem;
+  border-color: #efbad980;
+}
+.meeting-presentation #focus .budget-car {
+  position: relative;
+  width: 107%;
+  max-width: none;
+  height: auto;
+  max-height: clamp(11rem,23vw,20rem);
+  object-fit: contain;
+  object-position: center;
+  filter: brightness(1.085) contrast(1.04);
+  mix-blend-mode: multiply;
+}
+
+.club-review-examples {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .42rem;
+  margin-block-start: .52rem;
+}
+.club-review-examples button {
+  background: #fff;
+  border: 1px solid #e6dceb;
+  border-radius: 999px;
+  color: #514166;
+  padding: .38rem .75rem;
+  min-height: 2.25rem;
+  font: 700 .83rem/1.15 var(--deck-font,Heebo,sans-serif);
+  cursor: pointer;
+}
+.club-review-examples button[aria-pressed="true"] {
+  background: #eee5f8;
+  color: #512486;
+  border-color: #cbafe5;
+}
+.club-review-examples button:focus-visible {
+  outline: 2px solid #8d4abb;
+  outline-offset: 2px;
+}
+@media (max-width:780px) {
+  .meeting-presentation #slides #cost-of-living .cost-comparison-card dd { font-size: clamp(2.25rem,9vw,3.7rem); }
+  .meeting-presentation #focus.club-story-sequence .club-example[data-club-example="max"] .club-visual { min-height: clamp(11.5rem,63vw,21rem); }
+  .meeting-presentation #focus.club-story-sequence .club-max-screen { width: min(100%,128cqh,25rem); }
+  .meeting-presentation #focus .budget-screen-hero { min-height: 11rem; padding: .55rem; }
+  .meeting-presentation #focus .budget-car { max-height: 11rem; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .meeting-presentation #focus .club-example[data-club-example="max"].club-visible .club-max-screen {
+    animation: max-screen-float 1.55s cubic-bezier(.2,.76,.27,1) both;
+  }
+  .meeting-presentation #focus .club-example[data-club-example="budget"].club-visible .budget-car {
+    animation: budget-car-arrive 1.3s cubic-bezier(.22,.73,.24,1) both;
+  }
+  .meeting-presentation #focus .club-example[data-club-example="budget"].club-visible .budget-car-scene::before,
+  .meeting-presentation #focus .club-example[data-club-example="budget"].club-visible .budget-car-scene::after {
+    animation: budget-trail-arrive 1.15s ease-out both;
+  }
+  @keyframes max-screen-float {
+    0% { opacity: .3; transform: translateY(11px) scale(.94); }
+    65% { opacity: 1; transform: translateY(-5px) scale(1.012); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes budget-car-arrive {
+    from { opacity: .45; transform: translateX(-9%) translateY(3px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes budget-trail-arrive {
+    from { opacity: 0; transform: translateX(10%) rotate(-13deg) scaleX(.75); }
+    to { opacity: .75; transform: rotate(-13deg) scaleX(1); }
+  }
+}
+
+/* Branded club examples share one neutral display frame. */
+.meeting-presentation #focus.club-story-sequence .club-stage:has([data-club-example="max"]:not([inert])),
+.meeting-presentation #focus.club-story-sequence .club-stage:has([data-club-example="budget"]:not([inert])) {
+  background: #f2f3f3;
+  border: 1px solid #e1e3e5;
+  box-shadow: 0 .65rem 1.8rem #20253a11;
+}
+.meeting-presentation #focus.club-story-sequence .club-example[data-club-example="max"] .club-visual {
+  background: transparent;
+}
+.meeting-presentation #focus.club-story-sequence .club-max-screen {
+  width: min(100%,130cqh,40rem);
+}
+.meeting-presentation #focus .budget-demo {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.meeting-presentation #focus .budget-screen-hero {
+  position: relative;
+  grid-template-columns: minmax(0,1fr);
+  place-items: end center;
+  min-height: clamp(14rem,24vw,21rem);
+  padding: 0 .75rem;
+  background: #eef1f4;
+}
+.meeting-presentation #focus .budget-screen-hero > .budget-brand {
+  position: absolute;
+  inset: clamp(.55rem,2vw,1.2rem) clamp(.6rem,2vw,1.25rem) auto auto;
+  width: clamp(6rem,15vw,10rem);
+  justify-items: end;
+  align-content: start;
+  text-align: right;
+  mix-blend-mode: multiply;
+  animation: none;
+}
+.meeting-presentation #focus .budget-wordmark {
+  width: 100%;
+  filter: contrast(1.045) brightness(1.105);
+}
+.meeting-presentation #focus .budget-screen-hero h2 {
+  font-size: clamp(.73rem,1.25vw,1.08rem);
+  margin-block-start: .38rem;
+}
+.meeting-presentation #focus .budget-screen-hero > .budget-car-scene {
+  max-width: 100%;
+  width: min(100%,35rem);
+  margin-inline-end: min(5%,1.5rem);
+  padding: 0;
+  animation: none;
+}
+.budget-car-scene::before,.budget-car-scene::after { content: none; }
+.meeting-presentation #focus .budget-car {
+  width: 100%;
+  max-height: clamp(13.8rem,24vw,20.75rem);
+  aspect-ratio: 3/2;
+  filter: none;
+  mix-blend-mode: normal;
+}
+.meeting-presentation #focus .budget-screen-categories {
+  border-block-start: 1px solid #e1e3e5;
+}
+.meeting-presentation #focus .budget-category-photo { background: #eff0f0; }
+.meeting-presentation #focus .budget-screen-categories button:is(:hover,:focus-visible) {
+  border-color: #9caaba;
+  background: #f1f4f8;
+}
+
+/* First two organizations precede the logo wall. */
+.meeting-presentation #slides > #customers.customer-deck-proof .growth-starting-pair {
+  width: min(100%,19rem);
+  gap: clamp(.5rem,1.4vw,1rem);
+}
+.meeting-presentation #slides > #customers.customer-deck-proof .growth-starting-pair li {
+  flex: 1 1 0;
+  min-width: 0;
+  height: clamp(3.35rem,8.9svh,5.2rem);
+  border: 0;
+  padding: .32rem clamp(.38rem,1vw,.7rem);
+}
+.meeting-presentation #slides > #customers.customer-deck-proof .growth-starting-pair li img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+}
+.meeting-presentation #slides > #customers.customer-deck-proof .growth-starting-pair li[data-mark="05.webp"] img { max-height: 3.25rem; }
+
+.organizations-live.meeting-presentation #slides #demo .cube-image:has(> .textile-gallery-image) {
+  padding: clamp(.35rem,1vw,.75rem);
+  overflow: visible;
+  clip-path: none;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.organizations-live.meeting-presentation #slides #demo .cube-image:has(> .textile-gallery-image)::before,
+.organizations-live.meeting-presentation #slides #demo .cube-image:has(> .textile-gallery-image)::after { content: none; }
+.organizations-live.meeting-presentation #slides #demo .cube-image > img.textile-gallery-image {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-view-box: none;
+  object-position: center;
+  clip-path: none;
+  filter: none;
+  padding: 0;
+  border: 0;
+  border-radius: .5rem;
+  background: transparent;
+  box-shadow: none;
+}
+.organizations-live.meeting-presentation #slides #demo .cube-image.gallery-photo-pair:has(> .herods-promo) {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: stretch;
+  gap: clamp(.3rem,.75vw,.75rem);
+  padding: 0;
+  background: transparent;
+}
+.organizations-live.meeting-presentation #slides #demo .cube-image.gallery-photo-pair:has(> .herods-promo) > img {
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: cover;
+  animation: none;
+  transform: none;
+  border-radius: clamp(.55rem,1.25vw,1.12rem);
+  clip-path: none;
+}
+.organizations-live.meeting-presentation #slides #demo .cube-image.gallery-photo-pair > .herods-promo {
+  object-view-box: inset(27.34375% 4.44445% 42.1875% 44.44445%);
+  object-position: center;
+}
+.organizations-live.meeting-presentation #slides #demo .cube-image.gallery-photo-pair > .gallery-herods-chef {
+  object-view-box: inset(27.34375% 56.4815% 42.1875% 4.44445%);
+  object-position: 58% center;
+}
+@media (max-width:780px) {
+  .meeting-presentation #focus .budget-screen-hero { min-height: clamp(11.9rem,57vw,16rem); }
+  .meeting-presentation #focus .budget-screen-hero > .budget-brand { width: clamp(4.9rem,23vw,7.4rem); }
+  .meeting-presentation #focus .budget-car { max-height: clamp(10rem,51vw,14rem); }
+  .meeting-presentation #slides > #customers.customer-deck-proof .growth-starting-pair li { height: 3rem; }
+  .organizations-live.meeting-presentation #slides #demo .cube-image.gallery-photo-pair:has(> .herods-promo) { aspect-ratio: 2.04; }
+}
+@media (min-width:781px) {
+  .meeting-presentation #focus.club-story-sequence .club-stage:has([data-club-example="max"]:not([inert])) {
+    height: clamp(21rem,58svh,40rem);
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .meeting-presentation #focus .club-example[data-club-example="max"].club-visible .club-max-screen {
+    animation: max-monitor-enter 1.9s cubic-bezier(.17,.72,.22,1) both;
+  }
+  .meeting-presentation #focus .club-example[data-club-example="budget"].club-visible .budget-car {
+    animation: budget-drive-in 1.6s cubic-bezier(.16,.68,.22,1) both;
+  }
+  .meeting-presentation #slides > #customers.customer-deck-proof.enter .growth-starting-pair li {
+    animation: founders-rise .84s cubic-bezier(.23,.75,.2,1) calc(.1s + .35s * var(--client-step)) both;
+  }
+  .organizations-live.meeting-presentation #slides > #customers.customer-deck-proof.enter .growth-result {
+    animation-delay: 1.38s;
+  }
+  .organizations-live.meeting-presentation #slides > #customers.customer-deck-proof.enter .growth-wall li {
+    animation-delay: calc(1.43s + .06s * var(--client-step));
+  }
+  @keyframes max-monitor-enter {
+    0% { opacity: .15; transform: translateY(22px) scale(.86); }
+    67% { opacity: 1; transform: translateY(-8px) scale(1.024); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes budget-drive-in {
+    from { opacity: .12; transform: translateX(-32%); }
+    23% { opacity: 1; }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes founders-rise {
+    0% { opacity: 0; transform: translateY(13px) scale(.91); }
+    66% { opacity: 1; transform: translateY(-3px) scale(1.052); }
+    100% { opacity: 1; transform: none; }
+  }
+}
