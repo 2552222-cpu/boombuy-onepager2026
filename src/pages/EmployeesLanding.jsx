@@ -8,6 +8,8 @@ import ExperienceFilm from "../components/employees/ExperienceFilm";
 import OperationSteps from "../components/employees/OperationSteps";
 import Testimonials from "../components/employees/Testimonials";
 import OrganizationFit from "../components/employees/OrganizationFit";
+import WeeklyPilot from "../components/employees/WeeklyPilot";
+import { WEEKLY_PILOT } from "../components/employees/homeContent";
 import BookDemo from "../components/employees/BookDemo";
 import GlobalFooter from "../components/employees/GlobalFooter";
 import OfferPaths from "../components/employees/OfferPaths";
@@ -42,7 +44,7 @@ export default function EmployeesLanding() {
     const followSectionLink = () => {
       const hash = window.location.hash;
       const targetId = hash === "#offers-slider" ? "benefits" : hash.slice(1);
-      if (targetId !== "benefits" && targetId !== "organization-fit" && targetId !== "organizations-tour") return;
+      if (!["benefits", "organization-fit", "organizations-tour", "weekly-pilot", "pilot-request"].includes(targetId)) return;
       cancelAnimationFrame(frame);
       Promise.resolve(document.fonts?.ready).then(() => {
         if (cancelled || window.location.hash !== hash) return;
@@ -87,8 +89,9 @@ export default function EmployeesLanding() {
       <AboutContact />
       <ProgramDetails />
       <FAQ />
-      <OrganizationFit />
       <OrganizationsTourFeature />
+      <WeeklyPilot content={WEEKLY_PILOT} requestHref="/?pilot=1#pilot-request" tourHref="/organizations-tour.html" />
+      <OrganizationFit />
       <BookDemo />
       </main>
       <GlobalFooter />

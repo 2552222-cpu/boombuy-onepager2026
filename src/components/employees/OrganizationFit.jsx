@@ -83,8 +83,9 @@ export default function OrganizationFit() {
   const firedStarted = useRef(false);
   const successRef = useRef(null);
 
-  const [step, setStep] = useState(0); // 0..2 questions, 3 = details form
-  const [answers, setAnswers] = useState({});
+  const [directPilot] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("pilot") === "1");
+  const [step, setStep] = useState(directPilot ? TOTAL_STEPS - 1 : 0);
+  const [answers, setAnswers] = useState(() => directPilot ? { upgradeGoal: [WEEKLY_PILOT.leadGoal] } : {});
   const [form, setForm] = useState({ fullName: "", orgName: "", phone: "", email: "", consent: false });
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -184,16 +185,6 @@ export default function OrganizationFit() {
     setStep(prev);
   };
 
-  const startWeeklyPilot = () => {
-    setAnswers(current => {
-      const goals = current.upgradeGoal || [];
-      if (goals.includes(WEEKLY_PILOT.leadGoal)) return current;
-      return { ...current, upgradeGoal: [...goals, WEEKLY_PILOT.leadGoal] };
-    });
-    document.getElementById("fit-questions")?.focus({ preventScroll: true });
-    scrollToId("fit-questions");
-  };
-
   const submit = async () => {
     if (submittingRef.current || submittedRef.current) return;
     submittingRef.current = true;
@@ -228,8 +219,8 @@ export default function OrganizationFit() {
     const source = readLeadSource();
     const payload = {
       sessionId: sessionIdRef.current,
-      orgSize: answers.orgSize,
-      welfareState: answers.welfareState,
+      orgSize: directPilot ? "לקביעה עם הארגון" : answers.orgSize,
+      welfareState: directPilot ? "לא נשאל בפנייה ישירה לפיילוט" : answers.welfareState,
       upgradeGoal: QUESTIONS[2].options.filter(goal => selectedGoals.includes(goal)).join(" · "),
       fullName: form.fullName.trim(),
       orgName: form.orgName.trim(),
@@ -289,13 +280,14 @@ export default function OrganizationFit() {
     } catch (err) {
       /* ignore */
     }
-    window.dispatchEvent(
-      new CustomEvent("boom_fit_submitted", { detail: { sessionId: sessionIdRef.current, orgName: payload.orgName, fullName: payload.fullName, email: payload.email, phone: payload.phone } })
-    );
-    // Move focus to the confirmation, then scroll to the booking/confirmation area.
+    if (!directPilot) {
+      window.dispatchEvent(
+        new CustomEvent("boom_fit_submitted", { detail: { sessionId: sessionIdRef.current, orgName: payload.orgName, fullName: payload.fullName, email: payload.email, phone: payload.phone } })
+      );
+    }
     window.setTimeout(() => {
       successRef.current?.focus?.();
-      scrollToId("book-demo");
+      if (!directPilot) scrollToId("book-demo");
     }, 120);
   };
 
@@ -330,6 +322,7 @@ export default function OrganizationFit() {
       `}</style>
 
       <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
+        {!directPilot && <>
         <RevealBlock style={{ color: "#C24A2C", fontWeight: 700, fontSize: 13, letterSpacing: "-0.01em", margin: "0 0 8px" }}>בואו נתאים</RevealBlock>
         <RevealHeading
           as="h2"
@@ -350,14 +343,8 @@ export default function OrganizationFit() {
         </motion.p>
 
         <p style={{color:"#3A3C42",fontSize:18,lineHeight:1.7,margin:"18px 0"}}>בסוף תוכלו לדבר איתנו או לבקש לתאם הדגמה בזום.<br/><a href="https://boombuy.co.il/gift-examples.html" style={{color:"#17191D",textDecoration:"underline",textUnderlineOffset:5}}>קודם אראה דוגמאות</a></p>
-        <aside id="weekly-pilot" className="of-pilot" aria-labelledby="weekly-pilot-title">
-          <h3 id="weekly-pilot-title">{WEEKLY_PILOT.title}</h3>
-          <p>{WEEKLY_PILOT.body}</p>
-          {!submitted && (
-            <button type="button" onClick={startWeeklyPilot} className="of-pilot-cta">{WEEKLY_PILOT.cta} <span aria-hidden="true">←</span></button>
-          )}
-        </aside>
-        {!submitted && (
+        </>}
+        {!submitted && !directPilot && (
           <div style={{ maxWidth: 360, margin: "30px auto 0", height: 6, borderRadius: 999, background: "rgba(19,21,25,0.10)", overflow: "hidden" }}>
             <motion.div
               animate={{ width: `${(progress / TOTAL_STEPS) * 100}%` }}
@@ -367,7 +354,7 @@ export default function OrganizationFit() {
           </div>
         )}
 
-        <div id="fit-questions" tabIndex={-1} style={{ marginTop: 34, scrollMarginTop: 94 }}>
+        <div id={directPilot ? "pilot-request" : "fit-questions"} tabIndex={-1} style={{ marginTop: directPilot ? 0 : 34, scrollMarginTop: 94 }}>
           <AnimatePresence mode="wait">
             {submitted ? (
               <motion.div
@@ -387,7 +374,7 @@ export default function OrganizationFit() {
                   הפרטים התקבלו.
                 </h3>
                 <p style={{ color: "#6E7177", fontSize: 16, margin: 0, textAlign: "center" }}>
-                  {selectedGoals.includes(WEEKLY_PILOT.leadGoal) ? "נחזור אליכם לתיאום חודש ההתנסות." : "נחזור אליכם לתיאום הדגמה או שיחת היכרות."}
+                  {selectedGoals.includes(WEEKLY_PILOT.leadGoal) ? "צוות boombuy יחזור אליכם כדי לתאם את קבוצת העובדים, מועד ההתחלה והקישור הממותג הראשון." : "נחזור אליכם לתיאום הדגמה או שיחת היכרות."}
                 </p>
               </motion.div>
             ) : isQuestion ? (
@@ -472,7 +459,7 @@ export default function OrganizationFit() {
                   {selectedGoals.includes(WEEKLY_PILOT.leadGoal) ? "כמה פרטים ונתאם את הפיילוט" : "כמה פרטים ונתאם שיחה"}
                 </h3>
                 <p style={{ color: "#6E7177", fontSize: 16, margin: "0 0 22px", textAlign: "center" }}>
-                  {selectedGoals.includes(WEEKLY_PILOT.leadGoal) ? "נחזור אליכם לבחור את קבוצת העובדים ואת ההטבה הראשונה." : "נחזור אליכם לתאם שיחה או הדגמה קצרה בזום."}
+                  {selectedGoals.includes(WEEKLY_PILOT.leadGoal) ? "הבקשה מגיעה לצוות boombuy. נחזור אליכם כדי לתאם את קבוצת העובדים ואת מועד ההתחלה." : "נחזור אליכם לתאם שיחה או הדגמה קצרה בזום."}
                 </p>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -500,7 +487,7 @@ export default function OrganizationFit() {
                       onChange={(e) => setForm({ ...form, consent: e.target.checked })}
                       style={{ width: 20, height: 20, marginTop: 2, accentColor: CORAL, flex: "0 0 auto" }}
                     />
-                    <span>אני מאשר/ת ל-boombuy ליצור איתי קשר לשיחת היכרות ולתיאום הדגמה אם ארצה.</span>
+                    <span>{directPilot ? "אני מאשר/ת ל־boombuy ליצור איתי קשר לתיאום הפיילוט." : "אני מאשר/ת ל-boombuy ליצור איתי קשר לשיחת היכרות ולתיאום הדגמה אם ארצה."}</span>
                   </label>
                   <a href="/privacy.html" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", fontSize: 13, color: "#6E7177", textDecoration: "underline", marginTop: 2 }}>מדיניות הפרטיות</a>
 
@@ -531,12 +518,14 @@ export default function OrganizationFit() {
                     }}
                   >
                     <span className="bb-pulse-dot" style={{ width: 8, height: 8, borderRadius: "50%", background: CORAL, display: "inline-block", flexShrink: 0 }} />
-                    {submitting ? "שומר…" : "בואו נדבר ונראה אם זה מתאים"}
+                    {submitting ? "שומר…" : directPilot ? "שליחת בקשה לפיילוט" : "בואו נדבר ונראה אם זה מתאים"}
                   </button>
 
+                  {!directPilot && (
                   <button type="button" onClick={back} style={{ background: "none", border: "none", color: "#6E7177", fontFamily: "inherit", fontSize: 15, cursor: "pointer", textDecoration: "underline", marginTop: 4 }}>
                     חזרה לשאלה הקודמת
                   </button>
+                  )}
                 </div>
               </motion.div>
             )}
