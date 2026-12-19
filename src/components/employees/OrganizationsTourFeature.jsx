@@ -1,7 +1,7 @@
 import React from "react";
 
 const site = "https://boombuyonepage.com";
-const media = "https://boombuy-organizations-final-review.super-stork-9505.chatgpt.site/assets";
+const media = "/assets";
 const tour = "/organizations-tour.html";
 
 export default function OrganizationsTourFeature({ corporate = false }) {
