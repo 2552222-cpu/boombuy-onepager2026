@@ -16,3 +16,14 @@ player.querySelector(".tour-close").addEventListener("click", () => {
   player.hidden = true;
   opener.focus();
 });
+function openLinkedQuestionGroup() {
+  const id = location.hash.slice(1);
+  if (!/^(?:more-questions|faq-[a-z-]+|bb-q\d{3})$/.test(id)) return;
+  const target = document.getElementById(id);
+  if (!target || !target.closest(".tour-faq")) return;
+  for (let item = target; item; item = item.parentElement) {
+    if (item instanceof HTMLDetailsElement) item.open = true;
+  }
+}
+openLinkedQuestionGroup();
+window.addEventListener("hashchange", openLinkedQuestionGroup);
