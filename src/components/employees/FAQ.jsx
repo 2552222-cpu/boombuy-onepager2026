@@ -89,6 +89,9 @@ export default function FAQ() {
           {open ? "פחות שאלות" : "עוד שאלות"}
           <ChevronDown className="faq-chev" size={20} strokeWidth={2.4} aria-hidden="true" style={{ transform: open ? "rotate(180deg)" : "none" }} />
         </button>
+        <p style={{ textAlign: "center", margin: "18px 0 0" }}>
+          <a className="faq-link" href="/organizations-tour.html#questions">לכל השאלות והתשובות של מלאני</a>
+        </p>
       </div>
     </section>
   );
