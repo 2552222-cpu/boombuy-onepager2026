@@ -38,10 +38,7 @@
 .meeting-presentation #focus.club-story-sequence .club-showcase {
   min-width: 0;
 }
-.meeting-presentation #focus.club-story-sequence .club-stage:has([data-club-example="max"]:not([inert])),
-.meeting-presentation #focus.club-story-sequence .club-stage:has([data-club-example="budget"]:not([inert])) {
-  background: #fff;
-}
+
 .meeting-presentation #focus.club-story-sequence .club-example[data-club-example="max"] {
   padding: clamp(.56rem,1.2vw,1.1rem);
   gap: .35rem;
@@ -149,18 +146,24 @@
 .club-review-examples {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: .42rem;
-  margin-block-start: .52rem;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: .28rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: .34rem auto 0;
 }
 .club-review-examples button {
   background: #fff;
   border: 1px solid #e6dceb;
   border-radius: 999px;
   color: #514166;
-  padding: .38rem .75rem;
-  min-height: 2.25rem;
-  font: 700 .83rem/1.15 var(--deck-font,Heebo,sans-serif);
+  width: auto;
+  flex: 0 0 auto;
+  padding: .22rem clamp(.4rem,.85vw,.48rem);
+  min-height: 1.88rem;
+  font: 700 .74rem/1.12 var(--deck-font,Heebo,sans-serif);
+  white-space: nowrap;
   cursor: pointer;
 }
 .club-review-examples button[aria-pressed="true"] {
@@ -205,15 +208,20 @@
   }
 }
 
-/* Branded club examples share one neutral display frame. */
-.meeting-presentation #focus.club-story-sequence .club-stage:has([data-club-example="max"]:not([inert])),
-.meeting-presentation #focus.club-story-sequence .club-stage:has([data-club-example="budget"]:not([inert])) {
-  background: #f2f3f3;
-  border: 1px solid #e1e3e5;
-  box-shadow: 0 .65rem 1.8rem #20253a11;
-}
-.meeting-presentation #focus.club-story-sequence .club-example[data-club-example="max"] .club-visual {
+/* Halo lighting belongs to the artwork rather than to the outer stage. */
+.meeting-presentation #focus.club-story-sequence .club-stage:has(:is([data-club-example="max"],[data-club-example="budget"],[data-club-example="whatsapp"]):not([inert])) {
   background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.meeting-presentation #focus.club-story-sequence .club-example:is([data-club-example="max"],[data-club-example="budget"],[data-club-example="whatsapp"]) {
+  background: transparent;
+}
+
+.meeting-presentation #focus.club-story-sequence .club-example[data-club-example="max"] .club-visual {
+  border-radius: clamp(.8rem,2vw,1.25rem);
+  background: radial-gradient(ellipse 51% 61% at 50% 51%,#e7ddf9 0%,#f4effa 52%,transparent 96%);
 }
 .meeting-presentation #focus.club-story-sequence .club-max-screen {
   width: min(100%,130cqh,40rem);
@@ -230,7 +238,8 @@
   place-items: end center;
   min-height: clamp(14rem,24vw,21rem);
   padding: 0 .75rem;
-  background: #eef1f4;
+  border-radius: clamp(.8rem,2vw,1.25rem);
+  background: radial-gradient(ellipse 54% 66% at 49% 68%,#dce4f093 0%,#f1f3f64d 62%,transparent 94%);
 }
 .meeting-presentation #focus .budget-screen-hero > .budget-brand {
   position: absolute;
@@ -266,7 +275,7 @@
   mix-blend-mode: normal;
 }
 .meeting-presentation #focus .budget-screen-categories {
-  border-block-start: 1px solid #e1e3e5;
+  border-block-start: 0;
 }
 .meeting-presentation #focus .budget-category-photo { background: #eff0f0; }
 .meeting-presentation #focus .budget-screen-categories button:is(:hover,:focus-visible) {
@@ -394,3 +403,4 @@
     100% { opacity: 1; transform: none; }
   }
 }
+

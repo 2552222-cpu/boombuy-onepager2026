@@ -7699,7 +7699,7 @@ body section :is(.slide-heading, .slide-header) :is(:is(h1,h2:where(.deck-slide-
 <meta property="og:url" content="https://boombuyonepage.com/organizations-tour.html">
 <meta property="og:type" content="website">
 <style>.tour-good-pharm-mark{object-view-box:inset(23.7% 34.65% 67.2% 36%);filter:grayscale(1) brightness(1.35) contrast(3);mix-blend-mode:multiply}</style>
-<link rel="stylesheet" href="/club-review-polish.css?rev=culture-4990">
+<link rel="stylesheet" href="/club-review-polish.css?rev=compact-showcase">
 </head>
 <body class="organizations-live meeting-presentation slide-tour">
 <div class="deck" data-mode="clean">
@@ -7883,6 +7883,11 @@ body section :is(.slide-heading, .slide-header) :is(:is(h1,h2:where(.deck-slide-
           </figure>
         </article>
         
+      </div>
+      <div class="club-review-examples" role="group" aria-label="בחירת דוגמת מועדון">
+        <button type="button" data-club-jump="max" aria-pressed="true">MAX</button>
+        <button type="button" data-club-jump="whatsapp" aria-pressed="false">הודעה לעובדים</button>
+        <button type="button" data-club-jump="budget" aria-pressed="false">Budget Boom</button>
       </div>
       <a class="club-live-link" data-share-demo href="https://boomclub.org.il/home" target="_blank" rel="noopener">לאתר ההטבות של MAX <span aria-hidden="true">↗</span></a>
     </div>
@@ -9063,6 +9068,8 @@ if (cover.hasAttribute('data-cover-pending')) {
   const lowMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const presentation = document.body.classList.contains('meeting-presentation');
   const categoryRail = stage.querySelector('.budget-screen-categories');
+  const selectors = [...slide.querySelectorAll('[data-club-jump]')];
+  let manualChoice = false;
   const hasChat = cards.some(card=>card.dataset.clubExample==='whatsapp');
   const autoEnd = cards.findIndex(card=>card.hasAttribute('data-club-auto-end'));
   let index = 0;
@@ -9097,7 +9104,7 @@ if (cover.hasAttribute('data-cover-pending')) {
       };
       if(distance>initial+1) categoryFrame=requestAnimationFrame(scroll);
     }
-    if (!slide.hidden && !document.hidden && !lowMotion.matches
+    if (!manualChoice && !slide.hidden && !document.hidden && !lowMotion.matches
         && (presentation || !stage.matches(':hover')) && !stage.matches(':focus-within')
         && (!presentation || index < (autoEnd < 0 ? cards.length - 1 : autoEnd))) {
       const example=cards[index].dataset.clubExample;
@@ -9116,6 +9123,7 @@ if (cover.hasAttribute('data-cover-pending')) {
       card.setAttribute('aria-hidden',String(!active));
       card.classList.toggle('club-visible',active);
     });
+    selectors.forEach(button=>button.setAttribute('aria-pressed',String(cards[index].dataset.clubExample===button.dataset.clubJump)));
   }
 
   function advance(step) {
@@ -9149,6 +9157,12 @@ if (cover.hasAttribute('data-cover-pending')) {
     arrival.finished.then(()=>{settle();queue();},()=>{});
   }
 
+  selectors.forEach(button=>button.addEventListener('click',()=>{
+    const selected=cards.findIndex(card=>card.dataset.clubExample===button.dataset.clubJump);
+    manualChoice=true;
+    if (selected===index) queue();
+    else advance(selected-index);
+  }));
   stage.addEventListener('keydown',event=>{
     if (event.target.closest('.budget-screen-categories') || (event.key!=='ArrowRight' && event.key!=='ArrowLeft')) return;
     event.preventDefault();
@@ -9195,6 +9209,7 @@ if (cover.hasAttribute('data-cover-pending')) {
   categoryRail?.addEventListener('pointerleave',queue);
   const update=()=>{
     if (slide.hidden) {
+      manualChoice=false;
       index=0;
       categoryRail?.scrollTo({left:0,behavior:'instant'});
     }
