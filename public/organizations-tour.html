@@ -167,6 +167,16 @@
   ]
 }
 </script>
+<style>
+.tour-faq-ask{margin-block:1rem}.tour-faq-ask a{color:#582588;font-weight:780;text-underline-offset:.2em}
+.tour-faq-more{margin-top:1rem;padding:0;border:1px solid #e2d2ec;border-radius:1rem;background:#faf6fe}
+.tour-faq-more>summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem .7rem;padding:1rem 1.15rem;color:#351855;font-size:1.17rem;font-weight:800;cursor:pointer;list-style:none}
+.tour-faq-more>summary::before{content:"+";display:inline-grid;place-items:center;color:#652b96;inline-size:1.35rem;block-size:1.35rem;border-radius:50%;background:#efe1f7}
+.tour-faq-more[open]>summary::before{content:"−"}.tour-faq-more>summary small{color:#62516e;font-size:.87rem;font-weight:550}
+.tour-faq-catalog{display:grid;gap:.55rem;padding:.3rem .9rem 1rem}.tour-faq-catalog>.tour-question-group{margin:0;padding:.55rem .75rem;border:1px solid #e5d8ed;border-radius:.72rem;background:#fff}
+.tour-faq-catalog>.tour-question-group>summary{cursor:pointer;color:#48236a;font-weight:800;padding:.28rem 0}.tour-faq-catalog .tour-question-group>details{border:0;border-top:1px solid #eee5f1;padding:.55rem 0}
+.tour-faq-catalog .tour-question-group details summary{cursor:pointer}.tour-faq summary:focus-visible{outline:2px solid #703b9b;outline-offset:.18rem}
+</style>
 </head>
 <body>
   <header class="tour-top">
@@ -227,14 +237,19 @@
     <section id="questions" class="tour-section tour-faq" aria-labelledby="tour-faq-heading">
       <h2 id="tour-faq-heading">שאלות נפוצות על מתנות והטבות לעובדים</h2>
       <div class="tour-points tour-faq-featured">
-        <article id="same-budget"><h3>למה משתלם לעבוד עם boombuy, גם אם אני צריכה רק מתנות לחג?</h3><p><strong>באותו תקציב</strong> שאת כבר מוציאה על מתנות לחג או תווי שי, העובדים יכולים לקבל מתנה או תו בשווי גבוה יותר. כשאתם מעבירים דרכנו את מתנות החג המרכזיות ועומדים בתנאי Plus, העובדים מקבלים גם גישה למועדון ההטבות לאורך כל השנה, ללא עלות תפעול נוספת לארגון.</p></article>
         <article id="managed-club"><h3>מי מנהל את מועדון ההטבות בפועל?</h3><p>את קובעת זכאות ותקציב. אנחנו מקימים, מנהלים ומתפעלים עבורך את המועדון <strong>מקצה לקצה</strong>. אנחנו מנהלים את ההטבות, הספקים והעדכונים, ומטפלים בהזמנות, במימוש ובשירות לעובדים.</p></article>
+        <article id="same-budget"><h3>למה משתלם לעבוד עם boombuy, גם אם אני צריכה רק מתנות לחג?</h3><p><strong>באותו תקציב</strong> שאת כבר מוציאה על מתנות לחג או תווי שי, העובדים יכולים לקבל מתנה או תו בשווי גבוה יותר. כשאתם מעבירים דרכנו את מתנות החג המרכזיות ועומדים בתנאי Plus, העובדים מקבלים גם גישה למועדון ההטבות לאורך כל השנה, ללא עלות תפעול נוספת לארגון.</p></article>
       </div>
       <div class="tour-points tour-faq-featured">
-        <article><h3>אפשר להתחיל בפיילוט ללא עלות?</h3><p>תנו לעובדים להתנסות בהטבות בפועל. בכל שבוע תקבלו במייל קישור במיתוג הארגון עם הטבה אחת מובילה. אפשר להוסיף עד שלוש הטבות לאותו קישור.</p><a href="/#weekly-pilot">אני רוצה להתחיל פיילוט</a></article>
+        <article id="faq-pilot"><h3>אפשר להתחיל בפיילוט ללא עלות?</h3><p>במשך חודש תקבלו בכל שבוע קישור ממותג עם הטבה מובילה. אפשר להוסיף עד שלוש הטבות לקישור ולשתף אותו עם אגף אחד או עם כל העובדים. אם ממשיכים, בודקים את נתוני השימוש אחרי שלושה חודשי פעילות.</p><a href="/#weekly-pilot">אני רוצה להתחיל פיילוט</a></article>
       </div>
+      <p class="tour-faq-ask"><a href="/organizations-tour-player.html#slide-next-step">לשאול את מלאני בסוף הסיור</a></p>
+      <details class="tour-faq-more" id="more-questions">
+        <summary><span>עוד שאלות</span><small>100 שאלות ותשובות, לפי נושא</small></summary>
+        <div class="tour-faq-catalog">
       <nav class="tour-questions-nav" aria-label="נושאי שאלות ותשובות"><a href="#faq-member">לעובדים ולחברי מועדון</a> <a href="#faq-hr">רווחה, תפעול וחוויית עובד</a> <a href="#faq-finance">לכספים, הנהלה ורכש</a> <a href="#faq-unions">ועדים, איגודים וקהילות</a> <a href="#faq-compare">השוואה, ספקים והיכרות עם boombuy</a></nav>
-      <section class="tour-question-group" aria-labelledby="faq-member"><h3 id="faq-member">לעובדים ולחברי מועדון</h3>
+          <details class="tour-question-group" id="faq-member"><summary>לעובדים ולחברי מועדון</summary>
+
         <details id="bb-q001"><summary>איך אפשר להתמודד עם יוקר המחיה בישראל?</summary><p>אפשר להתחיל מהוצאות שחוזרות כל חודש, למשל הקנייה בסופר, ולבדוק אילו הטבות כבר פתוחות דרך מקום העבודה או הוועד. כדאי להשוות את העלות בפועל, כולל מגבלות מימוש, לפני שקונים.</p></details>
         <details id="bb-q002"><summary>אילו הטבות מהעבודה יכולות לעזור לעובד להתמודד עם יוקר המחיה בישראל?</summary><p>הטבות שימושיות יכולות לכלול שוברים לרשתות סופר, הנחות על קניות לבית והצעות לתרבות ולפנאי. התחילו בהוצאה שכבר יש לכם ובדקו אם ההטבה מתאימה למקום הקנייה שלכם.</p></details>
         <details id="bb-q003"><summary>איך בודקים אם אני מנצל את ההטבות שמגיעות לי במקום העבודה?</summary><p>בקשו את קישור המועדון ממשאבי אנוש או מהוועד. בדקו את יתרת הארנק, התנאים של שוברים שכבר רכשתם, קטגוריות שמעניינות אתכם ומועד התפוגה של הצעות פתוחות.</p></details>
@@ -255,8 +270,9 @@
         <details id="bb-q018"><summary>איך משווים הצעת עבודה עם הטבות להצעה עם שכר גבוה יותר?</summary><p>השוו שכר ותנאים לתקופה זהה, ובצד ההטבות כללו רק דברים שצפוי שתשתמשו בהם. כשחשוב להשוות השפעה על הנטו, בקשו חישוב מותאם מצוות השכר.</p></details>
         <details id="bb-q019"><summary>איך עובד חדש מצטרף להטבות הארגון?</summary><p>עובד חדש פונה לצוות הרווחה או לוועד לקבלת קישור והנחיות הצטרפות. המועדון פועל לפי רשימת הזכאים והדרך שנקבעה לאימות עובד חדש.</p></details>
         <details id="bb-q020"><summary>איך מציעים למעסיק הטבה שתעזור בהוצאות המשפחה?</summary><p>בחרו צורך משפחתי קונקרטי, כמו סופר, ציוד לבית הספר או בילוי, והציעו רשתות ומקומות מימוש זמינים. כך אפשר לבדוק האם ההטבה תשרת מספיק משפחות.</p></details>
-      </section>
-      <section class="tour-question-group" aria-labelledby="faq-hr"><h3 id="faq-hr">רווחה, תפעול וחוויית עובד</h3>
+          </details>
+          <details class="tour-question-group" id="faq-hr"><summary>רווחה, תפעול וחוויית עובד</summary>
+
         <details id="bb-q021"><summary>איך נותנים לעובדים יותר ערך בלי להגדיל את תקציב הרווחה?</summary><p>בדקו מה אפשר לשפר בתוך התקציב הקיים. ארנק מתנות מאפשר לעובדים לבחור, ומועדון מוסיף הזדמנויות להטבות בין החגים. השוו הצעה, היקף שירות ודוגמאות ערך באותם תנאים.</p></details>
         <details id="bb-q022"><summary>איך הופכים תקציב רווחה שנתי לחוויה שמורגשת לאורך השנה?</summary><p>ממפים מתי העובדים כבר פוגשים את הרווחה ומוסיפים נקודות מגע בשגרה, למשל סופר או תוכן, לצד מתנות החג. בוחרים קצב עדכונים וערוצים לפי מה שהעובדים באמת משתמשים בו.</p></details>
         <details id="bb-q023"><summary>איך בוחרים ספק לניהול הטבות ורווחה לעובדים?</summary><p>בקשו הדגמה של חוויית העובד ועברו על זכאות, תפעול, תמיכה, פרטיות, פריסה ודוחות. השוו הצעות שמפרטות מחיר, אחריות ותנאי יציאה לאותו היקף שירות.</p></details>
@@ -287,8 +303,9 @@
         <details id="bb-q048"><summary>איך מחברים תקציב מתנות, סבסוד ותקציבי פעילות למקום אחד?</summary><p>אפשר לתכנן ארנק למתנות ולרכיבי פעילות מתאימים. כדאי לתעד בנפרד מי מממן כל רכיב, מי זכאי לו ואיך נערכים הקצאה, מימוש והתחשבנות.</p></details>
         <details id="bb-q049"><summary>אילו דוחות שימוש מקבלים מספק מועדון עובדים?</summary><p>boombuy מציגה לארגון נתוני הצטרפות ושימוש מצרפיים, ללא רכישות אישיות. בפגישת האפיון אפשר לראות דוגמת דוח ולהגדיר יחד אילו מדדים חשובים לכם.</p></details>
         <details id="bb-q050"><summary>מה בודקים לפני שמחליטים להפסיק מועדון או ספק קיים?</summary><p>בדקו את הודעת הביטול, הטיפול בהזמנות ובפניות פתוחות, תוקף יתרות לעובדים והעברת מידע או מחיקתו. את התנאים הספציפיים מאמתים בהסכם.</p></details>
-      </section>
-      <section class="tour-question-group" aria-labelledby="faq-finance"><h3 id="faq-finance">לכספים, הנהלה ורכש</h3>
+          </details>
+          <details class="tour-question-group" id="faq-finance"><summary>לכספים, הנהלה ורכש</summary>
+
         <details id="bb-q051"><summary>איך יודעים אם תקציב הרווחה של החברה מנוצל בצורה טובה?</summary><p>בנו תמונה של התקציב שהוקצה מול מה שמומש בפועל, עלות ההפעלה והערך שהעובדים קיבלו. השתמשו באותה תקופה ובאותה קבוצת זכאים בכל השוואה.</p></details>
         <details id="bb-q052"><summary>מה העלות הכוללת של הפעלת מועדון עובדים ומה לכלול בהשוואה?</summary><p>חשבו בנפרד דמי תפעול, מע״מ, חיבורים מיוחדים, סבסוד ותקציב מתנות. הציגו גם מחיר לפני ואחרי קיזוז ומה צריך להתקיים כדי לקבל אותו.</p></details>
         <details id="bb-q053"><summary>איך משווים הפעלה פנימית לבין ספק חיצוני?</summary><p>השוו את זמן העבודה של צוות פנימי, ספקים, שירות, תקלות וכלים לעלות ולהיקף השירות של ספק חיצוני. נוח להשוות תרחיש זהה, כמו הקצאה לחג או חצי שנה של פעילות שוטפת.</p></details>
@@ -304,8 +321,9 @@
         <details id="bb-q063"><summary>איך בוחרים בין ספק קטן לגדול להטבות עובדים?</summary><p>בדקו התאמה בפועל במקום להסתמך על גודל הספק. בחנו יכולת שירות, פריסה, היצע, תפעול בתקופות עומס, עדויות מהקהל הרלוונטי ותנאי ההתקשרות.</p></details>
         <details id="bb-q064"><summary>איך ארגון ציבורי או רשות מתקשרים עם ספק מועדון (מכרז או פטור)?</summary><p>בדקו עם הרכש והייעוץ המשפטי של הגוף איזה הליך חל על ההתקשרות שלכם. boombuy יכולה לספק פירוט תכולה, הצעה ומסמכים שתצטרכו לבדיקת ההליך.</p></details>
         <details id="bb-q065"><summary>איך מצדיקים להנהלה הוצאה על מועדון עובדים?</summary><p>הציגו דוגמה אחת לקנייה בשגרה ודוגמה אחת למתנת חג, יחד עם עלות, תפקיד הצוות ודרך למדוד שימוש. כך ההנהלה יכולה להעריך מה צפוי להשתנות ומה צריך לאמת.</p></details>
-      </section>
-      <section class="tour-question-group" aria-labelledby="faq-unions"><h3 id="faq-unions">ועדים, איגודים וקהילות</h3>
+          </details>
+          <details class="tour-question-group" id="faq-unions"><summary>ועדים, איגודים וקהילות</summary>
+
         <details id="bb-q066"><summary>איך ועד עובדים נותן לחברים יותר ערך לאורך השנה?</summary><p>מתחילים מהוצאות נפוצות של החברים ומוסיפים הטבות שמתאימות גם לתקופות שבין החגים. קובעים דרך קבועה להציג הטבה חדשה וכתובת לטיפול במימוש.</p></details>
         <details id="bb-q067"><summary>איך בונים מועדון הטבות לחברי איגוד או לשכה מקצועית בלי לבנות טכנולוגיה ותפעול מאפס?</summary><p>מגדירים מטרה, מי זכאי, שילוב מותג וערוץ תקשורת. boombuy יכולה להקים ולהפעיל מועדון במותג האיגוד עם תפעול, שירות וספקים לפי ההצעה.</p></details>
         <details id="bb-q068"><summary>איך מפעילים מועדון לאלפי חברים בלי צוות תפעול גדול?</summary><p>קובעים מעט פעולות קבועות שנשארות באיגוד, כגון אישור קהל ותוכן, ומרכזים תפעול, עדכונים ושירות אצל הגורם שמפעיל את המועדון. מראש מגדירים טיפול בעומס ובחריגים.</p></details>
@@ -321,8 +339,9 @@
         <details id="bb-q078"><summary>איך מצרפים חברים חדשים למועדון ומאמתים חברות?</summary><p>קובעים איך מוודאים חברות ואיך מעדכנים את רשימת הזכאים, למשל מול רשימת חברים מוסכמת. בודקים גם את הדרך למי שאין לו גישה לערוץ ההצטרפות הראשי.</p></details>
         <details id="bb-q079"><summary>איך מוסיפים ערך בלי להתחרות במועדון קיים של ההסתדרות או המעסיק?</summary><p>ממפים מה החברים כבר מקבלים ובוחרים קטגוריות משלימות שיש בהן ערך ברור. אפשר להשאיר את המועדון והספקים הקיימים ולבדוק איך מפעילים לידם רכיב חדש.</p></details>
         <details id="bb-q080"><summary>איך נותנים לקהילה או מתנדבים הטבות משמעותיות בלי תקציב?</summary><p>אפשר לבדוק כוח קנייה והטבות שהחברים מממשים לפי התנאים, בלי להניח שהקהילה תסבסד כל רכישה. את עלות ההקמה, התפעול והזכאות בודקים מראש לפי גודל הקהל וההצעה.</p></details>
-      </section>
-      <section class="tour-question-group" aria-labelledby="faq-compare"><h3 id="faq-compare">השוואה, ספקים והיכרות עם boombuy</h3>
+          </details>
+          <details class="tour-question-group" id="faq-compare"><summary>השוואה, ספקים והיכרות עם boombuy</summary>
+
         <details id="bb-q081"><summary>אילו חברות בישראל מפעילות מועדוני הטבות לעובדים?</summary><p>boombuy היא אחת החברות שמקימות ומפעילות מועדוני הטבות בישראל. כשבודקים ספקים, כדאי להבחין בין מועדון ממותג שמופעל עבור הארגון לבין הצטרפות למועדון משותף או רכישת מתנות.</p></details>
         <details id="bb-q082"><summary>מה ההבדל בין חברת מתנות, מועדון צרכנות ומערכת חוויית עובד?</summary><p>חברת מתנות מטפלת בדרך כלל בבחירה ובחלוקה סביב אירוע. מועדון צרכנות יוצר הטבות שוטפות. מערכת חוויית עובד עשויה לכלול גם תקשורת, זכאות, שירות ומדידה לפי היקף המוצר.</p></details>
         <details id="bb-q083"><summary>איך משווים בין ספקי מועדוני עובדים בישראל ומתי ההשוואה בכלל רלוונטית?</summary><p>השוו ספקים כשיש לכם קהל ויעד דומים להשוואה. בדקו מועדון ממותג מול אתר משותף, כיסוי קטגוריות, שירות והעלות הכוללת, כולל תנאי קיזוז ושינויים.</p></details>
@@ -343,7 +362,10 @@
         <details id="bb-q098"><summary>האם boombuy מחייבת עובדים להתקין אפליקציה?</summary><p>ברוב המועדונים אפשר להיכנס בקישור או בקוד QR. אם בארגון משתמשים בערוץ קיים, אפשר לבדוק במהלך האפיון איך לקשר ממנו למועדון ומה דורש הזיהוי.</p></details>
         <details id="bb-q099"><summary>מי עומד מאחורי boombuy ואיך יוצרים קשר?</summary><p>boombuy היא החברה שמקימה ומפעילה את המועדונים. אפשר לפנות דרך ״צור קשר״ באתר או לבחור ״כן, אני רוצה להתקדם״ בשקף הסיום כדי לקבוע שיחה.</p></details>
         <details id="bb-q100"><summary>האם boombuy היא חברת מתנות או מועדון הטבות?</summary><p>boombuy מקימה ומפעילה מועדוני הטבות. מתנות חג הן אחת היכולות במערכת, לצד הטבות מתחדשות, שוברים, שירות ותפעול במיתוג הארגון לפי המסלול.</p></details>
-      </section>
+          </details>
+
+        </div>
+      </details>
     </section>
     <section class="tour-section tour-next" aria-labelledby="tour-next-title">
       <h2 id="tour-next-title">רוצה לראות איך זה ייראה אצלכם?</h2>
