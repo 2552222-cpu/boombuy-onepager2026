@@ -17,6 +17,7 @@ export default function ProgramDetails() {
     `}</style>
     <div className="bb-program-wrap">{PROGRAM_DETAILS.map((item,index)=><article key={item.title} id={["plus-plan","premium-plan","club-costs","holiday-gifts","birthday-gifts"][index]}>
       <h2>{item.title}</h2><p>{item.text}</p>
+      {item.links?.map(({ href, label }) => <p key={href} className="mt-3"><a className="underline underline-offset-4" href={href}>{label}</a></p>)}
       {item.questions?.map(qa=><details key={qa.q}><summary>{qa.q}</summary><p>{qa.a}</p></details>)}
     </article>)}</div>
   </section>;
