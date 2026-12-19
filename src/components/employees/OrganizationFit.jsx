@@ -6,6 +6,7 @@ import { RevealHeading, RevealBlock } from "./motion";
 import { readLeadSource } from "@/lib/leadSource";
 import { trackLinkedInConversion } from "@/lib/linkedin";
 import { LINKEDIN_CONV_LEAD } from "@/lib/siteConfig";
+import { WEEKLY_PILOT } from "./homeContent";
 
 const BG = "#FFFFFF";
 const CHARCOAL = "#17191D";
@@ -37,6 +38,7 @@ const QUESTIONS = [
       "לתת לעובדים יותר באותו תקציב",
       "להגדיל מחוברות לאורך השנה",
       "לשדרג את חוויית מתנות החג",
+      WEEKLY_PILOT.leadGoal,
     ],
   },
 ];
@@ -182,6 +184,16 @@ export default function OrganizationFit() {
     setStep(prev);
   };
 
+  const startWeeklyPilot = () => {
+    setAnswers(current => {
+      const goals = current.upgradeGoal || [];
+      if (goals.includes(WEEKLY_PILOT.leadGoal)) return current;
+      return { ...current, upgradeGoal: [...goals, WEEKLY_PILOT.leadGoal] };
+    });
+    document.getElementById("fit-questions")?.focus({ preventScroll: true });
+    scrollToId("fit-questions");
+  };
+
   const submit = async () => {
     if (submittingRef.current || submittedRef.current) return;
     submittingRef.current = true;
@@ -305,6 +317,12 @@ export default function OrganizationFit() {
     >
       <style>{`
         @media (max-width:768px){ #organization-fit{ scroll-margin-top:72px; padding-left:16px !important; padding-right:16px !important; } }
+        .of-pilot{ scroll-margin-top:94px; margin:1.6rem auto; max-width:38rem; padding:clamp(1.1rem,4vw,2rem); border:1px solid #e4d8ed; border-radius:1.1rem; background:#faf6fc; color:#241a32; }
+        .of-pilot h3{ margin:0; font-size:clamp(1.23rem,2.5vw,1.72rem); font-weight:800; }
+        .of-pilot p{ margin:.6rem auto 1rem; max-width:42ch; line-height:1.65; }
+        .of-pilot-cta{ min-height:45px; padding:.55rem 1.1rem; color:#fff; background:#5a2784; border:0; border-radius:999px; font-weight:750; cursor:pointer; }
+        .of-pilot-cta:hover{ background:#492268; }
+        .of-pilot-cta:focus-visible{ outline:2px solid #5a2784; outline-offset:4px; }
         .of-option:hover{ border-color:rgba(244,122,90,0.6) !important; transform:translateY(-2px); box-shadow:0 10px 26px rgba(244,122,90,0.12); }
         .of-option:active{ transform:scale(0.97); }
         .of-option:focus-visible{ outline:3px solid rgba(244,122,90,0.55); outline-offset:2px; }
@@ -332,6 +350,13 @@ export default function OrganizationFit() {
         </motion.p>
 
         <p style={{color:"#3A3C42",fontSize:18,lineHeight:1.7,margin:"18px 0"}}>בסוף תוכלו לדבר איתנו או לבקש לתאם הדגמה בזום.<br/><a href="https://boombuy.co.il/gift-examples.html" style={{color:"#17191D",textDecoration:"underline",textUnderlineOffset:5}}>קודם אראה דוגמאות</a></p>
+        <aside id="weekly-pilot" className="of-pilot" aria-labelledby="weekly-pilot-title">
+          <h3 id="weekly-pilot-title">{WEEKLY_PILOT.title}</h3>
+          <p>{WEEKLY_PILOT.body}</p>
+          {!submitted && (
+            <button type="button" onClick={startWeeklyPilot} className="of-pilot-cta">{WEEKLY_PILOT.cta} <span aria-hidden="true">←</span></button>
+          )}
+        </aside>
         {!submitted && (
           <div style={{ maxWidth: 360, margin: "30px auto 0", height: 6, borderRadius: 999, background: "rgba(19,21,25,0.10)", overflow: "hidden" }}>
             <motion.div
@@ -342,7 +367,7 @@ export default function OrganizationFit() {
           </div>
         )}
 
-        <div style={{ marginTop: 34 }}>
+        <div id="fit-questions" tabIndex={-1} style={{ marginTop: 34, scrollMarginTop: 94 }}>
           <AnimatePresence mode="wait">
             {submitted ? (
               <motion.div
@@ -362,7 +387,7 @@ export default function OrganizationFit() {
                   הפרטים התקבלו.
                 </h3>
                 <p style={{ color: "#6E7177", fontSize: 16, margin: 0, textAlign: "center" }}>
-                  נחזור אליכם לתיאום הדגמה או שיחת היכרות.
+                  {selectedGoals.includes(WEEKLY_PILOT.leadGoal) ? "נחזור אליכם לתיאום חודש ההתנסות." : "נחזור אליכם לתיאום הדגמה או שיחת היכרות."}
                 </p>
               </motion.div>
             ) : isQuestion ? (
@@ -444,10 +469,10 @@ export default function OrganizationFit() {
                 style={{ maxWidth: 480, margin: "0 auto", textAlign: "right" }}
               >
                 <h3 style={{ color: CHARCOAL, fontSize: "clamp(22px,2.6vw,30px)", fontWeight: 700, lineHeight: 1.2, letterSpacing: "-0.02em", margin: "0 0 6px", textAlign: "center" }}>
-                  כמה פרטים ונתאם שיחה
+                  {selectedGoals.includes(WEEKLY_PILOT.leadGoal) ? "כמה פרטים ונתאם את הפיילוט" : "כמה פרטים ונתאם שיחה"}
                 </h3>
                 <p style={{ color: "#6E7177", fontSize: 16, margin: "0 0 22px", textAlign: "center" }}>
-                  נחזור אליכם לתאם שיחה או הדגמה קצרה בזום.
+                  {selectedGoals.includes(WEEKLY_PILOT.leadGoal) ? "נחזור אליכם לבחור את קבוצת העובדים ואת ההטבה הראשונה." : "נחזור אליכם לתאם שיחה או הדגמה קצרה בזום."}
                 </p>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
