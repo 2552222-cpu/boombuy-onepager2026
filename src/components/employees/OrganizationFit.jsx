@@ -309,12 +309,6 @@ export default function OrganizationFit() {
     >
       <style>{`
         @media (max-width:768px){ #organization-fit{ scroll-margin-top:72px; padding-left:16px !important; padding-right:16px !important; } }
-        .of-pilot{ scroll-margin-top:94px; margin:1.6rem auto; max-width:38rem; padding:clamp(1.1rem,4vw,2rem); border:1px solid #e4d8ed; border-radius:1.1rem; background:#faf6fc; color:#241a32; }
-        .of-pilot h3{ margin:0; font-size:clamp(1.23rem,2.5vw,1.72rem); font-weight:800; }
-        .of-pilot p{ margin:.6rem auto 1rem; max-width:42ch; line-height:1.65; }
-        .of-pilot-cta{ min-height:45px; padding:.55rem 1.1rem; color:#fff; background:#5a2784; border:0; border-radius:999px; font-weight:750; cursor:pointer; }
-        .of-pilot-cta:hover{ background:#492268; }
-        .of-pilot-cta:focus-visible{ outline:2px solid #5a2784; outline-offset:4px; }
         .of-option:hover{ border-color:rgba(244,122,90,0.6) !important; transform:translateY(-2px); box-shadow:0 10px 26px rgba(244,122,90,0.12); }
         .of-option:active{ transform:scale(0.97); }
         .of-option:focus-visible{ outline:3px solid rgba(244,122,90,0.55); outline-offset:2px; }
