@@ -76,3 +76,7 @@ p { margin: 0 0 .8rem; }
 .tour-question-group h3 { margin-block:.5rem; scroll-margin-block-start:1rem; }
 .tour-faq details[id] summary { line-height:1.45; }
 .tour-faq details[id] p { max-width:75ch; }
+
+#culture{container-type:inline-size}
+#culture .tour-culture{height:calc(max(278px,(min(660px,100cqw - 12px)) / 1.77) + (min(660px,100cqw - 12px)) / 1.77 + 40px);max-height:none}
+@container (width > 1050px){#culture .tour-culture{height:calc(max(278px,(min(1500px,100cqw) - 36px) / 3.54) + 18px)}}
