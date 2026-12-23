@@ -131,7 +131,7 @@ export default function HeroTransformation() {
                 style={{
                   position: "relative",
                   width: "100%",
-                  maxWidth: 1100,
+                  maxWidth: isMobile ? 1100 : "clamp(560px, calc((100svh - 440px) * 1.7778), 1100px)",
                   margin: "0 auto",
                   aspectRatio: "16 / 9",
                   borderRadius: isMobile ? 20 : 34,
