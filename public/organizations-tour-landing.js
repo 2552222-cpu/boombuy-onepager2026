@@ -28,3 +28,14 @@ function openLinkedQuestionGroup() {
 }
 openLinkedQuestionGroup();
 window.addEventListener("hashchange", openLinkedQuestionGroup);
+
+function openLinkedComparison() {
+  if (location.hash !== "#tour-comparison" || player.hidden) return;
+  player.hidden = true;
+  frame.removeAttribute("src");
+  const title = document.querySelector("#tour-comparison-title");
+  title.focus({ preventScroll: true });
+  title.closest("section").scrollIntoView({ behavior: "instant" });
+}
+
+window.addEventListener("hashchange", openLinkedComparison);

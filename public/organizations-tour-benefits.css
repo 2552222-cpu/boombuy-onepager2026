@@ -1,0 +1,83 @@
+.tour-benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 2vw, 1.4rem);
+}
+.tour-benefit-card {
+  min-width: 0;
+  padding: clamp(1.1rem, 2.4vw, 2.15rem);
+  border: 1px solid #e5d9ee;
+  border-radius: 1.05rem;
+  background: #fff;
+  color: #241831;
+}
+.tour-benefit-card:nth-child(2) { background: #f5eef9; }
+.tour-benefit-card h3 {
+  margin: 0 0 .55rem;
+  font-size: clamp(1.15rem, 2.2vw, 1.8rem);
+  line-height: 1.2;
+  font-weight: 800;
+}
+.tour-benefit-card p {
+  max-width: 42ch;
+  margin: 0;
+  color: #4d4059;
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  line-height: 1.55;
+}
+#tour-benefits .inner,
+#organization-benefits .tour-benefit-slide-inner {
+  width: min(100%, 65rem);
+  margin-inline: auto;
+}
+#organization-benefits .tour-benefit-slide-inner {
+  grid-template-columns: 1fr;
+  align-content: center;
+  gap: clamp(.75rem, 2vw, 1.5rem);
+  padding: clamp(1rem, 4vw, 3rem);
+}
+#organization-benefits .tour-station-title { margin: 0; }
+#tour-comparison { scroll-margin-block-start: 1rem; }
+.tour-comparison-panel {
+  border: 1px solid #e5d9ee;
+  border-radius: 1rem;
+  background: #fff;
+  overflow: hidden;
+}
+.tour-comparison table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  color: #241831;
+  font-size: clamp(.86rem, 1.4vw, 1.05rem);
+  line-height: 1.48;
+}
+.tour-comparison-topic { width: 23%; }
+.tour-comparison th,
+.tour-comparison td {
+  padding: clamp(.55rem, 1.4vw, 1.1rem);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.tour-comparison thead { background: #eee2f7; }
+.tour-comparison tbody tr { border-block-start: 1px solid #eee5f1; }
+.tour-comparison tbody th { background: #f8f3fb; font-weight: 750; }
+.tour-comparison tbody tr:nth-child(even) td { background: #fcfaff; }
+.tour-comparison-link {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  width: fit-content;
+  min-height: 44px;
+  color: #53257d;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.tour-comparison-link:focus-visible { outline: 3px solid #8152ab; outline-offset: 4px; }
+@media (max-width: 640px) {
+  .tour-benefit-grid { grid-template-columns: 1fr; }
+  #organization-benefits .tour-benefit-slide-inner { align-content: start; }
+}
+

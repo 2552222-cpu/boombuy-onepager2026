@@ -7847,6 +7847,7 @@ body section :is(.slide-heading, .slide-header) :is(:is(h1,h2:where(.tour-statio
     .slide-tour .controls .tour-finish { grid-column: 1 / -1; min-height: 44px; flex-basis: 100%; }
   }
 </style>
+<link rel="stylesheet" href="/organizations-tour-benefits.css?v=1">
 </head>
 <body class="organizations-live meeting-presentation slide-tour">
 <div class="deck" data-mode="clean">
@@ -8236,7 +8237,23 @@ body section :is(.slide-heading, .slide-header) :is(:is(h1,h2:where(.tour-statio
       <figcaption>הדגמה לפי מסך מועדון Budget</figcaption>
     </figure>
   </div>
-</section><section id="gift-value" class="slide light new-slide gift-variety-slide" hidden>
+</section>
+<section id="organization-benefits" class="slide light new-slide" aria-labelledby="organization-benefits-title" hidden>
+  <div class="inner tour-benefit-slide-inner">
+    <h2 id="organization-benefits-title" class="tour-station-title">מה מרוויחים מהמועדון?</h2>
+    <div class="tour-benefit-grid">
+        <article class="tour-benefit-card">
+          <h3>מה העובד מרוויח?</h3>
+          <p>בוחר מתנות ושוברים מתוך התקציב שקיבל, ונהנה מהטבות לקניות, לתרבות ולחופשות לאורך השנה.</p>
+        </article>
+        <article class="tour-benefit-card">
+          <h3>מה הארגון מרוויח?</h3>
+          <p>שומר על השליטה בתקציב, בזכאות ובאישורים. בומביי מרכזת את הספקים, ההקצאה, העדכונים והשירות לעובדים.</p>
+        </article>
+      </div>
+  </div>
+</section>
+<section id="gift-value" class="slide light new-slide gift-variety-slide" hidden>
   <div class="inner holiday-layout gift-chapter">
     <header class="holiday-heading">
       <p class="holiday-kicker">מתנות לחג</p>
@@ -8397,6 +8414,7 @@ body section :is(.slide-heading, .slide-header) :is(:is(h1,h2:where(.tour-statio
       </ul>
       <a class="hero-cta" href="https://boombuyonepage.com/#organization-fit" target="_blank" rel="noopener">כן, אני רוצה להתקדם</a>
     <a class="late-club-demo" data-share-demo href="https://boomclub.org.il/home" target="_blank" rel="noopener">כך נראה מועדון עובדי MAX <span aria-hidden="true">↗</span></a>
+    <a class="tour-comparison-link" href="/organizations-tour.html#tour-comparison" target="_top">לטבלת ההשוואה <span aria-hidden="true">←</span></a>
     </div>
     <section class="tour-faq tour-questions" aria-labelledby="tour-faq-heading">
   <header class="tour-question-header">
@@ -8446,6 +8464,7 @@ slideLabels['cost-of-living']='יוקר המחיה';
 slideLabels['gift-exchange']='עד פי 5.1 בשווי ההחלפה';
 slideLabels.fairs='תרבות, ירידים וולנס';
 slideLabels['closing-questions']='שאלות ותשובות';
+slideLabels['organization-benefits']='מה מרוויחים מהמועדון';
 for (const [i,slide] of [...document.querySelectorAll('#slides > .slide')].entries()) {
   const option = document.createElement('option');
   option.value = slide.id;
@@ -10467,6 +10486,7 @@ for (const reel of document.querySelectorAll('[data-lecture-reel]')) {
     demo: ['מה העובדים יכולים לבחור?','בחרו מה מסקרן אתכם. בסקירה המתנגנת, נגיעה בהטבה תעצור אותה לקריאה.','לתוכן, ירידים וולנס'],
     fairs: ['מה מחכה לעובדים בתרבות ובוולנס?','אפשר לראות סדנאות, הרצאות, ירידים ועיסויים. בחרו נושא למעלה כדי לראות את הדוגמה.','עוברים למתנות לחג'],
     gift: ['אנחנו מטפלים במתנות','התקציב מגיע לנייד. העובדים יכולים לשלב מתנות ושוברים לפי יתרת הארנק. אנחנו מטפלים בהקצאה, במימוש, במשלוח עד הבית ובשירות.','בואי נראה מה אפשר לבחור'],
+    'organization-benefits': ['מה מרוויחים מהמועדון?','העובדים מקבלים בחירה והטבות לאורך השנה. הארגון מחליט, ובומביי מנהלת את התפעול.','לדוגמאות למתנות'],
     'gift-value': ['אותו תקציב, יותר בחירה','הנה ארבע מתנות שאפשר היה לשלב. אפשר לבחור מתנות, שוברים או שילוב ביניהם במסגרת התקציב.','לשלוש דוגמאות של שווי החלפה'],
     'gift-exchange': ['עד פי 5.1 בשווי ההחלפה','כאן רואים שלוש דוגמאות מהקטלוג, עם מחיר המועדון ושווי ההחלפה של כל מארז.','לראות מה קונים בשוברים','שלוש דוגמאות'],
     'gift-vouchers': ['שוברים לסופר גם בין החגים','ברשתות המשתתפות מקבלים עד 9% ב־Premium, ללא תקרת רכישה, כל השנה! ברמי לוי: 5% ב־Premium בחגים בלבד דרך הארנק.','להמלצות מארגונים','ללא תקרת רכישה, כל השנה!'],
