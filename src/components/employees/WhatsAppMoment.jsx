@@ -12,7 +12,7 @@ const WA_READ = "#53BDEB";    // WhatsApp read-checks blue
 export default function WhatsAppMoment({ offer, isMobile, cardWidth = 280 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { amount: 0.6, once: true });
-  const time = "09:00";
+  const time = "08:00";
 
   return (
     <div ref={ref} dir="rtl" style={{ display: "flex", justifyContent: "center", marginTop: 6, marginBottom: 4 }}>
@@ -32,7 +32,7 @@ export default function WhatsAppMoment({ offer, isMobile, cardWidth = 280 }) {
               transition={{ duration: 0.25, ease: EASE }}
               style={{ fontSize: isMobile ? 12 : 13, color: "#111B21", lineHeight: 1.45, margin: 0, fontWeight: 500 }}
             >
-              ☀️ בוקר טוב! ההטבה של היום: {offer.productName} ב־₪{offer.priceNew} במקום ₪{offer.priceOld}.
+              בוקר טוב! ההטבה של היום: {offer.productName} ב־<bdi dir="ltr">₪&nbsp;{offer.priceNew}</bdi> במקום <bdi dir="ltr">₪&nbsp;{offer.priceOld}</bdi>
             </motion.p>
           </AnimatePresence>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 4, marginTop: 6 }}>

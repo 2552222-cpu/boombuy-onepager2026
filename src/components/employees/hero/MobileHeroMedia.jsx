@@ -29,7 +29,7 @@ export default function MobileHeroMedia({ reducedMotion, buttonStyle }) {
         <track kind="captions" srcLang="he" label="עברית" src="/hero-captions.vtt" />
       </video>
       <img src={heroSrc(BEFORE_IMG)} srcSet={heroSrcSet(BEFORE_IMG)}
-        sizes={HERO_SIZES} alt={showBefore ? 'מנהלת רווחה בעומס' : ''} width={1600} height={900}
+        sizes={HERO_SIZES} alt="" width={1600} height={900}
         onLoad={() => setBeforeReady(true)}
         fetchpriority="high" loading="eager" decoding="async" onError={(event) => imageFallback(event, BEFORE_IMG)}
         style={{ ...imageStyle, zIndex: 3, opacity: showBefore ? 1 : 0, transition: fade }} />

@@ -46,8 +46,8 @@ export default function OperationSteps() {
     >
       <style>{`
         @media (max-width:768px){ #operation-steps{ scroll-margin-top:72px; }
-          .os-list{ position:relative; }
-          .os-line{ position:absolute; right:15px; top:16px; bottom:16px; width:2px; background:rgba(244,122,90,0.25); }
+          .os-desktop-line{display:none}
+          .os-desktop > *{flex-basis:100% !important;max-width:480px !important;padding:16px !important}
         }
       `}</style>
 
@@ -102,29 +102,7 @@ export default function OperationSteps() {
           ))}
         </div>
 
-        {/* Mobile: vertical compact list with connecting line */}
-        <div className="os-list" style={{ position: "relative", marginTop: 28, textAlign: "right" }}>
-          <div className="os-line" />
-          {STEPS.map((s, i) => (
-            <RevealBlock
-              key={s.n}
-              delay={i * 0.06}
-              style={{ position: "relative", display: "flex", gap: 14, alignItems: "flex-start", padding: "12px 0", paddingRight: 0 }}
-            >
-              <div style={{ width: 32, height: 32, borderRadius: "50%", background: CORAL, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 15, flex: "0 0 auto", zIndex: 1, marginTop: 2 }}>{s.n}</div>
-              <div>
-                <h3 style={{ color: CHARCOAL, fontSize: 17, fontWeight: 700, margin: "0 0 4px", letterSpacing: "-0.01em" }}>{s.title}</h3>
-                <p style={{ color: "#3A3C42", fontSize: 15, lineHeight: 1.55, margin: 0 }}>{s.text}</p>
-              </div>
-            </RevealBlock>
-          ))}
-        </div>
-      </div>
 
-      <style>{`
-        @media (min-width:769px){ .os-list{ display:none !important; } }
-        @media (max-width:768px){ .os-desktop, .os-desktop-line{ display:none !important; } }
-      `}</style>
     </section>
   );
 }

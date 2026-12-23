@@ -16,10 +16,10 @@ const OFFERS = [
     cat: "כל בוקר הטבה חדשה",
     brand: "Adidas",
     productName: "נעלי סמבה",
-    labelOld: "מחיר שוק",
-    priceOld: "519",
+    labelOld: "מחיר באדידס ביום הבדיקה",
+    priceOld: "499.90",
     priceNew: "299",
-    saving: "220",
+    saving: "200.90",
     desc: "נעלי SAMBA · אדידס דגם samba og · במחיר בלעדי לעובדים.",
     img: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/b7485969d_-2026-02-18T150744909.png",
   },
@@ -137,10 +137,10 @@ function PriceTag({ label, amount, color = "#1D1D1F", bg = "#F5F5F7", strike = f
   return (
     <div style={{ flex: 1, minWidth: 0, background: bg, borderRadius: 14, border: "1px solid rgba(0,0,0,0.06)", padding: "10px 6px", textAlign: "center", boxSizing: "border-box" }}>
       <p style={{ fontSize: 11, fontWeight: 700, color: "#86868B", marginBottom: 5, letterSpacing: "0.02em", lineHeight: 1.2 }}>{label}</p>
-      <span style={{ display: "inline-flex", flexDirection: "row", alignItems: "baseline", gap: 2, textDecoration: strike ? "line-through" : "none" }}>
-        <span style={{ fontSize: 18, fontWeight: 900, color, lineHeight: 1 }}>{amount}</span>
+      <bdi dir="ltr" style={{ display: "inline-flex", flexDirection: "row-reverse", alignItems: "baseline", gap: 4 }}>
+        <span style={{ fontSize: 18, fontWeight: 900, color, lineHeight: 1, textDecoration: strike ? "line-through" : "none" }}>{amount}</span>
         <span style={{ fontSize: 13, fontWeight: 700, color }}>₪</span>
-      </span>
+      </bdi>
     </div>
   );
 }
@@ -589,8 +589,8 @@ export default function FeaturedOffersSlider() {
                 <p style={{ fontSize: 12, fontWeight: 700, color: "#C24A2C", margin: "0 0 2px", letterSpacing: "0.02em" }}>{offer.brand}</p>
                 <p style={{ fontSize: 17, fontWeight: 700, color: "#15172A", margin: "0 0 8px", lineHeight: 1.25 }}>{offer.productName}</p>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "nowrap" }}>
-                  <span style={{ fontSize: 26, fontWeight: 900, color: "#15172A", lineHeight: 1, whiteSpace: "nowrap" }}>₪{offer.priceNew}</span>
-                  <span style={{ fontSize: 15, color: STRIKE, textDecoration: "line-through", whiteSpace: "nowrap" }}>₪{offer.priceOld}</span>
+                  <span style={{ fontSize: 26, fontWeight: 900, color: "#15172A", lineHeight: 1, whiteSpace: "nowrap" }}><bdi dir="ltr">₪&nbsp;{offer.priceNew}</bdi></span>
+                  <span style={{ fontSize: 15, color: STRIKE, whiteSpace: "nowrap" }}><bdi dir="ltr">₪&nbsp;<del>{offer.priceOld}</del></bdi></span>
                   <span style={{ marginRight: "auto", background: "#E6F4EC", color: "#1A7A43", fontWeight: 800, fontSize: 13, padding: "6px 10px", borderRadius: 999, whiteSpace: "nowrap" }}>חוסכים ₪{offer.saving}</span>
                 </div>
               </motion.div>

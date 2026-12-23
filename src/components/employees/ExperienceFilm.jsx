@@ -381,7 +381,7 @@ export default function ExperienceFilm() {
                 flexShrink: 0,
               }}
             />
-            בואי נדבר על המועדון שלכם
+            בואו נדבר על המועדון שלכם
           </button>
         </div>
       </div>

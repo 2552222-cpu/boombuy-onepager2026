@@ -3,7 +3,6 @@ import { Calendar } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { scrollToId } from "./uiHelpers";
 import { CHARCOAL, WARM_WHITE } from "./hero/heroShared";
-import InlineLogoRail from "@/components/employees/InlineLogoRail";
 import MobileHeroMedia from "@/components/employees/hero/MobileHeroMedia";
 
 const CORAL = "#F47A5A";
@@ -11,7 +10,7 @@ const EASE = [0.22, 1, 0.36, 1];
 
 export default function HeroTransformation() {
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
-  const [isNarrow, setIsNarrow] = useState(false);
+  const [, setIsNarrow] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   const sectionRef = useRef(null);
@@ -172,7 +171,6 @@ export default function HeroTransformation() {
           ))}
         </div>
 
-        {isNarrow && <InlineLogoRail />}
       </div>
     </section>
   );

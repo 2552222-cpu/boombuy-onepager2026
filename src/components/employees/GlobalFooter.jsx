@@ -17,17 +17,6 @@ export default function GlobalFooter() {
               boombuy © {year}
             </p>
             <p className="text-xs md:text-sm text-muted-foreground">experience. every day.</p>
-            <p className="text-xs md:text-sm text-muted-foreground">
-              לארגונים:{" "}
-              <a
-                href="https://boombuyonepage.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline"
-              >
-                boombuyonepage.com
-              </a>
-            </p>
             <nav className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1 pt-1">
               <Link to="/accessibility.html" className="text-xs md:text-sm text-muted-foreground hover:text-primary transition-colors">
                 הצהרת נגישות

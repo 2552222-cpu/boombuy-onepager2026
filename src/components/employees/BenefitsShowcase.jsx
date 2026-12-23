@@ -12,7 +12,7 @@ const categories = [
     tag: "המחיר הנמוך בישראל. תמיד.",
     previewImage: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/7e52326a0_-2026-03-22T160414836.png",
     offers: [
-      { img: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/b7485969d_-2026-02-18T150744909.png", productName: "נעלי סמבה — Adidas", priceOld: "519", priceNew: "299", saving: "220", labelOld: "מחיר שוק" },
+      { img: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/b7485969d_-2026-02-18T150744909.png", productName: "נעלי סמבה — Adidas", priceOld: "499.90", priceNew: "299", saving: "200.90", labelOld: "מחיר באדידס ביום הבדיקה" },
       { img: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/8fb586f26_-2026-03-15T180501791.png", productName: "מזוודות קייט היל — Kate Hill", priceOld: "1,999", priceNew: "249", saving: "1,750", labelOld: "מחיר שוק" },
       { img: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/3f27a30a4_.png", productName: "כסא גיימינג — Yoko", priceOld: "1,090", priceNew: "120", saving: "970", labelOld: "מחיר שוק" },
       { img: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/ccb0d029b_-2026-02-18T145838528.png", productName: "מזוודות סוויס — Swiss", priceOld: "699", priceNew: "199", saving: "500", labelOld: "מחיר שוק" },
