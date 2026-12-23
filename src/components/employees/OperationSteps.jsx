@@ -103,6 +103,7 @@ export default function OperationSteps() {
         </div>
 
 
+      </div>
     </section>
   );
 }

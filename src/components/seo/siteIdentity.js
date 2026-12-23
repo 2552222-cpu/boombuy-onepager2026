@@ -1,7 +1,7 @@
 // Shared by the HTML build and route metadata. Logo is the original approved mark.
 export const SITE_ORIGIN = "https://boombuyonepage.com";
-export const HOME_TITLE = "בום ביי | מועדון הטבות לעובדים במותג הארגון";
-export const HOME_DESCRIPTION = "בום ביי מקימה ומפעילה מועדון הטבות בשם הארגון, לצד פעילות הרווחה הקיימת. הכירו דוגמאות להטבות, את תהליך ההקמה והשירות, ובדקו התאמה.";
+export const HOME_TITLE = "boombuy | מועדון הטבות לעובדים במותג הארגון";
+export const HOME_DESCRIPTION = "בומביי מקימה ומפעילה מועדון הטבות בשם הארגון, לצד פעילות הרווחה הקיימת. הכירו דוגמאות להטבות, את תהליך ההקמה והשירות, ובדקו התאמה.";
 export const CONTACT = {
   companyUrl: "https://boombuy.co.il/",
   phone: "054-2552222",

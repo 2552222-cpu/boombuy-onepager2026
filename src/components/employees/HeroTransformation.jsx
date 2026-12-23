@@ -10,7 +10,6 @@ const EASE = [0.22, 1, 0.36, 1];
 
 export default function HeroTransformation() {
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
-  const [, setIsNarrow] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   const sectionRef = useRef(null);
@@ -32,7 +31,6 @@ export default function HeroTransformation() {
   useEffect(() => {
     const c = () => {
       setIsMobile(window.innerWidth < 768);
-      setIsNarrow(window.innerWidth <= 1024);
     };
     c();
     window.addEventListener("resize", c);
