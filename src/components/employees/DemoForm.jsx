@@ -70,7 +70,7 @@ export default function DemoForm() {
           marginTop: 4,
         }}
       >
-        {loading ? "שולח..." : "בואו נדבר ←"}
+        {loading ? "שולח..." : "לתיאום פגישה קצרה ←"}
       </button>
     </form>
   );

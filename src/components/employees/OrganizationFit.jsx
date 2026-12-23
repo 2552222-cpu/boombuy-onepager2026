@@ -512,7 +512,7 @@ export default function OrganizationFit() {
                     }}
                   >
                     <span className="bb-pulse-dot" style={{ width: 8, height: 8, borderRadius: "50%", background: CORAL, display: "inline-block", flexShrink: 0 }} />
-                    {submitting ? "שומר…" : directPilot ? "שליחת בקשה לפיילוט" : "בואו נדבר ונראה אם זה מתאים"}
+                    {submitting ? "שומר…" : directPilot ? "שליחת בקשה לפיילוט" : "לתיאום פגישה קצרה"}
                   </button>
 
                   {!directPilot && (

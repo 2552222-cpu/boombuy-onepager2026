@@ -151,7 +151,7 @@ export default function HeroTransformation() {
           <button type="button" className="bb-btn bb-pulse-btn" onClick={() => scrollToId("organization-fit")} style={{ ...btnDark, width: isMobile ? "100%" : undefined, height: isMobile ? 52 : 56, fontSize: isMobile ? 16 : "clamp(15px,1.1vw,17px)" }}>
             <span className="bb-pulse-dot" style={{ width: 8, height: 8, borderRadius: "50%", background: CORAL, display: "inline-block", flexShrink: 0 }} />
             <Calendar size={18} color="#fff" strokeWidth={2.4} />
-            לתיאום הדגמה של 15 דקות
+            לתיאום פגישה קצרה
           </button>
         </div>
 

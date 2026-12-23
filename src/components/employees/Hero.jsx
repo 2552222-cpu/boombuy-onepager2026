@@ -6,8 +6,8 @@ const HERO_DATA = {
   headline2: "יכול לתת הרבה יותר.",
   subheadline1: "הפלטפורמה החכמה למקסום תקציבי רווחה.",
   subheadline2: "חשמל ואלקטרוניקה במחירי יבואן, 8% הנחה קבועה בסופר, חופשות בארץ ובחו\"ל במחירי סיטונאי. בלי תוספת תקציב.",
-  primaryCTA: "בואו נדבר 15 דקות ←",
-  mobileCTA: "בואו נדבר 15 דקות ←",
+  primaryCTA: "לתיאום פגישה קצרה ←",
+  mobileCTA: "לתיאום פגישה קצרה ←",
   iPhoneImg: "https://media.base44.com/images/public/69e48538aaee477b09fc7b49/2d917dddf_bee371c19_superchargeyourhrimpact17.png",
 };
 
