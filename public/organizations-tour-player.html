@@ -7833,6 +7833,20 @@ body section :is(.slide-heading, .slide-header) :is(:is(h1,h2:where(.tour-statio
   <meta property="og:title" content="מועדון ההטבות מבפנים | boombuy">
   <meta property="og:description" content="סיור מודרך בהטבות עובדים, במתנות, בשוברים, בתרבות ובוולנס.">
   <meta property="og:image" content="https://boombuyonepage.com/assets/club/max-club-screens.png">
+<style>
+  .slide-tour .controls .tour-finish {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    border-radius: 999px; border: 1px solid #d8bfeb; padding: .45rem .9rem;
+    color: #421b60; background: #f1e5fa; font-size: .86rem; line-height: 1.15;
+    font-weight: 760; text-decoration: none; white-space: nowrap;
+  }
+  .slide-tour .controls .tour-finish:hover { background: #e9d4f6; }
+  .slide-tour .controls .tour-finish:focus-visible { outline: 3px solid #9255b0; outline-offset: 2px; }
+  @media(max-width: 550px) {
+    .slide-tour .controls { flex-wrap: wrap; gap: .35rem; }
+    .slide-tour .controls .tour-finish { grid-column: 1 / -1; min-height: 44px; flex-basis: 100%; }
+  }
+</style>
 </head>
 <body class="organizations-live meeting-presentation slide-tour">
 <div class="deck" data-mode="clean">
@@ -8406,7 +8420,7 @@ body section :is(.slide-heading, .slide-header) :is(:is(h1,h2:where(.tour-statio
 </section>
   </div>
 </section></main>
-<footer class="controls" aria-label="ניווט במצגת"><button type="button" class="tour-help-trigger" aria-controls="tour-help" aria-expanded="false"><span aria-hidden="true">✦</span> <span id="tour-help-label">הודעות מהסיור</span></button><button type="button" data-step="prev">הקודם</button><span id="position" dir="ltr" aria-live="polite"></span><button type="button" data-step="next">הבא</button></footer>
+<footer class="controls" aria-label="ניווט במצגת"><button type="button" class="tour-help-trigger" aria-controls="tour-help" aria-expanded="false"><span aria-hidden="true">✦</span> <span id="tour-help-label">הודעות מהסיור</span></button><button type="button" data-step="prev">הקודם</button><span id="position" dir="ltr" aria-live="polite"></span><button type="button" data-step="next">הבא</button><a class="tour-finish" href="https://boombuy.co.il/" target="_top">סיום הסיור וחזרה לאתר</a></footer>
 </div>
 <dialog class="new-dialog" id="qa" aria-labelledby="qa-title"><div class="dialog-title"><h2 id="qa-title">שאלות ותשובות</h2><form method="dialog"><button aria-label="סגירה">סגירה</button></form></div><form id="question-search"><label for="question">מה תרצו לברר?</label><div class="search-line"><input id="question" type="search" placeholder="למשל: מי מאשר מה מפרסמים?"><button type="submit">חיפוש</button></div></form><div id="answer-result" aria-live="polite"></div><details open id="question-list"><summary>כל השאלות</summary><div id="answer-list"></div></details></dialog>
 <dialog class="new-dialog" id="journey" aria-labelledby="journey-title"><div class="dialog-title"><h2 id="journey-title">מההודעה ועד לקנייה</h2><form method="dialog"><button aria-label="סגירה">סגירה</button></form></div><ol class="sequence"><li>נפתחת הודעה בערוץ שהארגון בחר.</li><li>העובד נכנס בקישור, לפי הזיהוי שסוכם.</li><li>הוא בודק תנאים, סניפים וזמינות ורוכש או מממש.</li><li>אם עולה שאלה פונים לשירות של boombuy.</li></ol><p><strong>דוגמת Carrefour בארנק המתנות.</strong> העובד משתמש ב־<bdi dir="ltr">₪&nbsp;200</bdi> מתוך התקציב שהוקצה ומקבל שובר בשווי <bdi dir="ltr">₪&nbsp;218</bdi>. זו דוגמה מארנק מתנות, ותנאיה אינם בהכרח התנאים בשוברי השגרה. <a href="https://boombuy.co.il/gift-examples.html" target="_blank" rel="noopener">לדוגמה באתר</a></p><p>זו המחשה. ערוץ הכניסה ושיטת הזיהוי נבדקים עם הארגון.</p></dialog><aside id="tour-help" class="tour-guide" aria-labelledby="tour-guide-name" dir="rtl" hidden>

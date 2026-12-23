@@ -14,6 +14,7 @@ opener.addEventListener("click", event => {
 
 player.querySelector(".tour-close").addEventListener("click", () => {
   player.hidden = true;
+  frame.removeAttribute("src");
   opener.focus();
 });
 function openLinkedQuestionGroup() {
