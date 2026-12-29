@@ -10757,12 +10757,12 @@ for (const reel of document.querySelectorAll('[data-lecture-reel]')) {
       placeGuide(page);
       if (page === offerSlide) {
         activeCategory = currentCategory();
-        productAutoplay = !motion.matches;
+        productAutoplay = !motion.matches && !new URLSearchParams(location.search).has('hotel');
         scheduleAutoplay();
         renderPlayback();
       }
       const mobileOpening = page.id === 'opening' && focusViewport.matches;
-      if (!mobileOpening) openTimer = setTimeout(showGuide,2000);
+      if (!mobileOpening && !(page === offerSlide && new URLSearchParams(location.search).has('hotel'))) openTimer = setTimeout(showGuide,2000);
       if (page.id === 'opening' && !mobileOpening && !motion.matches) {
         nudgeTimer = setTimeout(() => {
           if (!guide.hidden) continueButton.classList.add('tour-continue-nudge');
