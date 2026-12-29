@@ -10445,7 +10445,7 @@ for (const reel of document.querySelectorAll('[data-lecture-reel]')) {
   offerToolbar.className = 'tour-offer-toolbar';
   offerToolbar.innerHTML = `
     <button type="button" id="tour-rotation" aria-controls="offer-stage"></button>
-    <button type="button" id="tour-offer-index" aria-haspopup="dialog">לכל 12 הדוגמאות</button>
+    <button type="button" id="tour-offer-index" aria-haspopup="dialog">לכל 13 הדוגמאות</button>
     <span id="tour-review-status"></span>
   `;
   stage.before(offerToolbar);
@@ -10459,7 +10459,7 @@ for (const reel of document.querySelectorAll('[data-lecture-reel]')) {
   offerIndexDialog.innerHTML = `
     <header>
       <div>
-        <h2 id="tour-offer-index-title">12 דוגמאות להטבות</h2>
+        <h2 id="tour-offer-index-title">13 דוגמאות להטבות</h2>
         <p>בחרו הטבה לקריאה בקצב שלכם או הפעילו סקירה של 3 שניות לכל דוגמה</p>
       </div>
       <button type="button" class="tour-offer-index-close" aria-label="סגירת הסקירה" autofocus>×</button>
@@ -10471,7 +10471,7 @@ for (const reel of document.querySelectorAll('[data-lecture-reel]')) {
   const examples = [
     ['daily',0], ['daily',1], ['vouchers',0], ['nike',0],
     ['nespresso',0], ['nespresso',2], ['home',0], ['hotel',0],
-    ['hotel',1], ['culture',0], ['sports',0], ['wellness',0]
+    ['hotel',1], ['hotel',4], ['culture',0], ['sports',0], ['wellness',0]
   ];
   let reviewIndex = -1;
   let reviewFinished = false;
@@ -10736,7 +10736,7 @@ for (const reel of document.querySelectorAll('[data-lecture-reel]')) {
       const shortcut = document.createElement('button');
       shortcut.type = 'button';
       shortcut.id = 'tour-guide-offer-index';
-      shortcut.textContent = 'לכל 12 הדוגמאות';
+      shortcut.textContent = 'לכל 13 הדוגמאות';
       guideCopy.append(' ',shortcut);
     }
     guideStep.textContent = `תחנה ${document.querySelector('#position').textContent.replace(/\s*\/\s*/,' מתוך ')}`;
@@ -10983,6 +10983,6 @@ for (const reel of document.querySelectorAll('[data-lecture-reel]')) {
 </script><script>
  (()=>{const focus=new URLSearchParams(location.search).get('hotel');
  if(!['shaul','moshik'].includes(focus))return;
- function openPackage(){go('demo',false);pauseAutoplay();showOffer('hotel',false);chooseProduct(focus==='shaul'?4:1,false);stopProducts();}
+ function openPackage(){go('demo',false);pauseAutoplay();showOffer('hotel',false);chooseProduct(focus==='shaul'?4:1,false);productAutoplay=false;stopProducts();stopPriceCount();}
  window.addEventListener('load',()=>requestAnimationFrame(openPackage),{once:true});})();
  </script></body></html>
