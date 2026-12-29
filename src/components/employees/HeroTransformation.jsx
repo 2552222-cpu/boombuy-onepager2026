@@ -115,7 +115,7 @@ export default function HeroTransformation() {
             ))}
           </motion.h1>
           <p style={{ color: "#3A3C42", fontSize: isMobile ? 15 : "clamp(15px,1.8vw,20px)", fontWeight: 500, lineHeight: 1.5, margin: isMobile ? "8px auto 16px" : "12px auto 0", maxWidth: isMobile ? 320 : 640 }}>
-            הטבה חדשה לעובדים כל בוקר, בשם הארגון. אתם מחליטים, אנחנו מבצעים.
+            בכל בוקר העובדים מקבלים הטבה בשם הארגון שלכם. בומביי מנהלת את המועדון, מטפלת בהזמנות ונותנת שירות לעובדים.
           </p>
         </motion.div>
 
