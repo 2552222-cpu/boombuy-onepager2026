@@ -64,3 +64,5 @@ body.meeting-presentation #slides #demo .cube-face[data-package] .cube-image:not
  #slides #demo .cube-controls{padding-block:0!important}
  #slides #demo #offer-products{padding-block:0 4px!important}
 }
+body.meeting-presentation #slides #demo .cube-face .cube-image.gallery-photo-pair:has(> .leonardo-royal-pool){grid-template-columns:minmax(0,56fr) minmax(0,44fr);grid-template-rows:minmax(0,1fr)}
+body.meeting-presentation #slides #demo .cube-face .leonardo-royal-pool + .gallery-hotel-detail{object-view-box:none;object-position:50% 12%}
