@@ -135,10 +135,10 @@ const STRIKE = "#6E7177";
 
 function PriceTag({ label, amount, color = "#1D1D1F", bg = "#F5F5F7", strike = false }) {
   return (
-    <div style={{ flex: 1, minWidth: 0, background: bg, borderRadius: 14, border: "1px solid rgba(0,0,0,0.06)", padding: "10px 6px", textAlign: "center", boxSizing: "border-box" }}>
-      <p style={{ fontSize: 11, fontWeight: 700, color: "#86868B", marginBottom: 5, letterSpacing: "0.02em", lineHeight: 1.2 }}>{label}</p>
+    <div style={{ flex: 1, minWidth: 0, background: bg, borderRadius: 14, border: "1px solid rgba(0,0,0,0.06)", padding: "10px 3px", textAlign: "center", boxSizing: "border-box" }}>
+      <p style={{ fontSize: 11, fontWeight: 700, color: "#575761", marginBottom: 5, letterSpacing: "0.02em", lineHeight: 1.2 }}>{label}</p>
       <bdi dir="ltr" style={{ display: "inline-flex", flexDirection: "row-reverse", alignItems: "baseline", gap: 4 }}>
-        <span style={{ fontSize: 18, fontWeight: 900, color, lineHeight: 1, textDecoration: strike ? "line-through" : "none" }}>{amount}</span>
+        <span style={{ fontSize: "clamp(14px,4vw,18px)", fontWeight: 900, color, lineHeight: 1, textDecoration: strike ? "line-through" : "none" }}>{amount}</span>
         <span style={{ fontSize: 13, fontWeight: 700, color }}>₪</span>
       </bdi>
     </div>
@@ -578,7 +578,7 @@ export default function FeaturedOffersSlider() {
       <div style={{ maxWidth: 1100, margin: "0 auto", textAlign: "center", padding: "0 20px" }}>
         {/* Details of the centered offer */}
         <div style={{ display: "flex", justifyContent: "center", marginTop: 6 }}>
-          <div style={{ width: Math.max(cardW, 280), minHeight: 104, textAlign: "right", boxSizing: "border-box" }} aria-live="polite">
+          <div style={{ width: Math.max(cardW, 335), maxWidth: "100%", minHeight: 155, textAlign: "right", boxSizing: "border-box" }} aria-live="polite">
             {/* Keyed re-mount: the new offer fades in immediately (no exit wait, never gets stuck) */}
               <motion.div
                 key={offer.id}
@@ -588,11 +588,12 @@ export default function FeaturedOffersSlider() {
               >
                 <p style={{ fontSize: 12, fontWeight: 700, color: "#C24A2C", margin: "0 0 2px", letterSpacing: "0.02em" }}>{offer.brand}</p>
                 <p style={{ fontSize: 17, fontWeight: 700, color: "#15172A", margin: "0 0 8px", lineHeight: 1.25 }}>{offer.productName}</p>
-                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "nowrap" }}>
-                  <span style={{ fontSize: 26, fontWeight: 900, color: "#15172A", lineHeight: 1, whiteSpace: "nowrap" }}><bdi dir="ltr">₪&nbsp;{offer.priceNew}</bdi></span>
-                  <span style={{ fontSize: 15, color: STRIKE, whiteSpace: "nowrap" }}><bdi dir="ltr">₪&nbsp;<del>{offer.priceOld}</del></bdi></span>
-                  <span style={{ marginRight: "auto", background: "#E6F4EC", color: "#1A7A43", fontWeight: 800, fontSize: 13, padding: "6px 10px", borderRadius: 999, whiteSpace: "nowrap" }}>חוסכים ₪{offer.saving}</span>
+                <div className="offer-price-line" style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:5,alignItems:'stretch',width:'100%'}}>
+                  <PriceTag label="מחיר לפני" amount={offer.priceOld} color={STRIKE} strike />
+                  <PriceTag label="מחיר מועדון" amount={offer.priceNew} color={CHARCOAL} bg="#FBFAF8" />
+                  <PriceTag label="חיסכון" amount={offer.saving} color="#17613A" bg="#E6F4EC" />
                 </div>
+                <small style={{display:'block',marginTop:6,color:'#545660',fontSize:12}}>דוגמה מהקטלוג · {offer.labelOld}</small>
               </motion.div>
           </div>
         </div>
