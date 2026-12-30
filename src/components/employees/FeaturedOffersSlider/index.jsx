@@ -105,14 +105,11 @@ const OFFERS = [
     id: "karaoke",
     num: 8,
     cat: "חשמל ואלקטרוניקה",
-    brand: "קריוקי",
-    productName: "בידורית קריוקי 1600W",
-    labelOld: "מחיר קודם",
-    priceOld: "649",
-    priceNew: "289",
-    saving: "360",
-    desc: "ערכת קריוקי עם מיקרופון לערב עם חברים. מחיר לדוגמה מהקטלוג.",
-    img: "https://boombuy-clubs-2027.super-stork-9505.chatgpt.site/assets/club/karaoke-1600w.webp",
+    brand: "Pure Acoustics",
+    productName: "ערכת קריוקי ביתית",
+    priceNew: "250",
+    desc: "שני מיקרופונים אלחוטיים ורמקול עם מגבר מובנה. מחיר לדוגמה.",
+    img: "https://boombuy-clubs-2027.super-stork-9505.chatgpt.site/unions/media/pure-acoustics.webp",
   },
   {
     id: "kitan",
@@ -148,6 +145,7 @@ function PriceTag({ label, amount, color = "#1D1D1F", bg = "#F5F5F7", strike = f
 // ─── MODAL — lifecycle split from offer content ───────────────────────────────
 function OfferModal({ offer, isMobile, onClose, onPrev, onNext, onSelectIdx, openerEl }) {
   const panelRef = useRef(null);
+  const swipeOrigin = useRef(null);
   const closeBtnRef = useRef(null);
 
   useEffect(() => {
@@ -206,6 +204,18 @@ function OfferModal({ offer, isMobile, onClose, onPrev, onNext, onSelectIdx, ope
     >
       <motion.div
         ref={panelRef}
+        onTouchStart={(e) => {
+          swipeOrigin.current = e.touches.length === 1 && !e.target.closest('button,a,input') ? [e.touches[0].clientX,e.touches[0].clientY] : null;
+        }}
+        onTouchCancel={() => { swipeOrigin.current = null; }}
+        onTouchEnd={(e) => {
+          const start = swipeOrigin.current;
+          swipeOrigin.current = null;
+          if (!start || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - start[0];
+          const dy = e.changedTouches[0].clientY - start[1];
+          if (Math.abs(dx) > 44 && Math.abs(dx) > 1.4 * Math.abs(dy)) (dx < 0 ? onNext : onPrev)();
+        }}
         initial={{ opacity: 0, y: isMobile ? 60 : 0, scale: isMobile ? 1 : 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: isMobile ? 60 : 0, scale: isMobile ? 1 : 0.96 }}
@@ -268,16 +278,16 @@ function OfferModal({ offer, isMobile, onClose, onPrev, onNext, onSelectIdx, ope
             <p style={{ fontSize: 15, color: "#6E7177", lineHeight: 1.6, marginBottom: 24 }}>{offer.desc}</p>
           </div>
           <div style={{ display: "flex", flexDirection: "row", gap: 8 }}>
-            <PriceTag label={offer.labelOld} amount={offer.priceOld} color={STRIKE} bg="rgba(0,0,0,0.04)" strike />
+            {offer.priceOld && <PriceTag label={offer.labelOld} amount={offer.priceOld} color={STRIKE} bg="rgba(0,0,0,0.04)" strike />}
             <PriceTag label="מחיר לעובדים" amount={offer.priceNew} color={CHARCOAL} bg="#FBFAF8" />
-            <PriceTag label="חיסכון" amount={offer.saving} color="#1A7A43" bg="rgba(52,199,89,0.10)" />
+            {offer.saving && <PriceTag label="חיסכון" amount={offer.saving} color="#1A7A43" bg="rgba(52,199,89,0.10)" />}
           </div>
 
           <div style={{ marginTop: 22, textAlign: "right" }}>
             <p style={{ fontSize: 14, fontWeight: 700, color: "#3A3C42", margin: "0 0 10px" }}>ככה זה הגיע לעובדים, בשם הארגון:</p>
             <div style={{ background: "#E7F6E3", borderRadius: "18px 18px 4px 18px", padding: "14px 16px", position: "relative", maxWidth: 460 }}>
               <p style={{ fontSize: 15, color: "#1A1A1A", lineHeight: 1.55, margin: 0 }}>
-                ☀️ ההטבה של הבוקר ממועדון ההטבות של [שם הארגון]: {offer.productName} ב־₪{offer.priceNew} במקום ₪{offer.priceOld}. היום בלבד.
+                ☀️ ההטבה של הבוקר ממועדון ההטבות של [שם הארגון]: {offer.productName} ב־<bdi dir="ltr">₪&nbsp;{offer.priceNew}</bdi>{offer.priceOld && <> במקום <bdi dir="ltr">₪&nbsp;{offer.priceOld}</bdi></>}. היום בלבד.
               </p>
               <span style={{ display: "block", fontSize: 11, color: "#5A7A4A", marginTop: 6, textAlign: "left" }}>07:30 ✓✓</span>
             </div>
@@ -590,8 +600,8 @@ export default function FeaturedOffersSlider() {
                 <p style={{ fontSize: 17, fontWeight: 700, color: "#15172A", margin: "0 0 8px", lineHeight: 1.25 }}>{offer.productName}</p>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "nowrap" }}>
                   <span style={{ fontSize: 26, fontWeight: 900, color: "#15172A", lineHeight: 1, whiteSpace: "nowrap" }}><bdi dir="ltr">₪&nbsp;{offer.priceNew}</bdi></span>
-                  <span style={{ fontSize: 15, color: STRIKE, whiteSpace: "nowrap" }}><bdi dir="ltr">₪&nbsp;<del>{offer.priceOld}</del></bdi></span>
-                  <span style={{ marginRight: "auto", background: "#E6F4EC", color: "#1A7A43", fontWeight: 800, fontSize: 13, padding: "6px 10px", borderRadius: 999, whiteSpace: "nowrap" }}>חוסכים ₪{offer.saving}</span>
+                  {offer.priceOld && <span style={{ fontSize: 15, color: STRIKE, whiteSpace: "nowrap" }}><bdi dir="ltr">₪&nbsp;<del>{offer.priceOld}</del></bdi></span>}
+                  {offer.saving && <span style={{ marginRight: "auto", background: "#E6F4EC", color: "#1A7A43", fontWeight: 800, fontSize: 13, padding: "6px 10px", borderRadius: 999, whiteSpace: "nowrap" }}>חוסכים <bdi dir="ltr">₪&nbsp;{offer.saving}</bdi></span>}
                 </div>
               </motion.div>
           </div>

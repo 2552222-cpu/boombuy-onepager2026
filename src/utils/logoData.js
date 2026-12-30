@@ -58,11 +58,18 @@ export const rowB = [
 }).filter(Boolean);
 
 // מסילת לוגואים אחת — איחוד rowA ו-rowB, הסרת כפילויות אמיתיות, שמירת כל הארגונים הייחודיים.
-// סדר: rowA תחילה, ואז פריטי rowB שטרם הופיעו.
+// ששת הארגונים הראשונים מוצגים לפני יתר הלוגואים
 export const railLogos = (() => {
   const seen = new Set();
   const out = [];
-  [...rowA, ...rowB].forEach((it) => {
+  const first = [
+    logoList.find(l=>l.name==='מזרחי טפחות'), logoList.find(l=>l.name==='בנק לאומי'),
+    {name:'דיסקונט · נציגות העובדים',url:'https://boombuy-clubs-2027.super-stork-9505.chatgpt.site/assets/club/logos/8b302d6a04281a75919138be.webp'},
+    logoList.find(l=>l.name==='Teva'), logoList.find(l=>l.name==='ZIM'),
+    {name:'בזק',url:'https://boombuy-clubs-2027.super-stork-9505.chatgpt.site/assets/club/logos/26af822382daa3ba3b696156.webp'}
+  ];
+  [...first, ...rowA, ...rowB].filter(Boolean).forEach((it) => {
+    if (it.name === "מילגם") it = {...it, url:"https://boombuy-clubs-2027.super-stork-9505.chatgpt.site/assets/club/logos/milgam-logo.png", opticalScale:0.92};
     if (!seen.has(it.name)) {
       seen.add(it.name);
       out.push(it);
