@@ -22,10 +22,10 @@ export default function HeroTransformation() {
   const headingWords = [
     { t: "מועדון", c: false },
     { t: "העובדים", c: false },
-    { t: "שלכם.", c: false, br: true },
+    { t: "שלכם,", c: false, br: true },
     { t: "אנחנו", c: true },
     { t: "מפעילים", c: true },
-    { t: "אותו.", c: true },
+    { t: "אותו", c: true },
   ];
 
   useEffect(() => {
@@ -114,8 +114,8 @@ export default function HeroTransformation() {
               </React.Fragment>
             ))}
           </motion.h1>
-          <p style={{ color: "#3A3C42", fontSize: isMobile ? 15 : "clamp(15px,1.8vw,20px)", fontWeight: 500, lineHeight: 1.5, margin: isMobile ? "8px auto 16px" : "12px auto 0", maxWidth: isMobile ? 320 : 640 }}>
-            בכל בוקר העובדים מקבלים הטבה בשם הארגון שלכם. בומביי מנהלת את המועדון, מטפלת בהזמנות ונותנת שירות לעובדים.
+          <p style={{ color: "#3A3C42", fontSize: isMobile ? 17 : "clamp(16px,1.8vw,20px)", textWrap: "pretty", fontWeight: 500, lineHeight: 1.5, margin: isMobile ? "8px auto 16px" : "12px auto 0", maxWidth: isMobile ? 320 : 640 }}>
+            בכל בוקר העובדים מקבלים לנייד הטבה בשם הארגון שלכם. בומביי בוחרת איתכם את ההטבות, מטפלת בהזמנות ונותנת שירות לעובדים.
           </p>
         </motion.div>
 

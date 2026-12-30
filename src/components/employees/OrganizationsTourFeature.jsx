@@ -13,12 +13,12 @@ export default function OrganizationsTourFeature({ corporate = false }) {
         <div className="bb-tour-feature__copy">
           <p className="bb-tour-feature__eyebrow">
             <img src={media + "/culture/tour-guide-avatar.webp"} width="44" height="44" alt="" loading="lazy" />
-            סיור מודרך למנהלות ומנהלי רווחה
+            סיור למנהלות ולמנהלי רווחה
           </p>
-          <h2 id="bb-tour-title">מועדון ההטבות<br />מבפנים</h2>
-          <p>רוצה לראות איך זה עובד לפני שמתקדמים? בסיור המלא תראו מה העובדים מקבלים לנייד, איך בוחרים מתנות ושוברים ומה אנחנו מנהלים עבורכם.</p>
+          <h2 id="bb-tour-title">כך נראה המועדון<br />של העובדים</h2>
+          <p>מה מגיע לנייד בבוקר? איך בוחרים מתנה לחג? בסיור במועדון עובדי MAX תראו את המסכים שהעובדים פותחים ואת מה שבומביי מנהלת עבורכם.</p>
           <div className="bb-tour-feature__actions">
-            <a className="bb-tour-feature__primary" href={href}>לסיור המלא <span aria-hidden="true">←</span></a>
+            <a className="bb-tour-feature__primary" href={href}>לסיור במועדון <span aria-hidden="true">←</span></a>
             <a className="bb-tour-feature__textlink" href={href + "#questions"}>שאלות ותשובות של מלאני</a>
           </div>
         </div>
