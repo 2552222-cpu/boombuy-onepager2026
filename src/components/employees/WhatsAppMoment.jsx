@@ -32,7 +32,7 @@ export default function WhatsAppMoment({ offer, isMobile, cardWidth = 280 }) {
               transition={{ duration: 0.25, ease: EASE }}
               style={{ fontSize: isMobile ? 12 : 13, color: "#111B21", lineHeight: 1.45, margin: 0, fontWeight: 500 }}
             >
-              בוקר טוב! ההטבה של היום: {offer.productName} ב־<bdi dir="ltr">₪&nbsp;{offer.priceNew}</bdi> במקום <bdi dir="ltr">₪&nbsp;{offer.priceOld}</bdi>
+              בוקר טוב! ההטבה של היום: {offer.productName} ב־<bdi dir="ltr">{offer.priceNew}&nbsp;₪</bdi> במקום <bdi dir="ltr">{offer.priceOld}&nbsp;₪</bdi>
             </motion.p>
           </AnimatePresence>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 4, marginTop: 6 }}>
