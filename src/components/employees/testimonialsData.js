@@ -7,6 +7,11 @@ export const TESTIMONIALS = [
     text: "בומביי? מקצוענים!!\nהעובדים שלנו מקבלים מהם כל יום הטבה חדשה, וגם תוכן שכיף לפתוח.\nהתחיל אצלנו בוועד, והיום גם הבנק עובד איתם. זה אומר הכל.\nאנשי מקצוע מהרגע הראשון. ממליצה בחום.",
   },
   {
+    name: "דני כהן", role: "יו״ר ארגון העובדים בעיריית לוד, בשם חברי הארגון",
+    logo: "https://boombuy.co.il/logos/client-lod.webp",
+    text: "חיפשנו שנים דרך להעניק לעובדים ערך אמיתי לאורך כל השנה.\nבבום ביי, מצאנו שותף שנותן שירות 24/7, עם מנהל צמוד שמטפל בכל פנייה.",
+  },
+  {
     // Written on the committee's letterhead, 9.12.2026; shortened from the letter's own sentences. Ari reported 9.12 that Eran Mintz approved publication after speaking with Avi Sharbit.
     logo: "/images/mizrahi-tefahot.webp", // Mizrahi Tefahot logo added at Ari's request, 9.12.2026 (same file as boombuy.co.il/images/union2026/logos/11.webp).
     name: "ערן מינץ", role: "ארגון עובדי מזרחי טפחות",

@@ -336,7 +336,7 @@ export default function OrganizationFit() {
           בשיחה קצרה נכיר את הארגון ואת מה שחשוב לכם. אחריה, אם תרצו, נציג לכם את המערכת בהדגמה קצרה: מה העובדים רואים בנייד, איך בוחרים מתנות והטבות ואיך אתם מנהלים את הפעילות.
         </motion.p>
 
-        <p style={{color:"#3A3C42",fontSize:18,lineHeight:1.7,margin:"18px 0"}}>בסוף תוכלו לדבר איתנו או לבקש לתאם הדגמה בזום.<br/><a href="https://boombuy.co.il/gift-examples.html" style={{color:"#17191D",textDecoration:"underline",textUnderlineOffset:5}}>קודם אראה דוגמאות</a></p>
+        <p style={{color:"#3A3C42",fontSize:18,lineHeight:1.7,margin:"18px 0"}}>בסוף תוכלו לדבר איתנו או לבקש לתאם הדגמה בזום.<br/><a href="https://boombuy.co.il/giftbox.html#ex" style={{color:"#17191D",textDecoration:"underline",textUnderlineOffset:5}}>קודם אראה דוגמאות</a></p>
         </>}
         {!submitted && !directPilot && (
           <div style={{ maxWidth: 360, margin: "30px auto 0", height: 6, borderRadius: 999, background: "rgba(19,21,25,0.10)", overflow: "hidden" }}>
