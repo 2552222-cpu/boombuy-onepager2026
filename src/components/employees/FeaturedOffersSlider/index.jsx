@@ -17,9 +17,9 @@ const OFFERS = [
     brand: "Adidas",
     productName: "נעלי סמבה",
     labelOld: "מחיר באדידס ביום הבדיקה",
-    priceOld: "499.90",
+    priceOld: "499.9",
     priceNew: "299",
-    saving: "200.90",
+    saving: "200.9",
     desc: "נעלי SAMBA · אדידס דגם samba og · במחיר בלעדי לעובדים.",
     img: "https://media.base44.com/images/public/69bc4105141d932b80ba9f27/b7485969d_-2026-02-18T150744909.png",
   },
@@ -134,7 +134,7 @@ function PriceTag({ label, amount, color = "#1D1D1F", bg = "#F5F5F7", strike = f
   return (
     <div style={{ flex: 1, minWidth: 0, background: bg, borderRadius: 14, border: "1px solid rgba(0,0,0,0.06)", padding: "10px 6px", textAlign: "center", boxSizing: "border-box" }}>
       <p style={{ fontSize: 11, fontWeight: 700, color: "#86868B", marginBottom: 5, letterSpacing: "0.02em", lineHeight: 1.2 }}>{label}</p>
-      <bdi dir="ltr" style={{ display: "inline-flex", flexDirection: "row-reverse", alignItems: "baseline", gap: 4 }}>
+      <bdi dir="ltr" style={{ display: "inline-flex", alignItems: "baseline", gap: 4 }}>
         <span style={{ fontSize: 18, fontWeight: 900, color, lineHeight: 1, textDecoration: strike ? "line-through" : "none" }}>{amount}</span>
         <span style={{ fontSize: 13, fontWeight: 700, color }}>₪</span>
       </bdi>
@@ -287,7 +287,7 @@ function OfferModal({ offer, isMobile, onClose, onPrev, onNext, onSelectIdx, ope
             <p style={{ fontSize: 14, fontWeight: 700, color: "#3A3C42", margin: "0 0 10px" }}>ככה זה הגיע לעובדים, בשם הארגון:</p>
             <div style={{ background: "#E7F6E3", borderRadius: "18px 18px 4px 18px", padding: "14px 16px", position: "relative", maxWidth: 460 }}>
               <p style={{ fontSize: 15, color: "#1A1A1A", lineHeight: 1.55, margin: 0 }}>
-                ☀️ ההטבה של הבוקר ממועדון ההטבות של [שם הארגון]: {offer.productName} ב־<bdi dir="ltr">₪&nbsp;{offer.priceNew}</bdi>{offer.priceOld && <> במקום <bdi dir="ltr">₪&nbsp;{offer.priceOld}</bdi></>}. היום בלבד.
+                ☀️ ההטבה של הבוקר ממועדון ההטבות של [שם הארגון]: {offer.productName} ב־<bdi dir="ltr">{offer.priceNew}&nbsp;₪</bdi>{offer.priceOld && <> במקום <bdi dir="ltr">{offer.priceOld}&nbsp;₪</bdi></>}. היום בלבד.
               </p>
               <span style={{ display: "block", fontSize: 11, color: "#5A7A4A", marginTop: 6, textAlign: "left" }}>07:30 ✓✓</span>
             </div>
@@ -599,9 +599,9 @@ export default function FeaturedOffersSlider() {
                 <p style={{ fontSize: 12, fontWeight: 700, color: "#C24A2C", margin: "0 0 2px", letterSpacing: "0.02em" }}>{offer.brand}</p>
                 <p style={{ fontSize: 17, fontWeight: 700, color: "#15172A", margin: "0 0 8px", lineHeight: 1.25 }}>{offer.productName}</p>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "nowrap" }}>
-                  <span style={{ fontSize: 26, fontWeight: 900, color: "#15172A", lineHeight: 1, whiteSpace: "nowrap" }}><bdi dir="ltr">₪&nbsp;{offer.priceNew}</bdi></span>
-                  {offer.priceOld && <span style={{ fontSize: 15, color: STRIKE, whiteSpace: "nowrap" }}><bdi dir="ltr">₪&nbsp;<del>{offer.priceOld}</del></bdi></span>}
-                  {offer.saving && <span style={{ marginRight: "auto", background: "#E6F4EC", color: "#1A7A43", fontWeight: 800, fontSize: 13, padding: "6px 10px", borderRadius: 999, whiteSpace: "nowrap" }}>חוסכים <bdi dir="ltr">₪&nbsp;{offer.saving}</bdi></span>}
+                  <span style={{ fontSize: 26, fontWeight: 900, color: "#15172A", lineHeight: 1, whiteSpace: "nowrap" }}><bdi dir="ltr">{offer.priceNew}&nbsp;₪</bdi></span>
+                  {offer.priceOld && <span style={{ fontSize: 15, color: STRIKE, whiteSpace: "nowrap" }}><bdi dir="ltr"><del>{offer.priceOld}</del>&nbsp;₪</bdi></span>}
+                  {offer.saving && <span style={{ marginRight: "auto", background: "#E6F4EC", color: "#1A7A43", fontWeight: 800, fontSize: 13, padding: "6px 10px", borderRadius: 999, whiteSpace: "nowrap" }}>חוסכים <bdi dir="ltr">{offer.saving}&nbsp;₪</bdi></span>}
                 </div>
               </motion.div>
           </div>
